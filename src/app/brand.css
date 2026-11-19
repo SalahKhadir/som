@@ -1,0 +1,38 @@
+:root {
+  --som-pink: #FF0087;
+  --som-black: #01060C;
+  --som-navy: #122658;
+  --som-blue: #0F5FDC;
+  --som-cyan: #ADE4E7;
+  --som-cream: #FDFBE4;
+
+  --color-logo-ground: var(--som-black);
+  --color-logo-cream: var(--som-cream);
+  --color-brand-near-black: var(--som-black);
+  --color-brand-midnight-blue: var(--som-navy);
+  --color-brand-electric-blue: var(--som-blue);
+  --color-brand-ice-cyan: var(--som-cyan);
+  --color-brand-pink: var(--som-pink);
+  --color-paper: var(--som-cream);
+  --color-muted: var(--som-cyan);
+  --color-rule: color-mix(in srgb, var(--som-cream) 35%, transparent);
+
+  --page-bg: var(--som-navy);
+  --header-bg: var(--som-navy);
+  --hero-bg: var(--som-navy);
+  --organisation-bg: var(--som-navy);
+  --team-bg: var(--som-navy);
+  --footer-bg: var(--som-navy);
+  --color-surface: var(--som-navy);
+}
+
+[data-theme="midnight"] {
+  --page-bg: var(--som-navy);
+  --header-bg: var(--som-navy);
+  --hero-bg: var(--som-navy);
+  --organisation-bg: var(--som-navy);
+  --team-bg: var(--som-navy);
+  --footer-bg: var(--som-navy);
+  --color-surface: var(--som-navy);
+}
+

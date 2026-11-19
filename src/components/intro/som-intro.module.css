@@ -1,0 +1,113 @@
+.curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: clip;
+  background: var(--som-black);
+  color: var(--som-cream);
+}
+
+.curtain[open] {
+  display: grid;
+  place-items: center;
+}
+
+.wordmark {
+  position: relative;
+  width: min(75vw, 29rem, 120vh);
+  aspect-ratio: 2000 / 695;
+  overflow: clip;
+}
+
+.wordmark,
+.letter {
+  background: url("/branding/logos/logo_BlackBG_web.png") center / contain
+    no-repeat;
+}
+
+.assembly,
+.letter {
+  position: absolute;
+  inset: 0;
+}
+
+.assembly {
+  background: var(--som-black);
+  /* Close the 724px S–M gap to the original 32px S–O spacing on the 2000px canvas. */
+  --compact-shift: calc(100% * (724 - 32) / 2 / 2000);
+  --separation: 500ms cubic-bezier(0.45, 0, 0.2, 1) 1200ms backwards;
+}
+
+/* Start the masked rise at first paint, even while React is hydrating. */
+.curtain[open] :is(.s, .m) {
+  animation:
+    rise 350ms cubic-bezier(0.16, 1, 0.3, 1) var(--entry) backwards,
+    separate var(--separation);
+}
+
+.curtain[open] .o {
+  animation:
+    enterO var(--separation),
+    spin 800ms ease-in-out 1700ms,
+    beat 900ms ease-in-out 2500ms;
+}
+
+@keyframes rise {
+  from {
+    translate: 0 100%;
+  }
+  to {
+    translate: 0 0;
+  }
+}
+
+@keyframes separate {
+  from { transform: translateX(var(--start-x)); }
+  to { transform: translateX(0); }
+}
+
+@keyframes enterO {
+  from { scale: 0; }
+  to { scale: 1; }
+}
+
+@keyframes spin {
+  from { rotate: 0deg; }
+  to { rotate: 360deg; }
+}
+
+@keyframes beat {
+  0%, 100% { scale: 1; }
+  19% { scale: 1.035; }
+  43% { scale: 0.997; }
+  58% { scale: 1.015; }
+}
+
+/* The cuts fall in transparent columns of the 2000 × 695 official PNG. */
+.s {
+  --entry: 30ms;
+  --start-x: var(--compact-shift);
+  clip-path: inset(0 70% 0 0);
+}
+.o {
+  clip-path: inset(0 35% 0 30%);
+  transform-origin: 47.675% 50.43%;
+}
+.m {
+  --entry: 600ms;
+  --start-x: calc(-1 * var(--compact-shift));
+  clip-path: inset(0 0 0 65%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .curtain[open] {
+    display: none;
+  }
+}
