@@ -44,7 +44,7 @@
 }
 
 .team h2 {
-  font: 700 clamp(1.65rem, 3.3vw, 3.4rem)/1.05 var(--font-brand);
+  font: 700 clamp(3rem, 7vw, 7rem)/0.95 var(--font-brand);
   letter-spacing: -0.05em;
 }
 
@@ -65,6 +65,84 @@
   padding-block: var(--spacing-section);
   background: var(--team-bg, var(--color-brand-midnight-blue));
   color: var(--color-logo-cream);
+}
+
+.roster {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 4vw, 4rem) clamp(0.875rem, 2vw, 2rem);
+  margin-block-start: clamp(2rem, 4vw, 4rem);
+  list-style: none;
+}
+
+.portrait {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 1;
+}
+
+.portrait::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset-inline: 0;
+  bottom: 6%;
+  aspect-ratio: 1920 / 1068;
+  mask: url("/branding/graphics/Shape-4-team-mask.webp") center / contain no-repeat;
+  background-color: var(--som-cream);
+  pointer-events: none;
+}
+
+.portrait img {
+  object-fit: cover;
+  object-position: center top;
+  transform-origin: center 30%;
+}
+
+.memberName {
+  margin-top: clamp(0.625rem, 1vw, 1rem);
+  font: 700 clamp(1rem, 2.05vw, 2.125rem)/1.08 var(--font-brand);
+  letter-spacing: -0.035em;
+}
+
+.memberName span {
+  display: block;
+  margin-bottom: 0.15em;
+  font: italic 400 clamp(1rem, 1.6vw, 1.5rem)/1.15 var(--font-editorial);
+  letter-spacing: normal;
+}
+
+.memberRole {
+  margin-top: 0.5rem;
+  color: var(--som-cyan);
+}
+
+@media (width < 20rem) {
+  .roster {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (min-width: 44rem) {
+  .roster {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .roster {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .portrait img {
+    transition: transform 200ms var(--ease-press);
+  }
+  .portrait:hover img {
+    transform: scale(1.025);
+  }
 }
 
 .organisation:focus-visible,

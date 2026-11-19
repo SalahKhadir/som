@@ -23,6 +23,19 @@
   gap: clamp(0.8rem, 2.7vw, 3rem);
   font-family: var(--font-brand);
 }
+.header a[aria-current="page"] {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+@media (max-width: 23rem) {
+  .header:has(a[href="/partners"]),
+  .header nav:has(a[href="/partners"]) {
+    gap: 0.5rem;
+  }
+  .header nav:has(a[href="/partners"]) svg {
+    display: none;
+  }
+}
 .page fieldset label {
   font-family: var(--font-brand);
 }
@@ -67,6 +80,33 @@
   transform: rotate(var(--angle)) skewX(14deg);
   border: clamp(1.5px, 0.17vw, 2.8px) solid var(--color-brand-ice-cyan);
   border-radius: 50%;
+}
+.staticEcho {
+  grid-template-columns: minmax(0, 1.24fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 3vw, 3.25rem);
+  padding-block: clamp(2.125rem, 3.6vw, 4.5rem);
+}
+.staticEcho .lead {
+  container-type: inline-size;
+}
+.staticEcho h1 {
+  font-size: min(19.5cqi, 8.125rem);
+  line-height: 0.92;
+  letter-spacing: -0.06em;
+}
+.staticEcho h1 em {
+  letter-spacing: -0.07em;
+}
+.staticEcho .lead p {
+  max-width: 42ch;
+  margin-top: clamp(1.125rem, 2.1vw, 2rem);
+  font-size: clamp(1rem, 0.9rem + 0.4vw, 1.25rem);
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.staticEcho .form {
+  width: min(100%, 29rem);
+  translate: 0 -0.75rem;
 }
 .page [data-mode="Fold"] .form i {
   border-radius: 6%;
@@ -174,6 +214,22 @@
     width: clamp(11rem, 46vw, 17rem);
     justify-self: end;
     margin-top: -0.6rem;
+  }
+  .staticEcho {
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(0.75rem, 2.3vw, 1.125rem);
+    padding-block: clamp(1.75rem, 6vw, 2.75rem) 1.25rem;
+  }
+  .staticEcho h1 {
+    font-size: min(19.5cqi, 1.75rem + 9vw, 4.5rem);
+  }
+  .staticEcho .lead p {
+    text-wrap: balance;
+  }
+  .staticEcho .form {
+    width: min(56%, 17rem);
+    margin-top: 0;
+    translate: none;
   }
   .spread {
     grid-template-columns: 1fr;

@@ -9,6 +9,7 @@ import {
 } from "./concepts/final/experimental-editorial";
 import editorial from "./concepts/final/final.module.css";
 import { HomeFooter } from "./home-footer";
+import { HomeTeam } from "./home-team";
 import styles from "./home.module.css";
 
 export const metadata: Metadata = {
@@ -24,7 +25,7 @@ export default function HomePage() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <EditorialHeader homepage />
+      <EditorialHeader page="home" />
       <main id="main" tabIndex={-1}>
         <EditorialCover staticEcho />
         <section
@@ -53,14 +54,7 @@ export default function HomePage() {
             </div>
           </div>
         </section>
-        <section
-          className={styles.team}
-          id="team"
-          tabIndex={-1}
-          aria-labelledby="team-title"
-        >
-          <h2 id="team-title">Our Team</h2>
-        </section>
+        <HomeTeam />
       </main>
       <HomeFooter />
     </div>

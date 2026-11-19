@@ -41,24 +41,39 @@ export function EditorialCover({
   );
 
   return staticEcho ? (
-    <Poster stripNote="Echo" strip={strip}>{cover}</Poster>
+    <Poster stripNote="Echo" strip={strip}>
+      {cover}
+    </Poster>
   ) : (
     <SignalDesk stripNote={stripNote}>{cover}</SignalDesk>
   );
 }
 
-export function EditorialHeader({ homepage = false }: { homepage?: boolean }) {
+export function EditorialHeader({
+  page = "concept",
+}: {
+  page?: "home" | "partners" | "concept";
+}) {
+  const homePath = page === "partners" ? "/" : "";
   return (
     <header className={styles.header}>
       <Link href="/" aria-label="Sounds of Morocco homepage">
         <SomLogo width={114} eager />
       </Link>
-      <nav aria-label="On this page">
-        <a href="#mission">Organisation</a>
-        <a href={homepage ? "#team" : "#photograph"}>
-          {homepage ? "Our Team" : "Photo essay"}{" "}
+      <nav aria-label={page === "concept" ? "On this page" : "Main navigation"}>
+        <Link href={`${homePath}#mission`}>Organisation</Link>
+        <Link href={page === "concept" ? "#photograph" : `${homePath}#team`}>
+          {page === "concept" ? "Photo essay" : "Our Team"}{" "}
           <ArrowDownRight size={16} aria-hidden="true" />
-        </a>
+        </Link>
+        {page !== "concept" && (
+          <Link
+            href="/partners"
+            aria-current={page === "partners" ? "page" : undefined}
+          >
+            Partners
+          </Link>
+        )}
       </nav>
     </header>
   );
