@@ -1,0 +1,323 @@
+.music {
+  padding-inline: var(--rail);
+  background: var(--som-navy);
+  color: var(--som-cream);
+  font-family: var(--font-body);
+}
+
+.rail,
+.sleeveCaption,
+.kicker,
+.indexHead p,
+.number,
+.time {
+  font: 500 clamp(0.72rem, 0.8vw, 0.84rem)/1.45 var(--font-caption);
+  letter-spacing: 0.055em;
+}
+
+.rail,
+.sleeveCaption {
+  display: flex;
+  justify-content: space-between;
+  color: var(--som-cyan);
+  text-transform: uppercase;
+}
+
+.mast {
+  padding-top: clamp(1rem, 2.5vw, 2.5rem);
+}
+.rail {
+  padding-block: 0.65rem;
+  border-block: 1px solid var(--color-rule);
+}
+.rail span:first-child {
+  font-weight: 700;
+  color: var(--som-cream);
+}
+
+.spread {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 4.5rem);
+  padding-block: clamp(2rem, 4.8vw, 5rem);
+}
+
+.titleBlock {
+  container-type: inline-size;
+}
+.titleBlock h1 {
+  margin: 0;
+  font: 700 min(22.7cqi, 11.875rem)/0.94 var(--font-brand);
+  letter-spacing: -0.067em;
+}
+.titleBlock h1 em {
+  display: block;
+  font: italic 400 1.08em/0.95 var(--font-editorial);
+  color: var(--som-cyan);
+  letter-spacing: -0.068em;
+}
+
+.music a {
+  text-underline-offset: 0.24em;
+}
+.music a:focus-visible,
+.tracks summary:focus-visible {
+  outline: 3px solid var(--som-cyan);
+  outline-offset: 3px;
+}
+.artist,
+.actions a,
+.notes a,
+.closing a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  min-height: 44px;
+  width: fit-content;
+}
+.artist {
+  margin-top: clamp(0.6rem, 1.7vw, 1.75rem);
+  font: 600 clamp(1.35rem, 2.2vw, 2.4rem)/1.15 var(--font-brand);
+  letter-spacing: -0.04em;
+}
+.titleBlock > p {
+  max-width: 38ch;
+  margin-top: 0.35rem;
+  font-size: clamp(1rem, 1.25vw, 1.22rem);
+  line-height: 1.5;
+}
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem 1.4rem;
+  flex-wrap: wrap;
+  margin-top: clamp(1rem, 2vw, 2rem);
+}
+.actions a,
+.notes a,
+.closing a {
+  font-weight: 600;
+}
+.listen {
+  padding-inline: 1rem;
+  background: var(--som-cream);
+  color: var(--som-navy);
+}
+.listen:hover {
+  background: var(--som-cyan);
+}
+.artist:hover,
+.actions a:last-child:hover,
+.notes a:hover,
+.closing a:hover {
+  text-decoration: underline;
+}
+
+.sleeve {
+  position: relative;
+  isolation: isolate;
+  margin: 0;
+  padding-right: 15%;
+}
+.sleeve::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  top: 3%;
+  width: 86%;
+  aspect-ratio: 1;
+  background: var(--som-pink);
+  mask: url("/branding/graphics/Shape-5-team-mask.webp") center/contain
+    no-repeat;
+}
+.sleeve a {
+  display: block;
+}
+.sleeve img,
+.frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.sleeveCaption {
+  padding-top: 0.65rem;
+}
+.index,
+.film,
+.closing {
+  border-top: 1px solid var(--color-rule);
+}
+.index {
+  display: grid;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.35fr);
+  gap: clamp(1.5rem, 5vw, 5rem);
+  padding-block: var(--spacing-section);
+}
+.indexHead h2,
+.film h2,
+.closing p {
+  font: 700 clamp(2.75rem, 5.5vw, 5.75rem)/0.98 var(--font-brand);
+  letter-spacing: -0.06em;
+}
+.indexHead h2 em,
+.closing em {
+  color: var(--som-cyan);
+  font: italic 400 1em/1 var(--font-editorial);
+}
+.indexHead p {
+  margin-top: 1rem;
+  line-height: 1.65;
+}
+.tracks {
+  list-style: none;
+}
+.tracks li {
+  border-top: 1px solid var(--color-rule);
+}
+.tracks li:last-child {
+  border-bottom: 1px solid var(--color-rule);
+}
+.tracks summary {
+  display: grid;
+  grid-template-columns: 2ch minmax(0, 1fr) auto 17px;
+  gap: clamp(0.6rem, 1.25vw, 1.25rem);
+  align-items: center;
+  padding: 1rem 0.25rem;
+  min-height: 54px;
+  cursor: pointer;
+  list-style: none;
+}
+.tracks summary::-webkit-details-marker {
+  display: none;
+}
+.number,
+.time {
+  color: var(--som-cyan);
+  font-variant-numeric: tabular-nums;
+}
+.trackName {
+  font: 700 clamp(1.2rem, 2.3vw, 2.15rem)/1.15 var(--font-brand);
+  letter-spacing: -0.045em;
+}
+.trackName small {
+  display: inline-block;
+  margin-left: 0.2em;
+  color: var(--som-cyan);
+  font: italic 400 0.8em/1.2 var(--font-editorial);
+  letter-spacing: -0.025em;
+}
+.tracks details[open] .trackName,
+.tracks summary:hover .trackName {
+  color: var(--som-cyan);
+}
+.tracks details[open] summary svg {
+  rotate: 45deg;
+}
+.notes {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.2rem 1rem;
+  padding: 0 0.25rem 0.65rem;
+}
+.notes p {
+  font: italic 400 1.2rem/1.4 var(--font-editorial);
+}
+.notes a {
+  color: var(--som-cyan);
+  text-decoration: underline;
+}
+.film {
+  display: grid;
+  align-items: center;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.85fr);
+  gap: clamp(1.75rem, 5vw, 5rem);
+  padding-block: var(--spacing-section);
+}
+.frame {
+  display: block;
+}
+.kicker {
+  text-transform: uppercase;
+  color: var(--som-cyan);
+}
+.film h2 {
+  margin: 0.5rem 0 1rem;
+  font: italic 400 clamp(3.7rem, 7.5vw, 8.5rem)/0.95 var(--font-editorial);
+  letter-spacing: -0.065em;
+}
+.closing {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  padding-block: var(--spacing-section);
+}
+.closing p {
+  max-width: 17ch;
+  font-size: clamp(2.25rem, 4.8vw, 5rem);
+}
+.closing a {
+  flex-shrink: 0;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tracks details[open] .notes {
+    animation: unfold 180ms ease-out;
+  }
+  .sleeve::before {
+    transition: translate 200ms ease-out;
+  }
+  .sleeve:focus-within::before {
+    translate: 2% 0;
+  }
+  @media (hover: hover) {
+    .sleeve:hover::before {
+      translate: 2% 0;
+    }
+  }
+  @keyframes unfold {
+    from {
+      opacity: 0.2;
+      transform: translateY(-0.3rem);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+@media (max-width: 739px) {
+  .spread,
+  .index,
+  .film {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .spread {
+    gap: 1.75rem;
+  }
+  .sleeve {
+    width: min(100%, 27rem);
+    justify-self: end;
+  }
+  .trackName small {
+    display: block;
+    margin: 0.1em 0 0;
+  }
+  .indexHead {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 1rem;
+  }
+  .indexHead p {
+    font-size: 0.7rem;
+    margin: 0;
+  }
+  .closing {
+    align-items: start;
+    flex-direction: column;
+  }
+}

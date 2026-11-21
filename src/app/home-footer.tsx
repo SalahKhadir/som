@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { home } from "@/content/home";
 import styles from "./home.module.css";
 
@@ -37,19 +36,6 @@ export function HomeFooter() {
             </a>
           ))}
         </nav>
-        <ul className={styles.partners} aria-label="Label partner artwork">
-          {home.partners.map(({ name, file, width, height }) => (
-            <li key={file}>
-              <Image
-                src={`/branding/Label Partners/${file}`}
-                alt={name}
-                width={width}
-                height={height}
-                sizes="(min-width: 47rem) 64px, 56px"
-              />
-            </li>
-          ))}
-        </ul>
       </div>
       <small className={styles.copyright}>© Sounds of Morocco</small>
     </footer>

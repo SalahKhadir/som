@@ -1,12 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { SomIntro } from "@/components/intro/som-intro";
+import { SiteHeader } from "@/components/site-header";
 import { home } from "@/content/home";
 import organisationLogo from "../../public/branding/logos/logo_BlackBG_web.png";
-import {
-  EditorialCover,
-  EditorialHeader,
-} from "./concepts/final/experimental-editorial";
+import { EditorialCover } from "./concepts/final/experimental-editorial";
 import editorial from "./concepts/final/final.module.css";
 import { HomeFooter } from "./home-footer";
 import { HomeTeam } from "./home-team";
@@ -25,7 +23,7 @@ export default function HomePage() {
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <EditorialHeader page="home" />
+      <SiteHeader />
       <main id="main" tabIndex={-1}>
         <EditorialCover staticEcho />
         <section

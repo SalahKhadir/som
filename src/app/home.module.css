@@ -185,20 +185,6 @@
   color: var(--color-brand-pink);
 }
 
-.partners {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  align-items: center;
-  gap: 1rem;
-}
-
-.partners img {
-  width: 3.5rem;
-  max-width: 100%;
-  height: auto;
-}
-
 .copyright {
   display: block;
   margin-top: 1rem;
@@ -226,10 +212,6 @@
   .footerContent {
     flex-direction: row;
     justify-content: space-between;
-  }
-
-  .partners img {
-    width: 4rem;
   }
 
   .copyright {

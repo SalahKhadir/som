@@ -1,0 +1,128 @@
+.footer {
+  --footer-rule: color-mix(in srgb, var(--som-cyan) 26%, transparent);
+  display: block;
+  padding-inline: var(--rail, var(--spacing-gutter));
+  background: var(--som-navy);
+  color: var(--som-cream);
+  font: 400 0.9375rem/1.5 var(--font-body);
+}
+
+.columns {
+  display: grid;
+  gap: 2rem clamp(1.5rem, 4vw, 4rem);
+  padding-block: clamp(2.5rem, 5vw, 4.5rem) 2.5rem;
+}
+
+.brand > a {
+  display: inline-flex;
+  margin-bottom: 0.9rem;
+}
+
+.brand img {
+  aspect-ratio: 2000 / 695;
+}
+
+.brand p {
+  max-width: 32ch;
+}
+
+.socials {
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-top: 0.7rem;
+}
+
+.socials a {
+  justify-content: center;
+  inline-size: 44px;
+}
+
+.links {
+  display: block;
+}
+
+.columns h2 {
+  margin-bottom: 0.7rem;
+  font: 700 1.15rem/1.25 var(--font-brand);
+  letter-spacing: 0.075em;
+}
+
+.columns ul,
+.policies {
+  list-style: none;
+}
+
+.links a,
+.contact li a {
+  display: inline-flex;
+  align-items: center;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+
+.footer a:is(:hover, :focus-visible) {
+  color: var(--som-cyan);
+}
+
+.contact p {
+  margin-block: 0.625rem 1rem;
+  color: var(--som-cyan);
+}
+
+.contact .demo {
+  display: inline-flex;
+  align-items: center;
+  padding-inline: 1.125rem;
+  border-radius: 100vw;
+  background: var(--som-pink);
+  color: var(--som-black);
+  font: 700 0.75rem/1.2 var(--font-brand);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.contact .demo:is(:hover, :focus-visible) {
+  background: var(--som-cyan);
+  color: var(--som-black);
+}
+
+.bottom {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 1.5rem;
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--footer-rule);
+  color: var(--som-cyan);
+  font-size: 0.8125rem;
+}
+
+.policies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+}
+
+@media (min-width: 40rem) {
+  .columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .columns {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.8fr) minmax(
+        0,
+        0.8fr
+      ) minmax(0, 1.1fr);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .footer a {
+    transition:
+      color 160ms var(--ease-press),
+      background-color 160ms var(--ease-press);
+  }
+}

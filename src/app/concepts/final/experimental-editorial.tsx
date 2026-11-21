@@ -49,31 +49,18 @@ export function EditorialCover({
   );
 }
 
-export function EditorialHeader({
-  page = "concept",
-}: {
-  page?: "home" | "partners" | "concept";
-}) {
-  const homePath = page === "partners" ? "/" : "";
+function EditorialHeader() {
   return (
     <header className={styles.header}>
       <Link href="/" aria-label="Sounds of Morocco homepage">
         <SomLogo width={114} eager />
       </Link>
-      <nav aria-label={page === "concept" ? "On this page" : "Main navigation"}>
-        <Link href={`${homePath}#mission`}>Organisation</Link>
-        <Link href={page === "concept" ? "#photograph" : `${homePath}#team`}>
-          {page === "concept" ? "Photo essay" : "Our Team"}{" "}
+      <nav aria-label="On this page">
+        <Link href="#mission">Organisation</Link>
+        <Link href="#photograph">
+          Photo essay{" "}
           <ArrowDownRight size={16} aria-hidden="true" />
         </Link>
-        {page !== "concept" && (
-          <Link
-            href="/partners"
-            aria-current={page === "partners" ? "page" : undefined}
-          >
-            Partners
-          </Link>
-        )}
       </nav>
     </header>
   );

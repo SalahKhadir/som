@@ -23,19 +23,6 @@
   gap: clamp(0.8rem, 2.7vw, 3rem);
   font-family: var(--font-brand);
 }
-.header a[aria-current="page"] {
-  text-decoration: underline;
-  text-underline-offset: 0.3em;
-}
-@media (max-width: 23rem) {
-  .header:has(a[href="/partners"]),
-  .header nav:has(a[href="/partners"]) {
-    gap: 0.5rem;
-  }
-  .header nav:has(a[href="/partners"]) svg {
-    display: none;
-  }
-}
 .page fieldset label {
   font-family: var(--font-brand);
 }
