@@ -77,16 +77,18 @@
 
 .signature {
   --mark-height: clamp(2.25rem, 7vw, var(--logo-height));
-  --mark-width: clamp(5.5rem, 12vw, 10rem);
   display: grid;
   place-items: center;
+  width: clamp(6.5rem, 12vw, 9rem);
+  max-width: 100%;
   height: calc(var(--mark-height) + 1rem);
+  padding-inline: 0.625rem;
 }
 .mark {
   position: relative;
   overflow: hidden;
   display: block;
-  width: min(var(--mark-width), calc(var(--mark-height) * var(--ratio)));
+  width: min(100%, calc(var(--mark-height) * var(--ratio)));
   aspect-ratio: var(--ratio);
 }
 .mark img {
@@ -96,11 +98,6 @@
   height: auto;
   pointer-events: none;
 }
-.lightGround {
-  padding: 0.5rem;
-  background: var(--som-cream);
-}
-
 .invitation a:active {
   color: var(--som-pink);
 }
@@ -128,6 +125,6 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .signature {
-    --mark-width: clamp(5.5rem, 12vw, 6.25rem);
+    width: 7.25rem;
   }
 }

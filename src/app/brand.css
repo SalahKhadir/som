@@ -27,12 +27,23 @@
 }
 
 [data-theme="midnight"] {
-  --page-bg: var(--som-navy);
+  --page-bg: url("/branding/textures/grain.png") repeat var(--som-navy);
   --header-bg: var(--som-navy);
-  --hero-bg: var(--som-navy);
-  --organisation-bg: var(--som-navy);
-  --team-bg: var(--som-navy);
+  --hero-bg: transparent;
+  --organisation-bg: transparent;
+  --team-bg: transparent;
   --footer-bg: var(--som-navy);
   --color-surface: var(--som-navy);
+}
+
+[data-theme="midnight"] > :is(header, footer),
+[data-theme="midnight"] > main[id="secondary-main"] > :is(article, div) {
+  background-color: transparent;
+}
+
+@media (min-width: 60rem) {
+  [data-theme="midnight"] > header > nav {
+    background-color: transparent;
+  }
 }
 

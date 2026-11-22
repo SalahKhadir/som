@@ -1,0 +1,111 @@
+.cover {
+  padding: clamp(1.75rem, 3.5vw, 3.5rem) var(--rail) clamp(2.5rem, 5vw, 5rem);
+}
+
+.poster {
+  display: grid;
+  container-type: inline-size;
+  isolation: isolate;
+}
+
+.title {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font: 700 min(25cqi, 16.25rem) / 0.82 var(--font-brand);
+  letter-spacing: -0.09em;
+  text-transform: uppercase;
+}
+
+.copy {
+  position: relative;
+  z-index: 1;
+  margin-block: 1.5rem;
+}
+
+.status {
+  color: var(--som-cyan);
+  font: 700 clamp(1rem, 2.15vw, 2rem) / 1.05 var(--font-brand);
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+}
+
+.note {
+  margin-top: 0.65rem;
+  font: 400 clamp(1rem, 1.4vw, 1.25rem) / 1.4 var(--font-body);
+}
+
+.print {
+  position: relative;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  aspect-ratio: 1.2;
+  background: var(--som-pink);
+}
+
+.print img {
+  position: absolute;
+  width: 108%;
+  max-width: none;
+  height: auto;
+  transform: rotate(-12deg);
+}
+
+@media (min-width: 47.5rem) {
+  .poster {
+    grid-template-columns: minmax(0, 0.76fr) minmax(0, 1.24fr);
+    grid-template-rows: auto auto 1fr;
+    min-height: clamp(26rem, 41vw, 41rem);
+  }
+
+  .title {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    margin-top: clamp(3rem, 6.2vw, 6.25rem);
+    font-size: min(22.5cqi, 16.25rem);
+  }
+
+  .copy {
+    grid-column: 1;
+    grid-row: 2;
+    margin-block: clamp(1.5rem, 3vw, 3rem) 1.5rem;
+    padding-inline-end: 1rem;
+  }
+
+  .print {
+    grid-column: 2;
+    grid-row: 1 / -1;
+    aspect-ratio: auto;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .title {
+    animation: set-type 640ms var(--ease-press) both;
+  }
+
+  .print img {
+    animation: set-print 780ms var(--ease-press) both;
+  }
+}
+
+@keyframes set-type {
+  from {
+    transform: translateY(0.12em);
+  }
+
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes set-print {
+  from {
+    transform: translate(5%, 4%) rotate(-7deg);
+  }
+
+  to {
+    transform: translate(0) rotate(-12deg);
+  }
+}

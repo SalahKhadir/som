@@ -376,7 +376,7 @@ export function LogoLoop({
             const content = (
               <>
                 {node}
-                <span className={styles.label}>{title}</span>
+                <span className="sr-only">{title}</span>
               </>
             );
             return (

@@ -19,25 +19,23 @@ function PartnerLogo({ partner }: { partner: Partner }) {
   const imageWidth = partner.width / width;
   return (
     <div className={styles.signature}>
-      <span className={partner.lightGround ? styles.lightGround : undefined}>
-        <span
-          className={styles.mark}
-          style={{ "--ratio": width / height } as CSSProperties}
-        >
-          <Image
-            src={partner.assetPath}
-            alt=""
-            width={partner.width}
-            height={partner.height}
-            sizes={`${Math.ceil(imageWidth * 160)}px`}
-            draggable={false}
-            style={{
-              width: `${imageWidth * 100}%`,
-              left: `${(-100 * left) / width}%`,
-              top: `${(-100 * top) / height}%`,
-            }}
-          />
-        </span>
+      <span
+        className={styles.mark}
+        style={{ "--ratio": width / height } as CSSProperties}
+      >
+        <Image
+          src={partner.assetPath}
+          alt=""
+          width={partner.width}
+          height={partner.height}
+          sizes={`${Math.ceil(imageWidth * 124)}px`}
+          draggable={false}
+          style={{
+            width: `${imageWidth * 100}%`,
+            left: `${(-100 * left) / width}%`,
+            top: `${(-100 * top) / height}%`,
+          }}
+        />
       </span>
     </div>
   );

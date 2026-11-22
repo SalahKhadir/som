@@ -61,6 +61,10 @@ The display roles read `--font-som-local`. To activate ITC Avant Garde Gothic, s
 
 The official homepage uses the approved **Midnight Editorial** art direction, unifying the entire canvas in `#122658` (Midnight Navy) across the Header, Hero, Organisation, Our Team, and Footer sections. This produces a continuous, seamless editorial canvas without disconnected background blocks or visual seams.
 
+The public Midnight Editorial layouts use a single analog-grain background image on the shared Midnight Navy canvas. The approved 192 × 192 PNG at `public/branding/textures/grain.png` repeats at its native size and has a maximum pixel alpha of 10/255 (approximately 3.92%). Keep it static at its original density and opacity.
+
+Page-level surfaces let the canvas show through. The grain paints behind content and focus indicators, and intentional solid surfaces such as the mobile menu panel, the cream logo strips and the Near Black intro curtain keep their own backgrounds. The production texture treatment uses no animated grain or halftone Shape 5 accent.
+
 The hero cover pairs the large editorial headline with Echo, a static composition of 48 elliptical outlines in Ice Cyan (`#ADE4E7`) recalling the interrupted circle in the SOM mark. The prototype label strip (`GRAPHIC SCORE` / `ECHO`) is removed from the production homepage. The organisation description, heading-only Our Team section, and minimal footer follow the cover on the same continuous ground. The approved cinematic intro precedes the homepage on a `#01060C` Near Black curtain before lifting upward to reveal the canvas.
 
 The concept routes retain the interactive poster studies. Pulse, Fold and Echo change the graphic score after a radio selection. The artwork settles over 240 milliseconds and appears immediately with reduced motion.

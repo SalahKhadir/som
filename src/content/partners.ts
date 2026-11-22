@@ -7,7 +7,6 @@ export type Partner = {
   width: number;
   height: number;
   website?: string;
-  lightGround?: boolean;
   artworkBounds?: readonly [
     left: number,
     top: number,
@@ -21,6 +20,7 @@ export const partners: readonly Partner[] = [
     id: "hit-radio",
     name: "HIT RADIO",
     assetPath: "/branding/Label Partners/hitradio.png",
+    artworkBounds: [26, 0, 386, 386],
     category: "label",
     displayOrder: 1,
     width: 438,
@@ -30,21 +30,21 @@ export const partners: readonly Partner[] = [
     id: "kassetta",
     name: "Kassetta",
     assetPath: "/branding/Label Partners/kassita_NOBG.png",
+    artworkBounds: [70, 17, 1035, 722],
     category: "label",
     displayOrder: 2,
     width: 1170,
     height: 763,
-    lightGround: true,
   },
   {
     id: "l-uzine",
     name: "L’Uzine",
     assetPath: "/branding/Label Partners/luzine_NOBG.png",
+    artworkBounds: [82, 84, 1009, 595],
     category: "label",
     displayOrder: 3,
     width: 1170,
     height: 763,
-    lightGround: true,
   },
   {
     id: "l-blend",
@@ -64,12 +64,12 @@ export const partners: readonly Partner[] = [
     displayOrder: 5,
     width: 2000,
     height: 2000,
-    lightGround: true,
   },
   {
     id: "glory-rm",
     name: "Glory RM",
-    assetPath: "/branding/Label Partners/glory.PNG",
+    assetPath: "/branding/partner-logos-transparent/glory-rm.png",
+    artworkBounds: [25, 6, 154, 160],
     category: "label",
     displayOrder: 6,
     width: 204,
@@ -78,7 +78,7 @@ export const partners: readonly Partner[] = [
   {
     id: "le360",
     name: "Le360",
-    assetPath: "/branding/Label Partners/le360.png",
+    assetPath: "/branding/partner-logos-transparent/le360.png",
     artworkBounds: [0, 137, 509, 236],
     category: "label",
     displayOrder: 7,
@@ -88,7 +88,7 @@ export const partners: readonly Partner[] = [
   {
     id: "spotify",
     name: "Spotify",
-    assetPath: "/branding/Label Store Partners/spotify.png",
+    assetPath: "/branding/partner-logos-transparent/spotify.png",
     category: "store",
     displayOrder: 1,
     width: 411,
@@ -99,12 +99,12 @@ export const partners: readonly Partner[] = [
     id: "deezer",
     name: "Deezer",
     assetPath: "/branding/Label Store Partners/Deezer.png",
+    artworkBounds: [30, 60, 948, 223],
     category: "store",
     displayOrder: 2,
     width: 1000,
     height: 350,
     website: "https://deezer.com",
-    lightGround: true,
   },
   {
     id: "apple-music",
@@ -116,12 +116,11 @@ export const partners: readonly Partner[] = [
     width: 3840,
     height: 2160,
     website: "https://music.apple.com",
-    lightGround: true,
   },
   {
     id: "amazon-music",
     name: "Amazon Music",
-    assetPath: "/branding/Label Store Partners/amzon.png",
+    assetPath: "/branding/partner-logos-transparent/amazon-music.png",
     artworkBounds: [244, 106, 512, 352],
     category: "store",
     displayOrder: 4,
@@ -139,7 +138,6 @@ export const partners: readonly Partner[] = [
     width: 3840,
     height: 2160,
     website: "https://shazam.com",
-    lightGround: true,
   },
   {
     id: "tiktok",
@@ -150,7 +148,6 @@ export const partners: readonly Partner[] = [
     width: 1280,
     height: 373,
     website: "https://tiktok.com",
-    lightGround: true,
   },
   {
     id: "youtube-music",
@@ -162,12 +159,12 @@ export const partners: readonly Partner[] = [
     width: 2086,
     height: 1064,
     website: "https://music.youtube.com",
-    lightGround: true,
   },
   {
     id: "beatport",
     name: "Beatport",
-    assetPath: "/branding/Label Store Partners/beatport.jpeg",
+    assetPath: "/branding/partner-logos-transparent/beatport.png",
+    artworkBounds: [24, 25, 689, 217],
     category: "store",
     displayOrder: 8,
     width: 758,
@@ -177,7 +174,8 @@ export const partners: readonly Partner[] = [
   {
     id: "tidal",
     name: "TIDAL",
-    assetPath: "/branding/Label Store Partners/tidal.png",
+    assetPath: "/branding/partner-logos-transparent/tidal.png",
+    artworkBounds: [84, 92, 1178, 177],
     category: "store",
     displayOrder: 9,
     width: 1367,
@@ -194,7 +192,6 @@ export const partners: readonly Partner[] = [
     width: 1600,
     height: 900,
     website: "https://soundcloud.com",
-    lightGround: true,
   },
   {
     id: "anghami",
@@ -206,12 +203,12 @@ export const partners: readonly Partner[] = [
     width: 1024,
     height: 1024,
     website: "https://anghami.com",
-    lightGround: true,
   },
   {
     id: "pandora",
     name: "Pandora",
-    assetPath: "/branding/Label Store Partners/pandora.png",
+    assetPath: "/branding/partner-logos-transparent/pandora.png",
+    artworkBounds: [0, 43, 310, 77],
     category: "store",
     displayOrder: 12,
     width: 310,
@@ -221,7 +218,8 @@ export const partners: readonly Partner[] = [
   {
     id: "napster",
     name: "Napster",
-    assetPath: "/branding/Label Store Partners/napster.png",
+    assetPath: "/branding/partner-logos-transparent/napster.png",
+    artworkBounds: [10, 20, 351, 102],
     category: "store",
     displayOrder: 13,
     width: 372,
@@ -231,7 +229,7 @@ export const partners: readonly Partner[] = [
   {
     id: "boomplay",
     name: "Boomplay",
-    assetPath: "/branding/Label Store Partners/boomplay.png",
+    assetPath: "/branding/partner-logos-transparent/boomplay.png",
     artworkBounds: [0, 32, 276, 116],
     category: "store",
     displayOrder: 14,
@@ -242,7 +240,7 @@ export const partners: readonly Partner[] = [
   {
     id: "audiomack",
     name: "Audiomack",
-    assetPath: "/branding/Label Store Partners/audiomack.png",
+    assetPath: "/branding/partner-logos-transparent/audiomack.png",
     artworkBounds: [0, 28, 170, 103],
     category: "store",
     displayOrder: 15,
@@ -253,7 +251,7 @@ export const partners: readonly Partner[] = [
   {
     id: "yandex-music",
     name: "Yandex Music",
-    assetPath: "/branding/Label Store Partners/yandex.png",
+    assetPath: "/branding/partner-logos-transparent/yandex-music.png",
     artworkBounds: [25, 11, 152, 44],
     category: "store",
     displayOrder: 16,
@@ -264,7 +262,7 @@ export const partners: readonly Partner[] = [
   {
     id: "netease",
     name: "NetEase",
-    assetPath: "/branding/Label Store Partners/netease.png",
+    assetPath: "/branding/partner-logos-transparent/netease.png",
     category: "store",
     displayOrder: 17,
     width: 225,
@@ -274,7 +272,8 @@ export const partners: readonly Partner[] = [
   {
     id: "facebook",
     name: "Facebook",
-    assetPath: "/branding/Label Store Partners/facebook.png",
+    assetPath: "/branding/partner-logos-transparent/facebook.png",
+    artworkBounds: [0, 13, 399, 94],
     category: "store",
     displayOrder: 18,
     width: 413,
@@ -284,7 +283,8 @@ export const partners: readonly Partner[] = [
   {
     id: "triller",
     name: "Triller",
-    assetPath: "/branding/Label Store Partners/triller.png",
+    assetPath: "/branding/partner-logos-transparent/triller.png",
+    artworkBounds: [9, 22, 248, 137],
     category: "store",
     displayOrder: 19,
     width: 279,
