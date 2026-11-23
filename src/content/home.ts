@@ -11,6 +11,8 @@ type Partner = {
 };
 
 export const home = {
+  coverDescription:
+    "We’re a Moroccan non-profit dedicated to music, culture and artistic development.",
   organisation: [
     "Sounds of Morocco is a non-profit electronic music development organisation and independent record label based in Morocco, North Africa.",
     "Our mission is to support and develop a new generation of electronic and traditional artists by fostering an inclusive, diverse, and forward-thinking music ecosystem.",

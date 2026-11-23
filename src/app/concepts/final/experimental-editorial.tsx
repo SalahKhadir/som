@@ -1,22 +1,26 @@
-import type { CSSProperties } from "react";
+import { Fragment, type CSSProperties } from "react";
+import type { HeadingLine } from "../../home-content";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDownRight } from "lucide-react";
 import { SomLogo } from "@/components/som-logo";
+import { home } from "@/content/home";
 import { Poster } from "../experimental/poster";
 import { SignalDesk } from "../experimental/signal-desk";
 import styles from "./final.module.css";
 
 export function EditorialCover({
-  introduction = "We’re a Moroccan non-profit dedicated to music, culture and artistic development.",
+  introduction = home.coverDescription,
   stripNote,
   staticEcho = false,
   strip = false,
+  Line = Fragment,
 }: {
   introduction?: string;
   stripNote?: string;
   staticEcho?: boolean;
   strip?: boolean;
+  Line?: HeadingLine;
 }) {
   const cover = (
     <div
@@ -26,9 +30,9 @@ export function EditorialCover({
     >
       <div className={styles.lead}>
         <h1>
-          Sounds
+          <Line>Sounds</Line>
           <br />
-          <em>of</em> Morocco
+          <Line><em>of</em> Morocco</Line>
         </h1>
         <p>{introduction}</p>
       </div>

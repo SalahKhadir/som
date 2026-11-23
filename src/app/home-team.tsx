@@ -1,8 +1,9 @@
 import Image from "next/image";
 import { teamMembers } from "@/content/team";
+import type { HeadingLine } from "./home-content";
 import styles from "./home.module.css";
 
-export function HomeTeam() {
+export function HomeTeam({ Line }: { Line: HeadingLine }) {
   return (
     <section
       className={styles.team}
@@ -10,7 +11,9 @@ export function HomeTeam() {
       tabIndex={-1}
       aria-labelledby="team-title"
     >
-      <h2 id="team-title">OUR TEAM</h2>
+      <h2 id="team-title">
+        <Line>OUR TEAM</Line>
+      </h2>
       <ul className={styles.roster} role="list">
         {teamMembers
           .toSorted((a, b) => a.displayOrder - b.displayOrder)
