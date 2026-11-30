@@ -1,4 +1,7 @@
 .hero {
+  position: relative;
+  isolation: isolate;
+  background: var(--som-navy) url("/branding/graphics/hero-poster.webp") center / cover no-repeat;
   min-height: 100svh;
   display: grid;
   place-items: center;
@@ -7,108 +10,54 @@
   color: var(--som-cream);
 }
 
-.composition {
-  position: relative;
-  container-type: inline-size;
-  width: min(72%, 68rem, 194svh);
+.video,
+.hero::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 
-.artwork {
-  display: grid;
-  align-items: center;
+.video {
+  z-index: -2;
+  object-fit: cover;
 }
 
-.artwork::before,
-.artwork::after {
+.hero::after {
   content: "";
-  grid-area: 1 / 1;
-  width: 28.8%;
-  aspect-ratio: 1705 / 2524;
-  /* Each half uses the corresponding edge of the same official symbol. */
-  background: url("./som-symbol.webp") left center / 200% 100% no-repeat;
+  z-index: -1;
+  background: rgb(1 6 12 / 49%);
 }
 
-.artwork::after {
-  justify-self: end;
-  background-position: right center;
+.playback {
+  position: absolute;
+  z-index: 1;
+  right: var(--spacing-gutter);
+  bottom: 1rem;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: var(--som-black);
+  color: var(--som-cream);
+}
+
+.composition {
+  width: min(88%, 40rem);
+  text-align: center;
 }
 
 .wordmark {
-  grid-area: 1 / 1;
-  justify-self: center;
-  width: 53.5%;
   margin: 0;
-  line-height: 0;
-}
-
-.wordmark img {
-  width: 100%;
-  height: auto;
-  aspect-ratio: 2000 / 695;
-  object-fit: contain;
+  font: 700 clamp(5rem, 16vw, 15rem) / 0.9 var(--font-brand);
+  letter-spacing: -0.065em;
 }
 
 .description {
-  position: absolute;
-  inset-inline: 32%;
-  bottom: 3.4%;
-  margin: 0;
-  font: 400 clamp(1rem, 1.4cqi, 1.85rem) / 1.52 var(--font-body);
-}
-
-@media (max-width: 60rem), (max-height: 32rem) {
-  .composition {
-    width: min(88%, 170svh);
-  }
-
-  .artwork::before,
-  .artwork::after {
-    width: 24%;
-    aspect-ratio: 659 / 974;
-    background-image: url("/branding/logos/som-symbol-cream.webp");
-  }
-
-  .wordmark {
-    width: 64%;
-  }
-
-  .description {
-    position: static;
-    max-width: min(30ch, calc(100% - 1.5rem));
-    margin: clamp(2rem, 6svh, 4rem) auto 0;
-    text-align: center;
-  }
-}
-
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  .artwork::before,
-  .artwork::after {
-    --edge-offset: calc((100vw - 100cqi) / 2 + 100%);
-    --slide-distance: calc(-1 * var(--edge-offset));
-    animation: close-in 950ms cubic-bezier(0.22, 0.78, 0.24, 1) backwards;
-  }
-
-  .artwork::after {
-    --slide-distance: var(--edge-offset);
-  }
-
-  .description {
-    animation: introduce 600ms cubic-bezier(0.22, 0.78, 0.24, 1) 450ms backwards;
-  }
-
-  :global(#som-intro[open]) ~ main .hero .artwork::before,
-  :global(#som-intro[open]) ~ main .hero .artwork::after,
-  :global(#som-intro[open]) ~ main .hero .description {
-    animation-play-state: paused;
-  }
-}
-
-@keyframes close-in {
-  from { transform: translateX(var(--slide-distance)); }
-  to { transform: translateX(0); }
-}
-
-@keyframes introduce {
-  from { opacity: 0; transform: translateY(12px); }
-  to { opacity: 1; transform: translateY(0); }
+  max-width: 34ch;
+  margin: clamp(1rem, 3vw, 2rem) auto 0;
+  font: 400 clamp(1rem, 1.6vw, 1.375rem) / 1.52 var(--font-body);
 }

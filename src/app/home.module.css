@@ -75,6 +75,45 @@
   list-style: none;
 }
 
+.teamGallery {
+  position: relative;
+}
+
+.teamCarousel {
+  height: clamp(24rem, 47vw, 42rem);
+}
+
+.teamCarousel[data-available="false"] {
+  position: absolute;
+  inset-inline: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.categoryArtwork {
+  display: block;
+  width: min(100%, 48rem);
+  height: auto;
+  margin-block-start: 1rem;
+}
+
+.groupTitle {
+  margin-block-start: var(--spacing-section);
+  font: italic 400 clamp(1.75rem, 3.5vw, 3.5rem)/1.1 var(--font-editorial);
+  letter-spacing: -0.035em;
+}
+
+.portraitPlaceholder {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  padding: 0.5rem;
+  background: var(--som-cream);
+  color: var(--som-navy);
+  font: italic 400 1rem/1.3 var(--font-editorial);
+  text-align: center;
+}
+
 .portrait {
   position: relative;
   isolation: isolate;
@@ -89,7 +128,7 @@
   inset-inline: 0;
   bottom: 6%;
   aspect-ratio: 1920 / 1068;
-  mask: url("/branding/graphics/Shape-4-team-mask.webp") center / contain no-repeat;
+  mask: url("/branding/graphics/shapes/FORM-04.png") 52.6% 50% / 133.5% auto no-repeat;
   background-color: var(--som-cream);
   pointer-events: none;
 }
@@ -116,6 +155,7 @@
 .memberRole {
   margin-top: 0.5rem;
   color: var(--som-cyan);
+  text-wrap: pretty;
 }
 
 @media (width < 20rem) {
