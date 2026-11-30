@@ -1,0 +1,48 @@
+.sands.sands {
+  overflow: clip;
+  background: var(--som-navy);
+}
+
+.sands.sands::after {
+  content: none;
+}
+
+.field {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    url("/branding/textures/grain.png") repeat,
+    linear-gradient(55deg, var(--som-black), var(--som-navy) 38%, var(--som-blue) 70%, var(--som-navy));
+}
+
+.field[data-ready="true"] {
+  background: var(--som-navy);
+}
+
+.field canvas {
+  visibility: hidden;
+}
+
+.field[data-ready="true"] canvas {
+  visibility: visible;
+  opacity: 0.48;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .control.control { display: none; }
+}
+
+.logo {
+  width: min(78vw, 31.25rem);
+  margin: 0 auto;
+  line-height: 0;
+}
+
+.logo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
