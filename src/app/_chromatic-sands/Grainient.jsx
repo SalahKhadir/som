@@ -84,6 +84,10 @@ vec2 warp(vec2 p) {
     q = mat2(cos(turn), sin(turn), -sin(turn), cos(turn)) * q;
   } else {
     q += vec2(-uDir.y, uDir.x) * uTime * 0.45;
+    float across = dot(p, vec2(-uDir.y, uDir.x));
+    float phase = across * 5.5 - uTime * 6.0;
+    float crest = sin(phase) * 0.18 + sin(phase * 2.0 + 0.8) * 0.045;
+    p += uDir * crest * uFlow * uSettle;
   }
   return p + drift(q + uSeed, uTime) * uFlow * uScale * uSettle;
 }
@@ -519,9 +523,10 @@ const Grainient = ({
       raf = 0;
       if (!visible || document.hidden || gl.isContextLost()) return;
       const s = settingsRef.current;
-      const dt = last ? clamp((now - last) / 1000, 0.001, 0.05) : 1 / 60;
+      const elapsed = last ? (now - last) / 1000 : 0;
+      const dt = clamp(elapsed, 0.001, 0.05);
       last = now;
-      if (!motion.matches) time += dt * s.speed * 0.16;
+      if (!motion.matches) time += Math.min(elapsed, 0.15) * s.speed * 0.16;
       if (introClock < 1) introClock = Math.min(1, introClock + dt / INTRO_SECONDS);
       grainClock += dt;
       if (s.grainAnimated && !motion.matches && grainClock > 1 / 24) {
