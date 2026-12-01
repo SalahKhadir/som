@@ -1,6 +1,7 @@
 .sands.sands {
   overflow: clip;
   background: var(--som-navy);
+  padding-block-start: 6rem;
 }
 
 .sands.sands::after {

@@ -17,7 +17,7 @@ const primaryLinks = [
   { label: "Submit", href: "/submit" },
 ] as const;
 
-export function SiteHeader() {
+export function SiteHeader({ overlay = false }: { overlay?: boolean }) {
   const pathname = usePathname();
   const [openPath, setOpenPath] = useState<string | null>(null);
   const open = openPath === pathname;
@@ -33,6 +33,7 @@ export function SiteHeader() {
   return (
     <header
       className={styles.header}
+      data-overlay={overlay || undefined}
       onKeyDown={(event) => {
         if (event.key === "Escape" && open) {
           event.preventDefault();

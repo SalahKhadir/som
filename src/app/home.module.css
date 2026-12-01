@@ -1,3 +1,7 @@
+.homePage {
+  position: relative;
+}
+
 .organisation,
 .team,
 .footer {
@@ -80,7 +84,25 @@
 }
 
 .teamCarousel {
-  height: clamp(24rem, 47vw, 42rem);
+  position: relative;
+  height: clamp(35rem, 62vw, 56rem);
+}
+
+.teamPlayback {
+  position: absolute;
+  inset: 0 0 auto auto;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: var(--som-cream);
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  background: var(--som-navy);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .teamPlayback { display: none; }
 }
 
 .teamCarousel[data-available="false"] {

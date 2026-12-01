@@ -27,12 +27,12 @@ export function HomeContent({
   const [introduction, ...description] = home.organisation;
 
   return (
-    <div className={editorial.page} data-theme="midnight">
+    <div className={`${editorial.page} ${styles.homePage}`} data-theme="midnight">
       <SomIntro />
       <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <SiteHeader />
+      <SiteHeader overlay={Boolean(hero)} />
       <main id="main" tabIndex={-1}>
         {hero ?? <EditorialCover staticEcho Line={Line} />}
         <section

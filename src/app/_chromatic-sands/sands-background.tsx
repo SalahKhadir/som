@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { Pause, Play } from "lucide-react";
-import hero from "../../_monumental-hero/monumental.module.css";
+import hero from "../_monumental-hero/monumental.module.css";
 import Grainient from "./Grainient";
 import styles from "./sands.module.css";
 

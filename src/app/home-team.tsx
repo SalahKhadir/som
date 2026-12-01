@@ -36,9 +36,11 @@ function TeamRoster({ group }: { group: TeamGroup }) {
 }
 
 const slides: TeamSlide[] = teamCategories.flatMap(({ id, title, image }) => [
-  { src: image, title, artwork: true, aspect: 16 / 9 },
+  { id, src: image, title, artwork: true, aspect: 16 / 9 },
   ...teamMembers.filter((member) => member.group === id).map((member) => ({
+    id: member.id,
     src: member.portraitPath,
+    position: member.portraitPosition,
     title: member.displayName,
     subtitle: member.portraitPath ? member.role : `${member.role} · Portrait unavailable`,
   })),
