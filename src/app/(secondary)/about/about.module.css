@@ -35,8 +35,11 @@
   z-index: -1;
   background:
     var(--grain),
-    radial-gradient(ellipse at 79% 80%, color-mix(in srgb, var(--som-pink) 62%, var(--som-black)), transparent 54%),
-    linear-gradient(143deg, var(--som-black) 8%, var(--som-navy) 39%, var(--som-blue) 75%, var(--som-black));
+    linear-gradient(180deg, color-mix(in srgb, var(--som-navy) 74%, transparent), transparent 26%),
+    radial-gradient(ellipse 17% 21% at 89% 39%, color-mix(in srgb, #FDFBE3 25%, transparent), transparent 83%),
+    radial-gradient(ellipse 33% 48% at 90% 43%, color-mix(in srgb, var(--som-cyan) 24%, transparent), transparent 88%),
+    radial-gradient(ellipse 59% 54% at 89% 95%, color-mix(in srgb, var(--som-pink) 75%, transparent), transparent 88%),
+    linear-gradient(132deg, var(--som-black) 0%, var(--som-navy) 15%, var(--som-navy) 46%, var(--som-blue) 78%, var(--som-navy));
 }
 
 @media (max-width: 739px) {

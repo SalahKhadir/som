@@ -6,10 +6,7 @@ export function ComingSoon() {
   return (
     <main className={styles.canvas}>
       <div className={styles.backdrop} aria-hidden="true">
-        <div className={`${styles.cloud} ${styles.cloudPink}`} />
-        <div className={`${styles.cloud} ${styles.cloudBlue}`} />
-        <div className={`${styles.cloud} ${styles.cloudCyan}`} />
-        <div className={`${styles.cloud} ${styles.cloudDepth}`} />
+        <div className={styles.duneField} />
         <div className={styles.centerCradle} />
       </div>
       <div className={styles.grain} aria-hidden="true" />

@@ -3,16 +3,17 @@
   inset: 0;
   z-index: 90;
   pointer-events: none;
-  background-color: var(--som-black);
+  background-color: var(--som-navy);
   background-image:
     url("/branding/textures/grain.png"),
-    radial-gradient(ellipse at 90% 14%, color-mix(in srgb, var(--som-cyan) 28%, transparent), transparent 37%),
+    radial-gradient(ellipse 19% 22% at 79% 22%, color-mix(in srgb, #FDFBE3 27%, transparent), transparent 82%),
+    radial-gradient(ellipse 53% 63% at 94% 100%, color-mix(in srgb, var(--som-pink) 84%, transparent), transparent 84%),
     linear-gradient(110deg,
       var(--som-black) 0%,
-      var(--som-navy) 28%,
-      color-mix(in srgb, var(--som-blue) 70%, var(--som-navy)) 51%,
-      color-mix(in srgb, var(--som-pink) 72%, var(--som-black)) 77%,
-      var(--som-navy) 100%);
+      var(--som-navy) 12%,
+      var(--som-blue) 43%,
+      color-mix(in srgb, var(--som-cyan) 20%, var(--som-blue)) 74%,
+      color-mix(in srgb, var(--som-cyan) 8%, var(--som-navy)) 100%);
 }
 
 @media (prefers-reduced-motion: reduce) {

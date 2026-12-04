@@ -38,7 +38,7 @@ body {
     max(1.5rem, env(safe-area-inset-left), 6vw);
   background:
     radial-gradient(ellipse 92% 76% at 64% 48%, color-mix(in srgb, var(--som-navy) 82%, var(--som-black)), transparent 82%),
-    linear-gradient(138deg, var(--som-black) 6%, var(--som-navy) 54%, var(--som-black) 96%);
+    linear-gradient(138deg, var(--som-black) 0%, var(--som-navy) 30%, var(--som-navy) 100%);
   color: var(--som-cream);
 }
 
@@ -55,81 +55,24 @@ body {
   overflow: clip;
 }
 
-.cloud {
+.dune-field {
   position: absolute;
-  inset: -26%;
+  inset: -25%;
   pointer-events: none;
-  filter: blur(clamp(28px, 3.8vw, 54px));
-}
-
-.cloud-pink {
   background:
-    radial-gradient(
-      ellipse 46% 42% at 24% 68%,
-      color-mix(in srgb, var(--som-pink) 64%, transparent) 0%,
-      color-mix(in srgb, var(--som-pink) 30%, transparent) 38%,
-      color-mix(in srgb, var(--som-navy) 32%, transparent) 68%,
-      transparent 100%
-    ),
-    radial-gradient(
-      ellipse 34% 38% at 88% 20%,
-      color-mix(in srgb, var(--som-pink) 56%, transparent) 0%,
-      color-mix(in srgb, var(--som-pink) 22%, transparent) 44%,
-      transparent 82%
-    );
-}
-
-.cloud-blue {
-  background:
-    radial-gradient(
-      ellipse 52% 56% at 70% 54%,
-      color-mix(in srgb, var(--som-blue) 76%, transparent) 0%,
-      color-mix(in srgb, var(--som-navy) 78%, transparent) 48%,
-      transparent 86%
-    ),
-    radial-gradient(
-      ellipse 42% 38% at 26% 28%,
-      color-mix(in srgb, var(--som-blue) 52%, transparent) 0%,
-      color-mix(in srgb, var(--som-navy) 46%, transparent) 52%,
-      transparent 84%
-    );
-}
-
-.cloud-cyan {
-  background:
-    radial-gradient(
-      ellipse 38% 32% at 78% 26%,
-      color-mix(in srgb, var(--som-cyan) 48%, transparent) 0%,
-      color-mix(in srgb, var(--som-blue) 36%, transparent) 42%,
-      transparent 78%
-    ),
-    radial-gradient(
-      ellipse 34% 30% at 22% 78%,
-      color-mix(in srgb, var(--som-cyan) 36%, transparent) 0%,
-      color-mix(in srgb, var(--som-blue) 26%, transparent) 44%,
-      transparent 78%
-    ),
-    radial-gradient(
-      ellipse 28% 24% at 64% 76%,
-      color-mix(in srgb, var(--som-cyan) 34%, transparent) 0%,
-      transparent 76%
-    );
-}
-
-.cloud-depth {
-  background:
-    radial-gradient(
-      ellipse 44% 44% at 14% 18%,
-      color-mix(in srgb, var(--som-black) 88%, transparent) 8%,
-      color-mix(in srgb, var(--som-black) 52%, transparent) 48%,
-      transparent 82%
-    ),
-    radial-gradient(
-      ellipse 40% 42% at 86% 84%,
-      color-mix(in srgb, var(--som-black) 82%, transparent) 8%,
-      color-mix(in srgb, var(--som-navy) 54%, transparent) 50%,
-      transparent 84%
-    );
+    radial-gradient(ellipse 70% 55% at 78% 28% in oklab,
+      color-mix(in srgb, var(--som-cyan) 23%, var(--som-blue)),
+      color-mix(in srgb, var(--som-blue) 58%, transparent) 40%,
+      transparent 76%),
+    radial-gradient(ellipse 82% 78% at 59% 68% in oklab,
+      color-mix(in srgb, var(--som-pink) 58%, var(--som-navy)),
+      color-mix(in srgb, var(--som-pink) 36%, transparent) 47%,
+      transparent 83%),
+    linear-gradient(146deg in oklab,
+      var(--som-black),
+      var(--som-navy) 29%,
+      color-mix(in srgb, #FDFBE3 13%, var(--som-blue)) 65%,
+      var(--som-navy));
 }
 
 .center-cradle {
@@ -227,50 +170,8 @@ body {
 }
 
 @media (max-width: 47.99rem) {
-  .cloud-pink {
-    background:
-      radial-gradient(
-        ellipse 70% 42% at 22% 72%,
-        color-mix(in srgb, var(--som-pink) 64%, transparent) 0%,
-        color-mix(in srgb, var(--som-pink) 28%, transparent) 42%,
-        transparent 88%
-      ),
-      radial-gradient(
-        ellipse 58% 34% at 84% 16%,
-        color-mix(in srgb, var(--som-pink) 56%, transparent) 0%,
-        color-mix(in srgb, var(--som-pink) 20%, transparent) 48%,
-        transparent 84%
-      );
-  }
-
-  .cloud-blue {
-    background:
-      radial-gradient(
-        ellipse 74% 46% at 72% 46%,
-        color-mix(in srgb, var(--som-blue) 74%, transparent) 0%,
-        color-mix(in srgb, var(--som-navy) 74%, transparent) 48%,
-        transparent 86%
-      ),
-      radial-gradient(
-        ellipse 58% 34% at 24% 28%,
-        color-mix(in srgb, var(--som-blue) 48%, transparent) 0%,
-        transparent 82%
-      );
-  }
-
-  .cloud-cyan {
-    background:
-      radial-gradient(
-        ellipse 58% 30% at 78% 24%,
-        color-mix(in srgb, var(--som-cyan) 48%, transparent) 0%,
-        color-mix(in srgb, var(--som-blue) 32%, transparent) 44%,
-        transparent 82%
-      ),
-      radial-gradient(
-        ellipse 56% 28% at 24% 80%,
-        color-mix(in srgb, var(--som-cyan) 38%, transparent) 0%,
-        transparent 80%
-      );
+  .dune-field {
+    transform-origin: 66% 59%;
   }
 
   .composition {
@@ -283,27 +184,15 @@ body {
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .cloud,
+  .dune-field,
   .logo-ring,
   .logo-arcs-left,
   .logo-arcs-right {
     will-change: transform, opacity;
   }
 
-  .cloud-pink {
-    animation: drift-pink 18s ease-in-out infinite;
-  }
-
-  .cloud-blue {
-    animation: drift-blue 22s ease-in-out infinite;
-  }
-
-  .cloud-cyan {
-    animation: drift-cyan 16s ease-in-out infinite;
-  }
-
-  .cloud-depth {
-    animation: drift-depth 20s ease-in-out infinite;
+  .dune-field {
+    animation: dune-drift 24s ease-in-out infinite alternate;
   }
 
   .logo-ring {
@@ -320,7 +209,7 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .cloud,
+  .dune-field,
   .logo-ring,
   .logo-arcs-left,
   .logo-arcs-right {
@@ -331,63 +220,17 @@ body {
   }
 }
 
-@keyframes drift-pink {
-  0%,
-  100% {
-    transform: translate3d(-8%, 6%, 0) scale(1) rotate(-6deg);
-    opacity: 0.92;
+@keyframes dune-drift {
+  0% {
+    transform: translate3d(-5%, 4%, 0) rotate(-5deg);
   }
-  33% {
-    transform: translate3d(11%, -8%, 0) scale(1.1) rotate(7deg);
-    opacity: 1;
-  }
-  67% {
-    transform: translate3d(-5%, -6%, 0) scale(1.03) rotate(-2deg);
-    opacity: 0.86;
-  }
-}
 
-@keyframes drift-blue {
-  0%,
-  100% {
-    transform: translate3d(9%, -6%, 0) scale(1.02) rotate(5deg);
-    opacity: 0.9;
+  55% {
+    transform: translate3d(1%, -2%, 0) rotate(2deg) scale(1.06);
   }
-  36% {
-    transform: translate3d(-11%, 8%, 0) scale(0.96) rotate(-8deg);
-    opacity: 1;
-  }
-  70% {
-    transform: translate3d(6%, 9%, 0) scale(1.08) rotate(3deg);
-    opacity: 0.88;
-  }
-}
 
-@keyframes drift-cyan {
-  0%,
   100% {
-    transform: translate3d(7%, 5%, 0) scale(1) rotate(0deg);
-    opacity: 0.88;
-  }
-  34% {
-    transform: translate3d(-13%, -6%, 0) scale(1.11) rotate(-7deg);
-    opacity: 1;
-  }
-  68% {
-    transform: translate3d(10%, -9%, 0) scale(0.98) rotate(6deg);
-    opacity: 0.94;
-  }
-}
-
-@keyframes drift-depth {
-  0%,
-  100% {
-    transform: translate3d(-4%, -4%, 0) scale(1);
-    opacity: 0.92;
-  }
-  50% {
-    transform: translate3d(7%, 6%, 0) scale(1.08);
-    opacity: 0.78;
+    transform: translate3d(7%, -4%, 0) rotate(7deg) scale(1.09);
   }
 }
 
