@@ -1,0 +1,324 @@
+.canvas {
+  --cs-black: var(--som-black, #01060C);
+  --cs-navy: var(--som-navy, #122658);
+  --cs-pink: var(--som-pink, #FF0087);
+  --cs-blue: var(--som-blue, #0F5FDC);
+  --cs-cyan: var(--som-cyan, #ADE4E7);
+  --cs-cream: var(--som-cream, #FDFBE4);
+
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-block-size: 100svh;
+  overflow: clip;
+  padding:
+    max(2.25rem, env(safe-area-inset-top))
+    max(1.5rem, env(safe-area-inset-right), 6vw)
+    max(4.5rem, env(safe-area-inset-bottom))
+    max(1.5rem, env(safe-area-inset-left), 6vw);
+  background:
+    radial-gradient(ellipse 90% 70% at 62% 52%, color-mix(in srgb, var(--cs-navy) 64%, var(--cs-black)), transparent 78%),
+    var(--cs-black);
+  color: var(--cs-cream);
+}
+
+.backdrop,
+.grain {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.backdrop {
+  z-index: -2;
+  overflow: clip;
+}
+
+.cloud {
+  position: absolute;
+  inset: -24%;
+  pointer-events: none;
+  filter: blur(clamp(32px, 4.4vw, 60px));
+}
+
+.cloudPrimary {
+  background:
+    radial-gradient(
+      ellipse 48% 42% at 32% 60%,
+      color-mix(in srgb, var(--cs-pink) 42%, transparent) 0%,
+      color-mix(in srgb, var(--cs-pink) 20%, transparent) 38%,
+      color-mix(in srgb, var(--cs-navy) 28%, transparent) 66%,
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 32% 36% at 88% 18%,
+      color-mix(in srgb, var(--cs-pink) 44%, transparent) 0%,
+      color-mix(in srgb, var(--cs-pink) 16%, transparent) 45%,
+      transparent 82%
+    );
+}
+
+.cloudSecondary {
+  background:
+    radial-gradient(
+      ellipse 52% 62% at 66% 48%,
+      color-mix(in srgb, var(--cs-blue) 42%, transparent) 0%,
+      color-mix(in srgb, var(--cs-navy) 68%, transparent) 44%,
+      transparent 84%
+    ),
+    radial-gradient(
+      ellipse 34% 32% at 62% 34%,
+      color-mix(in srgb, var(--cs-cyan) 12%, transparent) 0%,
+      color-mix(in srgb, var(--cs-blue) 18%, transparent) 48%,
+      transparent 82%
+    );
+}
+
+.cloudAccent {
+  background:
+    radial-gradient(
+      ellipse 46% 44% at 14% 84%,
+      var(--cs-black) 10%,
+      color-mix(in srgb, var(--cs-black) 65%, transparent) 48%,
+      transparent 84%
+    ),
+    radial-gradient(
+      ellipse 34% 40% at 44% 12%,
+      color-mix(in srgb, var(--cs-black) 88%, transparent) 12%,
+      transparent 78%
+    ),
+    radial-gradient(
+      ellipse 38% 36% at 80% 78%,
+      color-mix(in srgb, var(--cs-navy) 74%, transparent) 0%,
+      color-mix(in srgb, var(--cs-pink) 18%, transparent) 48%,
+      transparent 84%
+    );
+}
+
+.grain {
+  z-index: -1;
+  background: url("/branding/textures/grain.png") repeat;
+}
+
+.composition {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  gap: clamp(1.35rem, 2.8vw, 2.35rem);
+  inline-size: min(100%, 46rem);
+  text-align: center;
+}
+
+.logoWrap {
+  inline-size: clamp(10.75rem, 32vw, 20.5rem);
+  margin: 0;
+  line-height: 0;
+}
+
+.logo {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  user-select: none;
+}
+
+.copyGroup {
+  display: grid;
+  justify-items: center;
+  gap: clamp(0.75rem, 1.4vw, 1.125rem);
+}
+
+.heading {
+  margin: 0;
+  color: var(--cs-cream);
+  font-family: var(--font-brand, Arial, Helvetica, sans-serif);
+  font-weight: 700;
+  font-size: clamp(2.125rem, 5.8vw, 4.5rem);
+  line-height: 0.94;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.supporting {
+  margin: 0;
+  max-inline-size: 32ch;
+  color: color-mix(in srgb, var(--cs-cream) 92%, var(--cs-cyan));
+  font-family: var(--font-editorial, Georgia, "Times New Roman", serif);
+  font-weight: 400;
+  font-size: clamp(1rem, 1.45vw, 1.25rem);
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
+.motionControl {
+  position: absolute;
+  inset-block-end: max(1rem, env(safe-area-inset-bottom));
+  inset-inline-end: max(1rem, env(safe-area-inset-right));
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-block-size: 44px;
+  min-inline-size: 44px;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid color-mix(in srgb, var(--cs-cream) 28%, transparent);
+  background: color-mix(in srgb, var(--cs-black) 64%, transparent);
+  color: var(--cs-cream);
+  font-family: var(--font-brand, Arial, Helvetica, sans-serif);
+  font-weight: 600;
+  font-size: 0.75rem;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  transition:
+    background-color 160ms var(--ease-press, cubic-bezier(0.2, 0.7, 0.2, 1)),
+    border-color 160ms var(--ease-press, cubic-bezier(0.2, 0.7, 0.2, 1)),
+    color 160ms var(--ease-press, cubic-bezier(0.2, 0.7, 0.2, 1));
+}
+
+.motionControl[hidden] {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .motionControl:hover {
+    background: var(--cs-cream);
+    border-color: var(--cs-cream);
+    color: var(--cs-black);
+  }
+}
+
+.motionControl:active {
+  background: var(--cs-cyan);
+  border-color: var(--cs-cyan);
+  color: var(--cs-black);
+}
+
+.motionControl:focus-visible {
+  outline: 3px solid var(--cs-cyan);
+  outline-offset: 3px;
+}
+
+@media (max-width: 47.99rem) {
+  .cloudPrimary {
+    background:
+      radial-gradient(
+        ellipse 72% 42% at 28% 64%,
+        color-mix(in srgb, var(--cs-pink) 42%, transparent) 0%,
+        color-mix(in srgb, var(--cs-pink) 18%, transparent) 40%,
+        transparent 88%
+      ),
+      radial-gradient(
+        ellipse 54% 34% at 86% 14%,
+        color-mix(in srgb, var(--cs-pink) 44%, transparent) 0%,
+        color-mix(in srgb, var(--cs-pink) 14%, transparent) 46%,
+        transparent 84%
+      );
+  }
+
+  .cloudSecondary {
+    background:
+      radial-gradient(
+        ellipse 74% 48% at 72% 42%,
+        color-mix(in srgb, var(--cs-blue) 42%, transparent) 0%,
+        color-mix(in srgb, var(--cs-navy) 68%, transparent) 46%,
+        transparent 86%
+      ),
+      radial-gradient(
+        ellipse 48% 28% at 62% 28%,
+        color-mix(in srgb, var(--cs-cyan) 11%, transparent) 0%,
+        transparent 80%
+      );
+  }
+
+  .composition {
+    gap: 1.5rem;
+  }
+
+  .logoWrap {
+    inline-size: clamp(10.25rem, 48vw, 15rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cloud {
+    will-change: transform, opacity;
+  }
+
+  .cloudPrimary {
+    animation: drift-primary 34s ease-in-out infinite;
+  }
+
+  .cloudSecondary {
+    animation: drift-secondary 41s ease-in-out infinite;
+  }
+
+  .cloudAccent {
+    animation: drift-accent 29s ease-in-out infinite;
+  }
+
+  .canvas[data-motion="paused"] .cloud {
+    animation-play-state: paused;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud {
+    animation: none;
+    will-change: auto;
+  }
+
+  .motionControl {
+    display: none;
+  }
+}
+
+@keyframes drift-primary {
+  0%,
+  100% {
+    transform: translate3d(-2%, 1%, 0) scale(1) rotate(-1deg);
+    opacity: 0.94;
+  }
+  33% {
+    transform: translate3d(5%, -4%, 0) scale(1.06) rotate(2deg);
+    opacity: 1;
+  }
+  67% {
+    transform: translate3d(-4%, 4%, 0) scale(1.03) rotate(-2deg);
+    opacity: 0.88;
+  }
+}
+
+@keyframes drift-secondary {
+  0%,
+  100% {
+    transform: translate3d(2%, -2%, 0) scale(1.02) rotate(1deg);
+    opacity: 0.9;
+  }
+  38% {
+    transform: translate3d(-5%, 3%, 0) scale(0.98) rotate(-2deg);
+    opacity: 1;
+  }
+  72% {
+    transform: translate3d(4%, 5%, 0) scale(1.05) rotate(2.5deg);
+    opacity: 0.86;
+  }
+}
+
+@keyframes drift-accent {
+  0%,
+  100% {
+    transform: translate3d(0%, 0%, 0) scale(1);
+    opacity: 0.92;
+  }
+  50% {
+    transform: translate3d(-3.5%, -3%, 0) scale(1.04);
+    opacity: 1;
+  }
+}
