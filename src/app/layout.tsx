@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { PageCurtain } from "@/components/page-curtain";
+import { ScrollProgress } from "./scroll-progress";
 import "./globals.css";
 import "./brand.css";
 
@@ -19,7 +21,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <ScrollProgress />
+        <PageCurtain>{children}</PageCurtain>
+      </body>
     </html>
   );
 }

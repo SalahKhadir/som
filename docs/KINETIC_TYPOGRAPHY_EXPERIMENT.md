@@ -1,6 +1,6 @@
 # Kinetic typography for Midnight Editorial
 
-Compare the [approved homepage](http://localhost:3000/) with the [local typography preview](http://localhost:3000/preview/kinetic-type). Both render the same homepage content. Only the preview supplies animated lines. It has `noindex, nofollow` metadata and no public navigation link. Anyone with the URL can open it.
+The `/preview/kinetic-type` route has been retired. This record describes how the preview rendered and animated the same content as the homepage at the time of the experiment.
 
 ## Choreography
 
@@ -25,7 +25,7 @@ All three use `cubic-bezier(0.19, 0.8, 0.24, 1)`. A moving bottom clip trims the
 | `src/app/preview/kinetic-type/kinetic-preview.tsx` | Uses one IntersectionObserver for the two section headings. Each heading is unobserved on entry. The effect cleans up on unmount or a change to reduced motion. |
 | `src/app/preview/kinetic-type/kinetic.module.css` | Owns the timing, clip, transform, opacity and curtain selector. Line boxes reserve their final space throughout the reveal. |
 
-Open the preview URL to enable the experiment for a visit. Remove `src/app/preview/kinetic-type/` to retire it. The shared homepage can continue using its default fragment. The screenshots and this review note live under `docs/`.
+The preview files listed above were removed when the route retired. The review screenshots are included below.
 
 ## Intro and accessibility
 

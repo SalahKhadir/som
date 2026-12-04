@@ -1,30 +1,16 @@
-const artwork = (filename: string) => `/branding/members/${encodeURIComponent(filename)}`;
+export const teamCategories = {
+  leadership: "Leadership & Direction",
+  operations: "Project Management & Operations",
+  partnerships: "Partnerships & Communications",
+  creative: "Creative & Digital",
+} as const;
 
-export const teamCategories = [
-  { id: "leadership", title: "Leadership & Direction", image: artwork("Leadership & \nDirection.png") },
-  { id: "operations", title: "Project Management & Operations", image: artwork("Project Management & Operations.png") },
-  { id: "partnerships", title: "Partnerships & Communications", image: artwork("Partnerships & Communications.png") },
-  {
-    id: "art-direction",
-    title: "Art Direction & Visual Production",
-    image: artwork("Art Direction & Visual Production.png"),
-  },
-  {
-    id: "digital-development",
-    title: "Digital Development",
-    image: artwork("Digital Development.png"),
-  },
-] as const;
-
-export type TeamGroup = (typeof teamCategories)[number]["id"];
-
-type TeamMember = {
+export type TeamMember = {
   id: string;
   displayName: string;
   role: string;
-  group: TeamGroup;
+  group: keyof typeof teamCategories;
   portraitPath: string | null;
-  portraitPosition?: string;
 };
 
 export const teamMembers: readonly TeamMember[] = [
@@ -34,91 +20,89 @@ export const teamMembers: readonly TeamMember[] = [
     role: "Founder & Director",
     group: "leadership",
     portraitPath: "/branding/members/Yassir_RHMT.jpeg",
-    portraitPosition: "center 39%",
-  },
-  {
-    id: "ahmed-kadiri",
-    displayName: "Ahmed KADIRI",
-    role: "Executive Manager & Field Operations",
-    group: "leadership",
-    portraitPath: "/branding/members/Ahmed_KADIRI.jpeg",
-  },
-  {
-    id: "salma-benanaya",
-    displayName: "Salma BENANAYA",
-    role: "Project Manager",
-    group: "operations",
-    portraitPath: "/branding/members/Salma_BENANAYA.jpeg",
-  },
-  {
-    id: "douaa-zenbaa",
-    displayName: "Douaa ZENBAA",
-    role: "Project Management Assistant",
-    group: "operations",
-    portraitPath: "/branding/members/Douaa_ZENBAA.jpeg",
-  },
-  {
-    id: "hamza-ajana",
-    displayName: "Hamza AJANA",
-    role: "Field Operations Coordinator",
-    group: "operations",
-    portraitPath: "/branding/members/Hamza_AJANA.jpeg",
-    portraitPosition: "76% top",
-  },
-  {
-    id: "zineb-moutaouakil",
-    displayName: "Zineb MOUTAOUAKIL",
-    role: "Partnerships & Development Manager",
-    group: "partnerships",
-    portraitPath: "/branding/members/Zineb_MOUTAOUAKIL.jpeg",
   },
   {
     id: "imane-mzerd",
-    displayName: "Imane MZERD",
+    displayName: "Imane Mzerd",
     role: "Communications Manager",
     group: "partnerships",
     portraitPath: "/branding/members/Imane_MZERD.jpeg",
   },
   {
+    id: "salma-benanaya",
+    displayName: "Salma Benanaya",
+    role: "Project Manager",
+    group: "operations",
+    portraitPath: "/branding/members/Salma_BENANAYA.jpeg",
+  },
+  {
+    id: "hamza-ajana",
+    displayName: "Hamza Ajana",
+    role: "Field Operations Coordinator",
+    group: "operations",
+    portraitPath: "/branding/members/Hamza_AJANA.jpeg",
+  },
+  {
+    id: "zineb-moutaouakil",
+    displayName: "Zineb Moutaouakil",
+    role: "Partnerships & Development Manager",
+    group: "partnerships",
+    portraitPath: "/branding/members/Zineb_MOUTAOUAKIL.jpeg",
+  },
+  {
+    id: "douaa-zenbaa",
+    displayName: "Douaa Zenbaa",
+    role: "Project Management Assistant",
+    group: "operations",
+    portraitPath: "/branding/members/Douaa_ZENBAA.jpeg",
+  },
+  {
     id: "aya-idmairi",
-    displayName: "Aya IDMAIRI",
+    displayName: "Aya Idmairi",
     role: "Partnerships & Development Assistant",
     group: "partnerships",
     portraitPath: "/branding/members/Aya_IDMAIRI.jpeg",
   },
   {
     id: "mouna-moustati",
-    displayName: "Mouna MOUSTATI",
+    displayName: "Mouna Moustati",
     role: "PR Manager",
     group: "partnerships",
     portraitPath: "/branding/members/Mouna_MOUSTATI.jpeg",
   },
   {
     id: "salim-berkaoui",
-    displayName: "Salim BERKAOUI",
+    displayName: "Salim Berkaoui",
     role: "Artistic Director & Design",
-    group: "art-direction",
+    group: "creative",
     portraitPath: "/branding/members/Salim_BERKAOUI.jpeg",
   },
   {
     id: "othmane-essadaqa",
     displayName: "Othmane ESSADAQA",
     role: "Graphic Designer",
-    group: "art-direction",
+    group: "creative",
     portraitPath: "/branding/members/Othmane_ESSADAQA.jpeg",
   },
   {
+    id: "saadia-id-hamouch",
+    displayName: "Saadia Id Hamouch",
+    role: "Graphic Designer",
+    group: "creative",
+    portraitPath: "/branding/members/Saadia_ID_HAMOUCH.jpeg",
+  },
+  {
     id: "hatim-fahsi",
-    displayName: "Hatim FAHSI",
+    displayName: "Hatim Fahsi",
     role: "Filmmaker",
-    group: "art-direction",
+    group: "creative",
     portraitPath: "/branding/members/Hatim_FAHSI.jpeg",
   },
   {
     id: "salah-khadir",
-    displayName: "Salah KHADIR",
+    displayName: "Salah Khadir",
     role: "Web Developer",
-    group: "digital-development",
+    group: "creative",
     portraitPath: "/branding/members/Salah_KHADIR.jpeg",
   },
 ];

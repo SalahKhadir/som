@@ -1,0 +1,9 @@
+.bar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 4;
+  block-size: 3px;
+  background: var(--som-pink);
+  pointer-events: none;
+  transform-origin: left center;
+}

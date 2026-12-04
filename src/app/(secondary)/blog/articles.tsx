@@ -1,5 +1,6 @@
 import type { StaticImageData } from "next/image";
 import type { ReactNode } from "react";
+import { journalSlugs } from "@/content/journal-slugs";
 import residency from "./plates/residency.webp";
 import simane from "./plates/simane.webp";
 import salahFafah from "./plates/salah-fafah.webp";
@@ -20,7 +21,7 @@ export type JournalArticle = {
 };
 
 export const residencyArticle: JournalArticle = {
-  slug: "artistic-residencies-experimentation-cultural-exchange",
+  slug: journalSlugs.residency,
   title:
     "Artistic Residencies: A Space for Experimentation & Cultural Exchange",
   category: "Feature",
@@ -83,7 +84,7 @@ export const residencyArticle: JournalArticle = {
 };
 
 const kassettaArticle: JournalArticle = {
-  slug: "welcome-kassetta-label-executive-producer",
+  slug: journalSlugs.kassetta,
   title: "Welcome Kassetta — Label & Executive Producer",
   category: "Label News",
   publishedAt: "2025-06-07T10:00:00.000Z",
@@ -113,7 +114,7 @@ const kassettaArticle: JournalArticle = {
 };
 
 const blend37Article: JournalArticle = {
-  slug: "discover-our-partner-blend37-tiznit",
+  slug: journalSlugs.blend37,
   title: "Discover our partner in Tiznit, Souss Massa — L'Blend",
   category: "Partnership",
   publishedAt: "2025-06-06T10:00:00.000Z",
@@ -152,7 +153,7 @@ const blend37Article: JournalArticle = {
 };
 
 const salahFafahArticle: JournalArticle = {
-  slug: "artist-announcement-salah-fafah",
+  slug: journalSlugs.salahFafah,
   title: "ARTIST ANNOUNCEMENT | SALAH FAFAH",
   category: "Artist Announcement",
   publishedAt: "2025-06-05T10:00:00.000Z",
@@ -217,7 +218,7 @@ const salahFafahArticle: JournalArticle = {
 };
 
 const simaneArticle: JournalArticle = {
-  slug: "artist-announcement-simane",
+  slug: journalSlugs.simane,
   title: "ARTIST ANNOUNCEMENT | SIMANE",
   category: "Artist Announcement",
   publishedAt: "2025-06-04T10:00:00.000Z",

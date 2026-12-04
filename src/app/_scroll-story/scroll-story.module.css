@@ -34,10 +34,6 @@
   transition: transform 280ms cubic-bezier(0.22, 0.7, 0.2, 1);
 }
 
-.story[data-journey="active"] header[data-scrolled] {
-  background-color: var(--som-navy);
-}
-
 .story[data-journey="active"] header[inert] {
   transform: translateY(-101%);
 }

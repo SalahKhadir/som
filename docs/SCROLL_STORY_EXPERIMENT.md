@@ -1,6 +1,6 @@
 # SOM scroll story
 
-[Open the local preview](http://localhost:3000/preview/scroll-story)
+The `/preview/scroll-story` route has been retired. The scroll story runs on the [homepage](../src/app/page.tsx).
 
 Scroll from the hero into Organisation and back. The large SOM wordmark moves into the smaller mark’s space beside the heading. On phones, its destination is the slot above the heading. The browser uses its ordinary document scroll throughout.
 
@@ -10,7 +10,7 @@ The brief attachment contained text only. The current homepage provided the visu
 
 The visible travelling mark **is the original image inside the hero heading**. Its parent heading reserves the source rectangle, and the original decorative Organisation image reserves the destination rectangle. While the journey is active, the destination has `visibility: hidden`. The hero allows its image to paint across the section boundary while the separate atmospheric field retains its own clipping. The image ignores pointer events. Its existing alternative text gives the heading its accessible name.
 
-The [route](../src/app/preview/scroll-story/page.tsx) composes the homepage and sets its metadata. The [scroll controller](../src/app/_scroll-story/scroll-story.tsx) measures the anchors and updates the mark. The [scoped stylesheet](../src/app/_scroll-story/scroll-story.module.css) handles clipping, header transitions and fallback navigation.
+The [scroll controller](../src/app/_scroll-story/scroll-story.tsx) measures the anchors and updates the mark. The [scoped stylesheet](../src/app/_scroll-story/scroll-story.module.css) handles clipping, header transitions and fallback navigation.
 
 ### Scroll mapping
 

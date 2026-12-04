@@ -7,8 +7,6 @@ type FooterLink = { label: string; href: string };
 
 const explore: readonly FooterLink[] = [
   { label: "About", href: "/about" },
-  { label: "Releases", href: "/releases" },
-  { label: "Music", href: "/music" },
   { label: "Blog", href: "/blog" },
   { label: "Merch", href: "/merch" },
   { label: "Partners", href: "/partners" },

@@ -1,0 +1,108 @@
+.page {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: center;
+  min-block-size: 100dvh;
+  overflow: clip;
+  padding: clamp(2.5rem, 7vh, 6rem) max(1.5rem, 7.5vw);
+  background: var(--som-black);
+  color: var(--som-cream);
+}
+
+.page::after,
+.field {
+  position: absolute;
+  pointer-events: none;
+}
+
+.page::after {
+  content: "";
+  inset: 0;
+  z-index: -1;
+  background: url("/branding/textures/grain.png") repeat;
+}
+
+.field {
+  z-index: -2;
+  inset: -12%;
+  background:
+    radial-gradient(ellipse at 7% 82%, var(--som-black) 3%, transparent 58%),
+    radial-gradient(ellipse 37% 32% at 84% 33%, color-mix(in srgb, var(--som-cyan) 32%, transparent), transparent 100%),
+    radial-gradient(ellipse 49% 34% at 79% 72%, color-mix(in srgb, var(--som-pink) 72%, transparent), transparent 100%),
+    radial-gradient(ellipse 54% 54% at 76% 35%, var(--som-blue), transparent 94%),
+    linear-gradient(126deg, var(--som-black) 12%, var(--som-navy) 56%, var(--som-black) 91%);
+}
+
+.content {
+  inline-size: min(100%, 88rem);
+  margin-inline: auto;
+}
+
+.content h1 {
+  margin: 0;
+}
+
+.code,
+.headline {
+  display: block;
+  color: inherit;
+  font-family: var(--font-brand);
+  font-weight: 700;
+}
+
+.code {
+  font-size: clamp(7rem, 32vw + 1rem, 23rem);
+  line-height: 0.78;
+  letter-spacing: -0.05em;
+}
+
+.headline {
+  max-inline-size: 28ch;
+  margin-block-start: clamp(1.75rem, 4vw, 3.5rem);
+  font-size: clamp(1.25rem, 3.2vw, 2.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.message {
+  margin-block-start: 0.75rem;
+  font: 400 clamp(1rem, 1.65vw, 1.375rem)/1.4 var(--font-editorial);
+}
+
+.home {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  min-block-size: 44px;
+  margin-block-start: clamp(1.25rem, 3vw, 2.5rem);
+  padding: 0.25rem 1rem;
+  border: 1px solid currentColor;
+  font: 700 0.8125rem/1.25 var(--font-brand);
+  text-transform: uppercase;
+}
+
+.home:hover {
+  color: var(--som-black);
+  background: var(--som-cream);
+  border-color: var(--som-cream);
+}
+
+.home:active {
+  color: var(--som-black);
+  background: var(--som-cyan);
+  border-color: var(--som-cyan);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .field {
+    animation: drift 4.5s ease-out;
+  }
+}
+
+@keyframes drift {
+  from { transform: translate(-1%, 1%) rotate(-2deg); }
+  to { transform: none; }
+}

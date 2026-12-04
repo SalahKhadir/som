@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { CurtainLink as Link } from "@/components/page-curtain";
 import { usePathname } from "next/navigation";
 import { useId, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
@@ -9,8 +9,6 @@ import styles from "./site-header.module.css";
 
 const primaryLinks = [
   { label: "About", href: "/about" },
-  { label: "Releases", href: "/releases" },
-  { label: "Music", href: "/music" },
   { label: "Blog", href: "/blog" },
   { label: "Merch", href: "/merch" },
   { label: "Partners", href: "/partners" },
