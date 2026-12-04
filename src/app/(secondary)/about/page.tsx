@@ -1,102 +1,107 @@
 import type { Metadata } from "next";
+import { ArrowDown, Plus } from "lucide-react";
 import { about } from "@/content/about";
+import { AboutShapeJourney } from "./about-shape-journey";
 import styles from "./about.module.css";
 
 export const metadata: Metadata = { title: "About | Sounds of Morocco" };
 
+const programmeNotes = [
+  "We create spaces for experimentation and new forms of expression rooted in Moroccan identity.",
+  "We collaborate with music and cultural practitioners to build skills and expand networks.",
+  "We support emerging electronic and traditional artists as they develop their artistic identity.",
+  "We connect local culture to global sound by working with artists and cultural practitioners.",
+];
+
 export default function AboutPage() {
+  const { organisation, label } = about;
+
   return (
     <article className={styles.about} aria-labelledby="about-title">
+      <AboutShapeJourney />
       <header className={styles.cover}>
-        <p className={styles.identifier}>Sounds of Morocco</p>
-        <h1 id="about-title">ABOUT US</h1>
+        <div className={styles.shell}>
+          <div className={styles.coverBody}>
+            <div className={styles.coverGraphic} data-shape-stop aria-hidden="true">
+              <div className={styles.coverForm} />
+            </div>
+            <h1 id="about-title">
+              <span>Sounds of</span>{" "}
+              <span>Morocco</span>
+            </h1>
+          </div>
+          <div className={styles.coverFoot}>
+            <p>{organisation.deck}</p>
+            <a href="#organisation">About SOM <ArrowDown size={18} aria-hidden="true" /></a>
+          </div>
+        </div>
       </header>
 
-      <section className={styles.chapter} aria-labelledby="organisation-title">
-        <div className={styles.heading}>
-          <h2 id="organisation-title">
-            <span>01 —</span> ORGANISATION
-          </h2>
-          <p>
-            {about.organisation.deck}
-          </p>
+      <section id="organisation" className={styles.organisation} aria-labelledby="organisation-heading">
+        <div className={styles.shell}>
+          <h2 className={styles.chapterLabel} id="organisation-heading">Organisation</h2>
+          <p className={styles.statement}>Heritage meets <em>innovation.</em></p>
+          <div className={styles.organisationLayout}>
+            <div>
+              <p className={styles.lead}>{organisation.opening} {organisation.roots}</p>
+              <div className={styles.organisationCopy}>
+                <p>{organisation.collaboration}</p>
+                <p>{organisation.development}</p>
+                <p>We create spaces where heritage meets innovation, {organisation.conclusion}</p>
+              </div>
+            </div>
+            <div className={styles.shapeStop} data-shape-stop aria-hidden="true" />
+          </div>
         </div>
-        <div className={styles.copy}>
-          <p className={styles.lead}>
-            {about.organisation.opening}{" "}
-            <em>{about.organisation.roots}</em>
-          </p>
-          <p>
-            {about.organisation.collaboration}
-          </p>
-          <p>
-            {about.organisation.development}
-          </p>
-          <div className={styles.listBlock}>
-            <p className={styles.identifier} id="programmes-label">
-              Through our programmes, we offer:
-            </p>
-            <ul aria-labelledby="programmes-label">
-              {about.organisation.programmes.map((programme) => (
-                <li key={programme}>{programme}</li>
+      </section>
+
+      <section className={styles.programmes} aria-labelledby="programmes-heading">
+        <div className={`${styles.shell} ${styles.programmeLayout}`}>
+          <div className={styles.shapeStop} data-shape-stop aria-hidden="true" />
+          <div>
+            <h2 id="programmes-heading">What we do</h2>
+            <div className={styles.programmeIndex}>
+              {organisation.programmes.map((programme, index) => (
+                <details key={programme} name="som-programmes" open={index === 0}>
+                  <summary>
+                    <span>{programme}</span>
+                    <Plus size={22} strokeWidth={1.7} aria-hidden="true" />
+                  </summary>
+                  <p>{programmeNotes[index]}</p>
+                </details>
               ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className={styles.label} aria-labelledby="label-heading">
+        <div className={styles.shell}>
+          <header className={styles.labelPlate}>
+            <div>
+              <h2 id="label-heading">Record label <span>&amp; events</span></h2>
+              <p>{label.deck}</p>
+            </div>
+            <div className={styles.shapeStop} data-shape-stop aria-hidden="true" />
+          </header>
+          <div className={styles.labelBody}>
+            <div>
+              <p>{label.mission}</p>
+              <p>{label.events}</p>
+            </div>
+            <ul aria-label="Record label and event activities">
+              {label.activities.map((activity) => <li key={activity}>{activity}</li>)}
             </ul>
           </div>
-          <p>
-            We create spaces where <strong>heritage meets innovation</strong>,
-            {" "}{about.organisation.conclusion}
-          </p>
         </div>
       </section>
 
-      <section
-        className={`${styles.chapter} ${styles.recordLabel}`}
-        aria-labelledby="label-title"
-      >
-        <div className={styles.heading}>
-          <h2 id="label-title">
-            <span>02 —</span> RECORD LABEL &amp; EVENTS
-          </h2>
-          <p>
-            {about.label.deck}
-          </p>
-        </div>
-        <div className={styles.copy}>
-          <p className={styles.lead}>
-            Sounds of Morocco also operates as an{" "}
-            <em>independent record label</em> and curated event series.
-          </p>
-          <p>
-            {about.label.mission}
-          </p>
-          <p>
-            {about.label.events}
-          </p>
-          <div className={styles.listBlock}>
-            <p className={styles.identifier} id="activities-label">
-              Through this dual approach, we:
-            </p>
-            <ol
-              aria-labelledby="activities-label"
-              className={styles.activities}
-            >
-              {about.label.activities.map((activity, index) => (
-                <li key={activity}>
-                  <span aria-hidden="true">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  {activity}
-                </li>
-              ))}
-            </ol>
-          </div>
+      <section className={styles.closing} aria-labelledby="manifesto-heading">
+        <div className={styles.shell}>
+          <h2 className={styles.chapterLabel} id="manifesto-heading">Manifesto</h2>
+          <p>{about.manifestoOpening} <em>{about.manifestoClosing}</em></p>
         </div>
       </section>
-
-      <p className={styles.manifesto}>
-        {about.manifestoOpening}{" "}
-        <em>{about.manifestoClosing}</em>
-      </p>
     </article>
   );
 }
