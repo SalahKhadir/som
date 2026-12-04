@@ -23,14 +23,15 @@
   <link rel="icon" type="image/png" href="/icon.png">
   <link rel="preload" as="image" href="/branding/logos/logo_BlackBG_web.png">
   <link rel="stylesheet" href="/coming-soon.css">
-  <script src="/motion-toggle.js" defer></script>
 </head>
 <body>
-  <main class="canvas" data-coming-soon data-motion="running">
+  <main class="canvas">
     <div class="backdrop" aria-hidden="true">
-      <div class="cloud cloud-primary"></div>
-      <div class="cloud cloud-secondary"></div>
-      <div class="cloud cloud-accent"></div>
+      <div class="cloud cloud-pink"></div>
+      <div class="cloud cloud-blue"></div>
+      <div class="cloud cloud-cyan"></div>
+      <div class="cloud cloud-depth"></div>
+      <div class="center-cradle"></div>
     </div>
     <div class="grain" aria-hidden="true"></div>
 
@@ -44,7 +45,47 @@
           loading="eager"
           fetchpriority="high"
           decoding="async"
-          class="logo"
+          class="logo-layer logo-s"
+        >
+        <img
+          src="/branding/logos/logo_BlackBG_web.png"
+          alt=""
+          aria-hidden="true"
+          width="2000"
+          height="695"
+          loading="eager"
+          decoding="async"
+          class="logo-layer logo-arcs-left"
+        >
+        <img
+          src="/branding/logos/logo_BlackBG_web.png"
+          alt=""
+          aria-hidden="true"
+          width="2000"
+          height="695"
+          loading="eager"
+          decoding="async"
+          class="logo-layer logo-ring"
+        >
+        <img
+          src="/branding/logos/logo_BlackBG_web.png"
+          alt=""
+          aria-hidden="true"
+          width="2000"
+          height="695"
+          loading="eager"
+          decoding="async"
+          class="logo-layer logo-arcs-right"
+        >
+        <img
+          src="/branding/logos/logo_BlackBG_web.png"
+          alt=""
+          aria-hidden="true"
+          width="2000"
+          height="695"
+          loading="eager"
+          decoding="async"
+          class="logo-layer logo-m"
         >
       </div>
 
@@ -53,20 +94,6 @@
         <p class="supporting">Our new experience is on the way.</p>
       </div>
     </div>
-
-    <button
-      type="button"
-      class="motion-control"
-      data-motion-toggle
-      hidden
-      aria-pressed="false"
-      aria-label="Pause background motion"
-    >
-      <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true">
-        <path d="M2.25 2H4.75V10H2.25V2ZM7.25 2H9.75V10H7.25V2Z" />
-      </svg>
-      <span data-motion-label>Pause motion</span>
-    </button>
   </main>
 </body>
 </html>
