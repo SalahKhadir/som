@@ -32,9 +32,7 @@ export default function JournalPage() {
     <div className={styles.journal}>
       <header className={styles.mast}>
         <div className={styles.nameplate}>
-          <h1>
-            <b>SOM</b> Journal
-          </h1>
+          <h1>SOM Journal</h1>
           <Image
             src={ornament}
             alt=""

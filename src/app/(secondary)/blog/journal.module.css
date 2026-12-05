@@ -20,23 +20,20 @@
 }
 
 .nameplate {
+  align-items: baseline;
   justify-content: space-between;
   padding-block: 1.6cqi 2.3cqi;
 }
 
 .nameplate h1 {
   margin: 0;
-  font: 400 18.6cqi/0.95 var(--font-editorial);
+  font: 400 15.2cqi/0.95 var(--font-editorial);
   letter-spacing: -0.058em;
   white-space: nowrap;
 }
 
-.nameplate b {
-  font: 700 0.71em/1 var(--font-brand);
-  letter-spacing: -0.066em;
-}
-
 .nameplate img {
+  flex: none;
   width: 9.5%;
   height: auto;
   margin-right: 0.6%;

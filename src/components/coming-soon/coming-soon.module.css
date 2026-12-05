@@ -102,19 +102,23 @@
   clip-path: inset(0 69.6% 0 0);
 }
 
+:is(.logoArcsLeft, .logoRing, .logoArcsRight) {
+  inset: 15.25% auto auto 31.25%;
+  inline-size: 32.95%;
+  block-size: 70.07%;
+  transform-origin: center;
+}
+
 .logoArcsLeft {
-  clip-path: inset(0 65.35% 0 30.4%);
-  transform-origin: 47.65% 50.29%;
+  clip-path: inset(0 89.7% 0 0);
 }
 
 .logoRing {
-  clip-path: inset(0 39.35% 0 34.65%);
-  transform-origin: 47.65% 50.29%;
+  clip-path: inset(0 10.7% 0 10.3%);
 }
 
 .logoArcsRight {
-  clip-path: inset(0 30.4% 0 60.65%);
-  transform-origin: 47.65% 50.29%;
+  clip-path: inset(0 0 0 89.3%);
 }
 
 .logoM {
@@ -143,7 +147,7 @@
   margin: 0;
   max-inline-size: 32ch;
   color: color-mix(in srgb, var(--cs-cream) 92%, var(--cs-cyan));
-  font-family: var(--font-editorial, Georgia, "Times New Roman", serif);
+  font-family: var(--font-brand, Arial, Helvetica, sans-serif);
   font-weight: 400;
   font-size: clamp(1rem, 1.45vw, 1.25rem);
   line-height: 1.45;
@@ -252,7 +256,7 @@
   }
   44%,
   92% {
-    transform: translate3d(-1.4%, 0, 0) scale(1.02);
+    transform: translate3d(-4.25%, 0, 0) scale(1.02);
     opacity: 0.78;
   }
 }
@@ -268,7 +272,7 @@
   }
   44%,
   92% {
-    transform: translate3d(1.4%, 0, 0) scale(1.02);
+    transform: translate3d(4.25%, 0, 0) scale(1.02);
     opacity: 0.78;
   }
 }

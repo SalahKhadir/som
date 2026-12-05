@@ -1,5 +1,6 @@
 import Image from "next/image";
 import logo from "../../../public/branding/logos/logo_BlackBG_web.png";
+import symbol from "../../../public/branding/logos/som-symbol-cream.webp";
 import styles from "./coming-soon.module.css";
 
 export function ComingSoon() {
@@ -22,27 +23,27 @@ export function ComingSoon() {
             fetchPriority="high"
           />
           <Image
-            src={logo}
+            src={symbol}
             alt=""
             aria-hidden="true"
             className={`${styles.logoLayer} ${styles.logoArcsLeft}`}
-            sizes="(max-width: 767px) 54vw, 360px"
+            sizes="(max-width: 767px) 18vw, 119px"
             loading="eager"
           />
           <Image
-            src={logo}
+            src={symbol}
             alt=""
             aria-hidden="true"
             className={`${styles.logoLayer} ${styles.logoRing}`}
-            sizes="(max-width: 767px) 54vw, 360px"
+            sizes="(max-width: 767px) 18vw, 119px"
             loading="eager"
           />
           <Image
-            src={logo}
+            src={symbol}
             alt=""
             aria-hidden="true"
             className={`${styles.logoLayer} ${styles.logoArcsRight}`}
-            sizes="(max-width: 767px) 54vw, 360px"
+            sizes="(max-width: 767px) 18vw, 119px"
             loading="eager"
           />
           <Image
