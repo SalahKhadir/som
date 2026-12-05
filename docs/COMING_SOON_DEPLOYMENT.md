@@ -3,7 +3,7 @@
 ## Architecture Summary
 
 - **Local Development (`main` branch):** The full SOM v2 Next.js application runs normally at `http://localhost:3000`, with the Coming Soon experience isolated at `/preview/coming-soon` (`src/components/coming-soon/` + `src/app/preview/coming-soon/page.tsx`).
-- **Public Production (`coming-soon/` directory):** An isolated, zero-JavaScript static holding package containing only `index.html`, `404.html`, `coming-soon.css`, `robots.txt`, `sitemap.xml`, `vercel.json`, and the four approved public branding assets (`icon.png`, `opengraph-image.jpg`, `branding/logos/logo_BlackBG_web.png`, `branding/textures/grain.png`).
+- **Public Production (`coming-soon/` directory):** An isolated static holding package. The homepage hero and both holding pages share the Chromatic Sands renderer. The holding pages load it from a same-origin JavaScript module and use the shared CSS background when JavaScript or WebGL is unavailable.
 - **Why this isolates unfinished work:** Unfinished SOM v2 routes (`/about`, `/blog`, `/partners`, `/merch`, `/submit`, `/preview/*`) and unapproved or in-progress `public/` assets (`members/`, `partner-logos-transparent/`, `references/`, `studies/`, `hero*.mp4`) are never included in the Vercel deployment artifact. Any unknown path serves `404.html` with HTTP `404` and `noindex, nofollow` while still presenting only the Coming Soon screen.
 
 ## Deploying to Vercel (When Approved)

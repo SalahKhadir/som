@@ -36,57 +36,8 @@ body {
     max(1.5rem, env(safe-area-inset-right), 6vw)
     max(2.25rem, env(safe-area-inset-bottom))
     max(1.5rem, env(safe-area-inset-left), 6vw);
-  background:
-    radial-gradient(ellipse 92% 76% at 64% 48%, color-mix(in srgb, var(--som-navy) 82%, var(--som-black)), transparent 82%),
-    linear-gradient(138deg, var(--som-black) 0%, var(--som-navy) 30%, var(--som-navy) 100%);
+  background: var(--som-navy);
   color: var(--som-cream);
-}
-
-.backdrop,
-.center-cradle,
-.grain {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.backdrop {
-  z-index: -2;
-  overflow: clip;
-}
-
-.dune-field {
-  position: absolute;
-  inset: -25%;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse 70% 55% at 78% 28% in oklab,
-      color-mix(in srgb, var(--som-cyan) 23%, var(--som-blue)),
-      color-mix(in srgb, var(--som-blue) 58%, transparent) 40%,
-      transparent 76%),
-    radial-gradient(ellipse 82% 78% at 59% 68% in oklab,
-      color-mix(in srgb, var(--som-pink) 58%, var(--som-navy)),
-      color-mix(in srgb, var(--som-pink) 36%, transparent) 47%,
-      transparent 83%),
-    linear-gradient(146deg in oklab,
-      var(--som-black),
-      var(--som-navy) 29%,
-      color-mix(in srgb, #FDFBE3 13%, var(--som-blue)) 65%,
-      var(--som-navy));
-}
-
-.center-cradle {
-  background: radial-gradient(
-    ellipse 58% 42% at 50% 50%,
-    color-mix(in srgb, var(--som-black) 58%, transparent) 0%,
-    color-mix(in srgb, var(--som-navy) 34%, transparent) 56%,
-    transparent 100%
-  );
-}
-
-.grain {
-  z-index: -1;
-  background: url("/branding/textures/grain.png") repeat;
 }
 
 .composition {
@@ -94,7 +45,7 @@ body {
   z-index: 1;
   display: grid;
   justify-items: center;
-  gap: clamp(1.5rem, 3vw, 2.5rem);
+  gap: clamp(0.75rem, 1.5vw, 1.25rem);
   inline-size: min(100%, 46rem);
   text-align: center;
 }
@@ -174,29 +125,16 @@ body {
 }
 
 @media (max-width: 47.99rem) {
-  .dune-field {
-    transform-origin: 66% 59%;
-  }
-
-  .composition {
-    gap: 1.5rem;
-  }
-
   .logo-wrap {
     inline-size: clamp(11rem, 54vw, 16.5rem);
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .dune-field,
   .logo-ring,
   .logo-arcs-left,
   .logo-arcs-right {
     will-change: transform, opacity;
-  }
-
-  .dune-field {
-    animation: dune-drift 24s ease-in-out infinite alternate;
   }
 
   .logo-ring {
@@ -213,7 +151,6 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dune-field,
   .logo-ring,
   .logo-arcs-left,
   .logo-arcs-right {
@@ -221,20 +158,6 @@ body {
     transform: none;
     opacity: 1;
     will-change: auto;
-  }
-}
-
-@keyframes dune-drift {
-  0% {
-    transform: translate3d(-5%, 4%, 0) rotate(-5deg);
-  }
-
-  55% {
-    transform: translate3d(1%, -2%, 0) rotate(2deg) scale(1.06);
-  }
-
-  100% {
-    transform: translate3d(7%, -4%, 0) rotate(7deg) scale(1.09);
   }
 }
 

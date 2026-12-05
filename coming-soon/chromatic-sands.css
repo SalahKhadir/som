@@ -1,0 +1,50 @@
+.sands-field {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background: var(--som-navy);
+}
+
+.sands-field::before {
+  position: absolute;
+  inset: -16%;
+  content: "";
+  background:
+    url("/branding/textures/grain.png") repeat,
+    radial-gradient(ellipse at 72% 82%, color-mix(in srgb, var(--som-pink) 24%, var(--som-navy)), transparent 52%),
+    radial-gradient(ellipse at 25% 35%, color-mix(in srgb, var(--som-blue) 58%, var(--som-navy)), transparent 54%);
+}
+
+.sands-field[data-ready="true"]::before {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sands-field[data-ready="false"]::before {
+    animation: sand-wave 11s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes sand-wave {
+  from { transform: translate(-7%, 5%) rotate(-7deg); }
+  to { transform: translate(7%, -5%) rotate(5deg); }
+}
+
+.sands-field canvas {
+  visibility: hidden;
+}
+
+.sands-field[data-ready="true"] canvas {
+  visibility: visible;
+  opacity: 0.48;
+}
+
+.sands-field canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}

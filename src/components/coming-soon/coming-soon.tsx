@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { SandsBackground } from "@/app/_chromatic-sands/sands-background";
 import logo from "../../../public/branding/logos/logo_BlackBG_web.png";
 import symbol from "../../../public/branding/logos/som-symbol-cream.webp";
 import styles from "./coming-soon.module.css";
@@ -6,11 +7,7 @@ import styles from "./coming-soon.module.css";
 export function ComingSoon() {
   return (
     <main className={styles.canvas}>
-      <div className={styles.backdrop} aria-hidden="true">
-        <div className={styles.duneField} />
-        <div className={styles.centerCradle} />
-      </div>
-      <div className={styles.grain} aria-hidden="true" />
+      <SandsBackground />
 
       <div className={styles.composition}>
         <div className={styles.logoWrap}>

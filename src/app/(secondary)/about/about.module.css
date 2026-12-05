@@ -7,7 +7,7 @@
   --chapter-space: clamp(3.75rem, 8vw, 8rem);
   --shape-mask: url("/branding/graphics/shapes/FORM-01.png");
   --logo-mask: url("/branding/logos/som-symbol-cream.webp");
-  --shape-gradient: linear-gradient(156deg, var(--som-cyan) 4%, var(--som-blue) 37%, var(--som-pink) 70%);
+  --shape-ink: #FDFBE3;
   color: var(--som-cream);
   font-family: var(--font-body);
 }
@@ -90,7 +90,7 @@
   position: absolute;
   inset: -15% -7%;
   mask: var(--shape-mask) center / contain no-repeat;
-  background: var(--shape-gradient);
+  background: var(--shape-ink);
   transform: rotate(-13deg) scale(1.04);
 }
 
@@ -102,22 +102,32 @@
   pointer-events: none;
 }
 
+.shapeFilter {
+  position: absolute;
+}
+
 .travelingShape {
   position: absolute;
   inset: 0 auto auto 0;
   inline-size: min(60%, 48rem);
   aspect-ratio: 1287 / 1244;
   visibility: hidden;
-  mask: var(--shape-mask) center / contain no-repeat;
-  background: var(--shape-gradient);
 }
 
-.shapeEcho {
-  background: var(--som-cyan);
+.shapeFill,
+.shapeContour {
+  position: absolute;
+  inset: 0;
+}
+
+.shapeFill {
+  mask: var(--shape-mask) center / contain no-repeat;
+  background: var(--shape-ink);
 }
 
 .landingLogo {
-  mask-image: var(--logo-mask);
+  mask: var(--logo-mask) center / contain no-repeat;
+  background: var(--shape-ink);
 }
 
 .shapeStop {
@@ -133,7 +143,7 @@
   inline-size: 100%;
   block-size: 100%;
   mask: var(--logo-mask) center / contain no-repeat;
-  background: var(--shape-gradient);
+  background: var(--shape-ink);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -383,6 +393,7 @@
 
   .coverGraphic {
     inset: 29% 0 0 16%;
+    translate: 0 0.875rem;
   }
 
   .coverForm {

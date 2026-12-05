@@ -1,40 +1,32 @@
 "use client";
 
 import { motion, useMotionValue, useMotionValueEvent, useScroll } from "motion/react";
-import { useLayoutEffect, useRef } from "react";
+import { useId, useLayoutEffect, useRef } from "react";
 import styles from "./about.module.css";
 
 type Stop = { x: number; y: number; scroll: number; scale: number; angle: number };
 
 const angles = [-13, 0, 0, 0];
-const turns = [55, -75, 65];
-const sweeps = [-0.65, 0.85, -0.75];
+const turns = [28, -42, 34];
+const sweeps = [-0.45, 1.2, -0.55];
+const lifts = [-1, 0.27, -1];
 const shapeRatio = 1287 / 1244;
 
-function beat(progress: number, center: number, width: number) {
-  const distance = Math.min(1, Math.abs(progress - center) / width);
-  return (1 + Math.cos(Math.PI * distance)) / 2;
-}
-
-function sweep(from: Stop, to: Stop, time: number, lift: number, bend: number) {
-  const eased = time * time * (3 - 2 * time);
-  return {
-    eased,
-    x: from.x + (to.x - from.x) * eased + bend * Math.sin(Math.PI * eased),
-    y: from.y + (to.y - from.y) * time - lift * Math.sin(2 * Math.PI * eased),
-  };
+function smoothstep(value: number) {
+  const t = Math.max(0, Math.min(1, value));
+  return t * t * (3 - 2 * t);
 }
 
 export function AboutShapeJourney() {
+  const contourId = useId();
   const element = useRef<HTMLDivElement>(null);
   const update = useRef<((scroll: number) => void) | null>(null);
   const { scrollY } = useScroll();
   const transform = useMotionValue("none");
-  const opacity = useMotionValue(1);
-  const echoTransform = useMotionValue("none");
-  const echoOpacity = useMotionValue(0);
+  const fillOpacity = useMotionValue(1);
+  const contourOpacity = useMotionValue(0);
   const logoTransform = useMotionValue("none");
-  const logoFill = useMotionValue("inset(0 100% 0 0)");
+  const logoOpacity = useMotionValue(0);
 
   useMotionValueEvent(scrollY, "change", (scroll) => update.current?.(scroll));
 
@@ -47,7 +39,7 @@ export function AboutShapeJourney() {
     if (anchors.length !== angles.length) return;
 
     let stops: Stop[] = [];
-    let travelFade = 0.58;
+    let contourStrength = 1;
     let lift = 0;
 
     function render(scroll: number) {
@@ -56,25 +48,22 @@ export function AboutShapeJourney() {
       const from = stops[index];
       const to = stops[index + 1];
       const t = Math.max(0, Math.min(1, (scroll - from.scroll) / Math.max(1, to.scroll - from.scroll)));
-      const bend = lift * sweeps[index];
-      const { x, y, eased } = sweep(from, to, t, lift, bend);
-      const angle = from.angle + (to.angle - from.angle) * eased +
-        turns[index] * Math.sin(Math.PI * eased);
-      const accent = beat(t, 0.3, 0.17) * 0.6 + beat(t, 0.66, 0.24);
-      const scale = (from.scale + (to.scale - from.scale) * eased) * (1 + 0.09 * accent);
-      const arrival = Math.max(0, (t - 0.78) / 0.22);
-      const departure = index === 0 ? 0 : Math.max(0, 1 - t / 0.2);
-      const landing = Math.min(1, Math.max(arrival, departure));
-      const fill = landing * landing * (3 - 2 * landing);
+      const eased = smoothstep(t);
+      const arc = Math.sin(Math.PI * t) ** 2;
+      const x = from.x + (to.x - from.x) * eased + lift * sweeps[index] * arc;
+      const y = from.y + (to.y - from.y) * t + lift * lifts[index] * arc;
+      const angle = from.angle + (to.angle - from.angle) * eased + turns[index] * arc;
+      const scale = (from.scale + (to.scale - from.scale) * eased) * (1 + 0.04 * arc);
+      const arrival = smoothstep((t - 0.77) / 0.23);
+      const departure = 1 - smoothstep(t / 0.25);
+      const heroFill = index === 0 ? departure : 0;
+      const logoFill = Math.max(arrival, index === 0 ? 0 : departure);
 
       transform.set(`translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) rotate(${angle}deg) scale(${scale})`);
-      opacity.set((1 - fill) * (1 - Math.sin(Math.PI * t) ** 2 * travelFade * (1 - 0.35 * accent)));
+      fillOpacity.set(heroFill);
+      contourOpacity.set((1 - Math.max(heroFill, logoFill)) * contourStrength);
       logoTransform.set(`translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) scale(${scale})`);
-      logoFill.set(`inset(0 ${100 * (1 - fill)}% 0 0)`);
-
-      const echo = sweep(from, to, Math.max(0, t - 0.08 * accent), lift, bend);
-      echoTransform.set(`translate3d(${echo.x}px, ${echo.y}px, 0) translate(-50%, -50%) rotate(${angle - 13 * accent}deg) scale(${scale})`);
-      echoOpacity.set((1 - fill) * accent * (1 - travelFade * 0.6) * 0.38);
+      logoOpacity.set(logoFill);
     }
 
     function measure() {
@@ -83,8 +72,8 @@ export function AboutShapeJourney() {
       const artWidth = artwork.offsetWidth;
       if (!artWidth) return;
       const compact = bounds.width < 736;
-      travelFade = compact ? 0.89 : 0.58;
-      lift = compact ? 18 : Math.min(95, bounds.width * 0.07);
+      contourStrength = compact ? 0.68 : 1;
+      lift = compact ? 14 : Math.min(62, bounds.width * 0.045);
       stops = anchors.map((anchor, index) => {
         const box = anchor.getBoundingClientRect();
         const y = box.top + box.height / 2;
@@ -125,25 +114,36 @@ export function AboutShapeJourney() {
       update.current = null;
       delete article.dataset.shapeReady;
     };
-  }, [echoOpacity, echoTransform, logoFill, logoTransform, opacity, transform]);
+  }, [contourOpacity, fillOpacity, logoOpacity, logoTransform, transform]);
 
   return (
     <div className={styles.shapeTrack} aria-hidden="true">
-      <motion.div
-        className={`${styles.travelingShape} ${styles.shapeEcho}`}
-        data-about-shape-echo
-        style={{ transform: echoTransform, opacity: echoOpacity }}
-      />
+      <svg className={styles.shapeFilter} width="0" height="0">
+        <defs>
+          <filter id={contourId} primitiveUnits="userSpaceOnUse">
+            <feMorphology in="SourceAlpha" operator="erode" radius="3.5" result="interior" />
+            <feComposite in="SourceGraphic" in2="interior" operator="out" />
+          </filter>
+        </defs>
+      </svg>
       <motion.div
         className={styles.travelingShape}
         ref={element}
         data-about-shape
-        style={{ transform, opacity }}
-      />
+        style={{ transform }}
+      >
+        <motion.div className={styles.shapeFill} style={{ opacity: fillOpacity }} />
+        <motion.div
+          className={styles.shapeContour}
+          style={{ opacity: contourOpacity, filter: `url("#${contourId}")` }}
+        >
+          <div className={styles.shapeFill} />
+        </motion.div>
+      </motion.div>
       <motion.div
         className={`${styles.travelingShape} ${styles.landingLogo}`}
         data-about-landing-logo
-        style={{ transform: logoTransform, clipPath: logoFill }}
+        style={{ transform: logoTransform, opacity: logoOpacity }}
       />
     </div>
   );
