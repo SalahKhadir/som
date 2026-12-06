@@ -52,15 +52,13 @@
   visibility: hidden;
 }
 
-.story[data-journey="active"]
-  [aria-hidden="true"][data-ready]
-  > :global(.grainient-container),
-.story[data-journey="active"] [aria-hidden="true"][data-ready]::before {
+.story[data-journey="active"] :global(.sands-field) > canvas,
+.story[data-journey="active"] :global(.sands-field)::before {
   scale: var(--story-zoom, 1);
 }
 
 @media (scripting: none) {
-  .story [aria-hidden="true"][data-ready="false"]::before {
+  .story :global(.sands-field)[data-ready="false"]::before {
     animation: none;
   }
 }

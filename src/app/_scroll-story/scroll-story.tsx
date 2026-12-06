@@ -22,16 +22,15 @@ export function ScrollStory({ children }: PropsWithChildren) {
     const source = story.querySelector<HTMLElement>("main h1");
     const logo = source?.querySelector("img");
     const target = story.querySelector<HTMLImageElement>("#mission > img");
-    const field = story.querySelector<HTMLElement>(`.${sands.field}`);
+    const hero = source?.closest<HTMLElement>(`.${sands.sands}`);
+    const field = hero?.querySelector<HTMLElement>(".sands-field");
     const copy = source?.nextElementSibling;
-    const hero = field?.parentElement;
     if (
       !header ||
       !source ||
       !logo ||
       !target ||
       !hero ||
-      !field ||
       !(copy instanceof HTMLElement)
     )
       return;
@@ -59,7 +58,7 @@ export function ScrollStory({ children }: PropsWithChildren) {
         const travel = smoothstep(journeyProgress(progress));
         const scale = 1 + (ratio - 1) * travel;
         logo.style.transform = `translate3d(${dx * travel}px, ${dy * travel}px, 0) scale(${scale})`;
-        field.style.setProperty("--story-zoom", String(1 + 0.055 * progress));
+        field?.style.setProperty("--story-zoom", String(1 + 0.055 * progress));
         // Clear the path before the travelling mark crosses its original caption.
         copy.style.opacity = String(captionOpacity(progress));
         lastProgress = progress;
@@ -108,7 +107,7 @@ export function ScrollStory({ children }: PropsWithChildren) {
       showHeader(window.scrollY);
       header.removeAttribute("data-scrolled");
       logo.style.removeProperty("transform");
-      field.style.removeProperty("--story-zoom");
+      field?.style.removeProperty("--story-zoom");
       copy.style.removeProperty("opacity");
     };
 
