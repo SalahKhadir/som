@@ -1,31 +1,27 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import styles from "./merch.module.css";
 
-export const metadata: Metadata = { title: "Merch | Sounds of Morocco" };
+export const metadata: Metadata = {
+  title: "The Drop | Sounds of Morocco",
+  description: "The Sounds of Morocco merchandise collection is coming soon.",
+};
 
 export default function MerchPage() {
   return (
-    <section className={styles.cover} aria-labelledby="merch-title">
+    <section className={styles.cover} aria-labelledby="drop-title">
       <div className={styles.poster}>
-        <h1 id="merch-title" className={styles.title}>
-          Merch
-        </h1>
-        <div className={styles.copy}>
-          <p className={styles.status}>Coming soon</p>
-          <p className={styles.note}>Something is taking shape.</p>
-        </div>
+        <p className={styles.label}>
+          Sounds of Morocco <span aria-hidden="true">/</span> Merch
+        </p>
 
-        <div className={styles.print} aria-hidden="true">
-          <Image
-            src="/branding/graphics/shapes/Shape-5.png"
-            alt=""
-            width={5000}
-            height={5000}
-            sizes="(min-width: 1600px) 980px, (min-width: 760px) 65vw, 100vw"
-            loading="eager"
-            fetchPriority="high"
-          />
+        <h1 id="drop-title" className={styles.title}>
+          <span className={styles.line}><span>The</span></span>{" "}
+          <span className={styles.line}><span>Drop</span></span>
+        </h1>
+
+        <div className={styles.release}>
+          <p className={styles.status}>Coming soon</p>
+          <p className={styles.note}>A piece of the movement.</p>
         </div>
       </div>
     </section>
