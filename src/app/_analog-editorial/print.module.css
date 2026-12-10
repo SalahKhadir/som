@@ -1,0 +1,83 @@
+.page {
+  position: relative;
+  isolation: isolate;
+  background: var(--som-black);
+}
+
+.page [data-theme="midnight"] {
+  --page-bg: transparent;
+  --organisation-bg: transparent;
+  --team-bg: transparent;
+}
+
+.page main > :first-child {
+  background: transparent;
+}
+
+.page :global(.sands-field) {
+  mask-image: linear-gradient(
+    to bottom,
+    black 67%,
+    rgb(0 0 0 / 92%) 76%,
+    rgb(0 0 0 / 45%) 89%,
+    transparent
+  );
+}
+
+.paper {
+  --print: url("./paper.webp");
+  position: absolute;
+  inset: 82svh 0 0;
+  overflow: clip;
+  z-index: -1;
+  pointer-events: none;
+  background: var(--som-navy) var(--print) center / cover;
+  mask-image: linear-gradient(transparent, black 15svh);
+}
+
+.fromTop {
+  inset-block-start: var(--editorial-paper-start, 0px);
+  mask-image: none;
+}
+
+.secondary {
+  position: relative;
+  isolation: isolate;
+  --editorial-paper-start: -4.6rem;
+}
+
+:global([data-theme="midnight"]):has(> main > .secondary:not([style*="display: none"])) > header {
+  z-index: 3;
+}
+
+@media (max-width: 739px) {
+  .secondary {
+    --editorial-paper-start: -4rem;
+  }
+}
+
+@media (scripting: none) and (width < 60rem) {
+  .secondary {
+    --editorial-paper-start: -16rem;
+  }
+}
+
+.cold,
+.warm {
+  position: absolute;
+  inset: -12px -2%;
+  background-image: var(--print);
+  background-repeat: no-repeat;
+  background-size: max(100%, 59svh) auto;
+}
+
+.cold {
+  background-size: max(100%, 86svh) auto;
+  background-position: left top;
+  mask-image: linear-gradient(black 12%, transparent min(62%, 116vw));
+}
+
+.warm {
+  background-position: right bottom;
+  mask-image: linear-gradient(to top, black 12%, transparent min(60%, 110vw));
+}

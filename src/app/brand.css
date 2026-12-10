@@ -22,7 +22,11 @@
   --hero-bg: var(--som-navy);
   --organisation-bg: var(--som-navy);
   --team-bg: var(--som-navy);
-  --footer-bg: var(--som-navy);
+  --footer-bg:
+    radial-gradient(ellipse at 15% 125%, color-mix(in srgb, var(--som-cyan) 41%, transparent), transparent 64%),
+    radial-gradient(ellipse at 100% 12%, color-mix(in srgb, var(--som-blue) 54%, transparent), transparent 65%),
+    radial-gradient(ellipse at 96% 112%, color-mix(in srgb, var(--som-pink) 26%, transparent), transparent 52%),
+    linear-gradient(155deg, var(--som-black), var(--som-navy) 58%, var(--som-black));
   --color-surface: var(--som-navy);
 }
 
@@ -32,7 +36,6 @@
   --hero-bg: transparent;
   --organisation-bg: transparent;
   --team-bg: transparent;
-  --footer-bg: var(--som-navy);
   --color-surface: var(--som-navy);
 }
 

@@ -1,8 +1,4 @@
 .about {
-  position: relative;
-  isolation: isolate;
-  --grain: url("/branding/textures/grain.png");
-  --cover-header-space: 4.6rem;
   --rule: color-mix(in srgb, currentColor 35%, transparent);
   --chapter-space: clamp(3.75rem, 8vw, 8rem);
   --shape-mask: url("/branding/graphics/shapes/FORM-01.png");
@@ -10,10 +6,6 @@
   --shape-ink: #FDFBE3;
   color: var(--som-cream);
   font-family: var(--font-body);
-}
-
-:global([data-theme="midnight"]):has(> main > .about:not([style*="display: none"])) > header {
-  z-index: 3;
 }
 
 .shell {
@@ -26,32 +18,6 @@
 .cover {
   position: relative;
   padding-block: clamp(1.5rem, 4vw, 4rem) 1.5rem;
-}
-
-.cover::before {
-  content: "";
-  position: absolute;
-  inset: calc(-1 * var(--cover-header-space)) 0 0;
-  z-index: -1;
-  background:
-    var(--grain),
-    linear-gradient(180deg, color-mix(in srgb, var(--som-navy) 74%, transparent), transparent 26%),
-    radial-gradient(ellipse 17% 21% at 89% 39%, color-mix(in srgb, #FDFBE3 25%, transparent), transparent 83%),
-    radial-gradient(ellipse 33% 48% at 90% 43%, color-mix(in srgb, var(--som-cyan) 24%, transparent), transparent 88%),
-    radial-gradient(ellipse 59% 54% at 89% 95%, color-mix(in srgb, var(--som-pink) 75%, transparent), transparent 88%),
-    linear-gradient(132deg, var(--som-black) 0%, var(--som-navy) 15%, var(--som-navy) 46%, var(--som-blue) 78%, var(--som-navy));
-}
-
-@media (max-width: 739px) {
-  .about {
-    --cover-header-space: 4rem;
-  }
-}
-
-@media (scripting: none) and (width < 60rem) {
-  .about {
-    --cover-header-space: 16rem;
-  }
 }
 
 .coverBody {

@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { home } from "@/content/home";
+import { Exposure } from "../../_analog-editorial/exposure";
+import editorial from "../../_analog-editorial/print.module.css";
 import { dispatches, residencyArticle as lead } from "./articles";
 import { PublicationDate } from "./publication-date";
 import ornament from "./plates/shape-3.webp";
@@ -29,7 +31,7 @@ export const metadata: Metadata = {
 
 export default function JournalPage() {
   return (
-    <div className={styles.journal}>
+    <div className={`${styles.journal} ${editorial.secondary}`}>
       <header className={styles.mast}>
         <div className={styles.nameplate}>
           <h1>SOM Journal</h1>
@@ -126,6 +128,7 @@ export default function JournalPage() {
           </Link>
         </div>
       </aside>
+      <Exposure fromTop />
     </div>
   );
 }

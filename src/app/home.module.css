@@ -153,8 +153,17 @@
   text-align: center;
 }
 
-.teamCaption {
+.teamCaptionRow {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  column-gap: clamp(0.25rem, 2vw, 1rem);
+  width: min(100%, 42rem);
+  margin-inline: auto;
   margin-block-start: clamp(0.75rem, 1.8vw, 1.5rem);
+}
+
+.teamCaption {
   text-align: center;
 }
 
@@ -167,6 +176,7 @@
   margin-block-start: 0.3rem;
   color: var(--som-pink);
   font: 700 clamp(1.6875rem, 5vw, 3.5rem)/1.05 var(--font-brand);
+  font-family: "ITC Avant Garde Gothic", "ITC Avant Garde Gothic Pro", var(--font-brand);
   letter-spacing: -0.045em;
   overflow-wrap: anywhere;
 }
@@ -179,43 +189,31 @@
   text-wrap: balance;
 }
 
-.teamControls {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(0.75rem, 2.5vw, 1.5rem);
-  margin-block-start: 0.375rem;
-}
-
 .teamControl {
   display: grid;
   place-items: center;
   inline-size: 44px;
   block-size: 44px;
   color: var(--som-cream);
-  border: 1px solid var(--som-cyan);
-  border-radius: 50%;
 }
 
-.teamControl:is(:hover, :active) {
-  color: var(--som-navy);
-  background: var(--som-cyan);
+.teamControl:is(:hover, :focus-visible) {
+  color: var(--som-cyan);
 }
 
 .teamControl:active {
-  border-color: var(--som-cream);
-  background: var(--som-cream);
+  color: var(--som-pink);
 }
 
-.teamCount {
-  min-inline-size: 6ch;
-  font: 600 0.8125rem/1 var(--font-caption);
-  font-variant-numeric: tabular-nums;
-  text-align: center;
+.teamEar {
+  inline-size: 10px;
+  block-size: 34px;
+  background: currentColor;
+  mask: url("/branding/logos/som-symbol-cream.webp") left center / auto 73px no-repeat;
 }
 
-.teamCount span {
-  color: var(--som-cyan);
+.teamEarRight {
+  mask-position: right center;
 }
 
 @media (min-width: 37.5rem) {
@@ -225,7 +223,11 @@
 }
 
 @media (scripting: none) {
-  .teamControls,
+  .teamCaptionRow {
+    display: block;
+  }
+
+  .teamControl,
   .teamPreview {
     display: none;
   }

@@ -72,8 +72,6 @@ export function LogoLoop({
   const trackRef = useRef<HTMLDivElement>(null);
   const firstRef = useRef<HTMLUListElement>(null);
   const [copies, setCopies] = useState(1);
-  const [paused, setPaused] = useState(false);
-  const playback = useRef({ paused: false, update: () => {} });
 
   useEffect(() => {
     const root = rootRef.current!;
@@ -109,7 +107,6 @@ export function LogoLoop({
       visible &&
       !document.hidden &&
       !query.matches &&
-      !playback.current.paused &&
       !focused &&
       !drag;
     const frame = (now: number) => {
@@ -346,7 +343,6 @@ export function LogoLoop({
     intersection?.observe(root);
     query.addEventListener("change", measure, options);
     document.addEventListener("visibilitychange", wake, options);
-    playback.current.update = wake;
     root.dataset.ready = "";
     root.dataset.draggable = String(draggable);
 
@@ -421,19 +417,6 @@ export function LogoLoop({
           {lists}
         </div>
       </div>
-      <button
-        type="button"
-        className={styles.pause}
-        aria-label={`${paused ? "Play" : "Pause"} ${ariaLabel} animation`}
-        onClick={() => {
-          const next = !playback.current.paused;
-          playback.current.paused = next;
-          setPaused(next);
-          playback.current.update();
-        }}
-      >
-        {paused ? "Play animation" : "Pause animation"}
-      </button>
     </div>
   );
 }

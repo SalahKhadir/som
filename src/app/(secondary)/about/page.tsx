@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { ArrowDown, Plus } from "lucide-react";
 import { about } from "@/content/about";
+import { Exposure } from "../../_analog-editorial/exposure";
+import editorial from "../../_analog-editorial/print.module.css";
 import { AboutShapeJourney } from "./about-shape-journey";
 import styles from "./about.module.css";
 
@@ -17,7 +19,7 @@ export default function AboutPage() {
   const { organisation, label } = about;
 
   return (
-    <article className={styles.about} aria-labelledby="about-title">
+    <article className={`${styles.about} ${editorial.secondary}`} aria-labelledby="about-title">
       <AboutShapeJourney />
       <header className={styles.cover}>
         <div className={styles.shell}>
@@ -102,6 +104,7 @@ export default function AboutPage() {
           <p>{about.manifestoOpening} <em>{about.manifestoClosing}</em></p>
         </div>
       </section>
+      <Exposure fromTop />
     </article>
   );
 }

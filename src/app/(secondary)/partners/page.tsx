@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
+import { Exposure } from "../../_analog-editorial/exposure";
+import editorial from "../../_analog-editorial/print.module.css";
 import { PartnerGallery } from "./partner-gallery";
 import styles from "./partners.module.css";
 
@@ -11,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function PartnersPage() {
   return (
-    <div className={styles.main}>
+    <div className={`${styles.main} ${editorial.secondary}`}>
       <header className={styles.hero}>
         <p className={styles.identifier}>
           SOM <span>/</span> NETWORK
@@ -59,6 +61,7 @@ export default function PartnersPage() {
           </a>
         </div>
       </section>
+      <Exposure fromTop />
     </div>
   );
 }

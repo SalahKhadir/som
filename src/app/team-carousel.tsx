@@ -1,7 +1,6 @@
 "use client";
 
 import Image from "next/image";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 import { animate, motion, useMotionValue, useTransform, type MotionValue } from "motion/react";
 import {
   useEffect,
@@ -275,14 +274,7 @@ export function TeamCarousel() {
         ))}
       </div>
 
-      <div className={styles.teamCaption} role="status" aria-atomic="true">
-        <p className={styles.teamCategory}>{teamCategories[member.group]}</p>
-        <h3 className={styles.teamMemberName}>{member.displayName}</h3>
-        <p className={styles.teamMemberRole}>{member.role}</p>
-        <span className="sr-only">{active + 1} of {memberCount}</span>
-      </div>
-
-      <div className={styles.teamControls}>
+      <div className={styles.teamCaptionRow}>
         <button
           className={styles.teamControl}
           type="button"
@@ -290,18 +282,21 @@ export function TeamCarousel() {
           ref={previousButton}
           onClick={() => select(target.current - 1)}
         >
-          <ChevronLeft size={22} aria-hidden />
+          <span className={styles.teamEar} aria-hidden="true" />
         </button>
-        <span className={styles.teamCount} aria-hidden="true">
-          {String(active + 1).padStart(2, "0")} <span>/</span> {memberCount}
-        </span>
+        <div className={styles.teamCaption} role="status" aria-atomic="true">
+          <p className={styles.teamCategory}>{teamCategories[member.group]}</p>
+          <h3 className={styles.teamMemberName}>{member.displayName}</h3>
+          <p className={styles.teamMemberRole}>{member.role}</p>
+          <span className="sr-only">{active + 1} of {memberCount}</span>
+        </div>
         <button
           className={styles.teamControl}
           type="button"
           aria-label="Next team member"
           onClick={() => select(target.current + 1)}
         >
-          <ChevronRight size={22} aria-hidden />
+          <span className={`${styles.teamEar} ${styles.teamEarRight}`} aria-hidden="true" />
         </button>
       </div>
     </div>

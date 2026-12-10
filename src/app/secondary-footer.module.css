@@ -2,7 +2,7 @@
   --footer-rule: color-mix(in srgb, var(--som-cyan) 26%, transparent);
   display: block;
   padding-inline: var(--rail, var(--spacing-gutter));
-  background: var(--som-navy);
+  background: var(--footer-bg, var(--som-navy));
   color: var(--som-cream);
   font: 400 0.9375rem/1.5 var(--font-body);
 }

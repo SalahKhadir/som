@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { Exposure } from "../../_analog-editorial/exposure";
+import editorial from "../../_analog-editorial/print.module.css";
 import styles from "./merch.module.css";
 
 export const metadata: Metadata = {
@@ -8,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function MerchPage() {
   return (
-    <section className={styles.cover} aria-labelledby="drop-title">
+    <section className={`${styles.cover} ${editorial.secondary}`} aria-labelledby="drop-title">
       <div className={styles.poster}>
         <p className={styles.label}>
           Sounds of Morocco <span aria-hidden="true">/</span> Merch
@@ -24,6 +26,7 @@ export default function MerchPage() {
           <p className={styles.note}>A piece of the movement.</p>
         </div>
       </div>
+      <Exposure fromTop />
     </section>
   );
 }
