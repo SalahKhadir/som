@@ -1,5 +1,6 @@
 import type { StaticImageData } from "next/image";
 import type { ReactNode } from "react";
+import { moroccanArtistsArticle } from "./moroccan-artists";
 import { journalSlugs } from "@/content/journal-slugs";
 import residency from "./plates/residency.webp";
 import simane from "./plates/simane.webp";
@@ -16,7 +17,7 @@ export type JournalArticle = {
   excerpt: string;
   cover: StaticImageData;
   alt: string;
-  sourceUrl: string;
+  sourceUrl?: string;
   body: ReactNode;
 };
 
@@ -268,4 +269,4 @@ export const dispatches = [
   salahFafahArticle,
   simaneArticle,
 ];
-export const archive = [residencyArticle, ...dispatches];
+export const archive = [moroccanArtistsArticle, residencyArticle, ...dispatches];

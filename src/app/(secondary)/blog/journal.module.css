@@ -85,6 +85,11 @@
   object-position: 50% 64%;
 }
 
+.leadPlate[data-portrait="true"] img {
+  object-fit: contain;
+  object-position: center;
+}
+
 .featureCopy {
   align-self: center;
   min-width: 0;
@@ -256,7 +261,8 @@
 }
 
 .prose {
-  max-width: 65ch;
+  max-width: 60ch;
+  min-width: 0;
   font: 400 clamp(1.06rem, 1.35vw, 1.28rem)/1.65 var(--font-editorial);
 }
 
@@ -264,11 +270,28 @@
   margin-top: 1em;
 }
 
+.prose > img {
+  display: block;
+  max-width: 100%;
+  max-height: 75vh;
+  width: auto;
+  height: auto;
+}
+
+.prose p a {
+  color: var(--som-cyan);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
 .prose .deck {
-  margin-bottom: 1.35em;
-  font-size: 1.29em;
-  line-height: 1.38;
-  letter-spacing: -0.012em;
+  margin-bottom: 1.4em;
+  max-width: 36ch;
+  padding-inline-start: 0.65em;
+  border-inline-start: 3px solid var(--som-pink);
+  font: italic 400 clamp(1.48rem, 2.25vw, 2.4rem)/1.22 var(--font-editorial);
+  letter-spacing: -0.025em;
+  text-wrap: pretty;
 }
 
 .prose h2,
@@ -276,6 +299,22 @@
   margin-block: 1.55em 0.5em;
   font: 600 1.24em/1.18 var(--font-brand);
   letter-spacing: -0.03em;
+}
+
+.prose h2 {
+  margin-top: 1.7em;
+  padding-top: 0.55em;
+  border-top: 1px solid var(--color-rule);
+  font-size: clamp(1.65rem, 2.7vw, 2.9rem);
+  line-height: 1.08;
+  text-wrap: balance;
+}
+
+.prose .artistDateline {
+  margin-top: 0.5rem;
+  color: var(--som-cyan);
+  font: 500 0.85rem/1.5 var(--font-caption);
+  letter-spacing: 0.04em;
 }
 
 .prose hr {

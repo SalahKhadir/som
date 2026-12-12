@@ -69,7 +69,7 @@ export default async function ArticlePage({ params }: ArticleProps) {
         <Link href="/blog" aria-current="location">
           <ArrowLeft aria-hidden="true" size={16} /> SOM Journal
         </Link>
-        <span>June 2025 archive</span>
+        {story.publishedAt.startsWith("2025-06") && <span>June 2025 archive</span>}
       </nav>
       <header className={styles.readerHead}>
         <p className={styles.folioLabel}>{story.category}</p>
