@@ -1,21 +1,21 @@
 import type { Metadata } from "next";
+import { Exposure } from "../../_analog-editorial/exposure";
+import editorial from "../../_analog-editorial/print.module.css";
 import { SubmitForm } from "./submit-form";
 import styles from "./submit.module.css";
 
 export const metadata: Metadata = {
   title: "Submit a Demo | Sounds of Morocco",
-  description: "Get in touch with Sounds of Morocco by email to share a demo.",
+  description: "Send Sounds of Morocco a private demo link and an introduction to your project.",
 };
 
 export default function SubmitPage() {
   return (
-    <article className={styles.submitPage}>
+    <article className={`${styles.submitPage} ${editorial.secondary}`} aria-labelledby="submit-title">
       <header className={styles.cover}>
-        <p className={styles.identifier}>
-          SOM <span>/</span> A&amp;R INTAKE
-        </p>
-        <h1 className={styles.title}>
-          Send your <em>sound.</em>
+        <h1 id="submit-title" className={styles.title}>
+          Send your <br />
+          sound.
         </h1>
         <p className={styles.intro}>Share your music with Sounds of Morocco.</p>
       </header>
@@ -25,14 +25,6 @@ export default function SubmitPage() {
           className={styles.guidelines}
           aria-label="Demo submission by email"
         >
-          <section className={styles.statusNotice}>
-            <div className={styles.statusBadge}>
-              <span className={styles.statusDot} aria-hidden="true" />
-              <span>Online submissions unavailable</span>
-            </div>
-            <p>You can share your demo by email.</p>
-          </section>
-
           <section className={styles.guidelinesBlock}>
             <h2>What to include</h2>
             <ol className={styles.guidelinesList}>
@@ -74,6 +66,7 @@ export default function SubmitPage() {
 
         <SubmitForm />
       </div>
+      <Exposure fromTop />
     </article>
   );
 }

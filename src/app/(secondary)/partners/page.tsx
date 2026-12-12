@@ -13,55 +13,35 @@ export const metadata: Metadata = {
 
 export default function PartnersPage() {
   return (
-    <div className={`${styles.main} ${editorial.secondary}`}>
-      <header className={styles.hero}>
-        <p className={styles.identifier}>
-          SOM <span>/</span> NETWORK
-        </p>
-        <h1>
-          PARTNERS <em>&amp;</em>
-          <br />
-          COLLABORATIONS
-        </h1>
-      </header>
-      <section className={styles.about} aria-labelledby="about-title">
-        <h2 id="about-title">
-          About our
-          <br />
-          collaborations
-        </h2>
-        <div className={styles.copy}>
+    <article className={editorial.secondary} aria-labelledby="partners-title">
+      <div className={styles.main}>
+        <header className={styles.hero}>
+          <h1 id="partners-title">
+            Partners <em>&amp; collaborations</em>
+          </h1>
           <p>
-            Our collaborations range from independent labels and distributors to
-            digital streaming platforms and cultural institutions.
+            We co-release music with independent labels, co-produce events with
+            local music communities, and work with distributors to bring Moroccan
+            artists to listeners worldwide.
           </p>
-          <p>
-            We share a commitment to artistic integrity, cultural authenticity,
-            and the development of emerging talent. We co-release music and
-            co-produce events with local music communities. Our distribution
-            networks connect Moroccan artists with international audiences.
-          </p>
-        </div>
-      </section>
-      <PartnerGallery category="label" title="Label Partners" />
-      <PartnerGallery category="store" title="Label Store Partners" />
-      <section className={styles.invitation} aria-labelledby="invite-title">
-        <h2 id="invite-title">
-          PARTNER <em>WITH US</em>
-        </h2>
-        <div>
-          <p>
-            Have a release, showcase, or residency in mind? We welcome
-            collaboration enquiries from labels, platforms, brands, and cultural
-            institutions.
-          </p>
-          <a href="mailto:contact@soundsofmorocco.com">
-            Email Sounds of Morocco{" "}
-            <ArrowUpRight size={19} aria-hidden="true" />
-          </a>
-        </div>
-      </section>
+        </header>
+        <PartnerGallery category="label" title="Label Partners" />
+        <PartnerGallery category="store" title="Label Store Partners" />
+        <section className={styles.invitation} aria-labelledby="invite-title">
+          <h2 id="invite-title">Partner <em>with us</em></h2>
+          <div>
+            <p>
+              Have a release, showcase, or residency in mind? We welcome
+              collaboration enquiries from labels, platforms, brands, and
+              cultural institutions.
+            </p>
+            <a href="mailto:contact@soundsofmorocco.com">
+              Email Sounds of Morocco <ArrowUpRight size={19} aria-hidden="true" />
+            </a>
+          </div>
+        </section>
+      </div>
       <Exposure fromTop />
-    </div>
+    </article>
   );
 }

@@ -1,46 +1,41 @@
 .submitPage {
-  background: var(--som-navy);
   color: var(--som-cream);
   padding-inline: var(--rail);
   padding-bottom: clamp(4rem, 8vw, 8rem);
 }
 
 .cover {
-  padding-block: clamp(2.75rem, 5.5vw, 6rem) clamp(2rem, 4vw, 4.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 0.28fr);
+  align-items: center;
+  gap: clamp(1.75rem, 4vw, 4rem) 1rem;
+  container-type: inline-size;
+  padding-block: clamp(3rem, 6vw, 6rem) clamp(2rem, 4vw, 4rem);
   border-bottom: 1px solid var(--color-rule);
 }
 
-.identifier {
-  color: var(--som-cyan);
-  font: 600 0.75rem/1.5 var(--font-caption);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  margin-bottom: 1rem;
-}
-
-.identifier span {
-  color: var(--som-pink);
-  margin-inline: 0.2em;
+.cover::after {
+  content: "";
+  grid-area: 1 / 2;
+  justify-self: center;
+  inline-size: min(74%, 9rem);
+  aspect-ratio: 1287 / 1244;
+  background: var(--som-cyan);
+  mask: url("/branding/graphics/shapes/FORM-02.png") center / contain no-repeat;
 }
 
 .title {
   margin: 0;
-  font: 700 clamp(2.5rem, 8vw, 7.5rem)/0.92 var(--font-brand);
-  letter-spacing: -0.055em;
-  color: var(--som-cream);
-}
-
-.title em {
-  font-family: var(--font-editorial);
-  font-style: italic;
-  font-weight: 400;
+  font: 700 clamp(2.75rem, 12cqi, 11rem)/0.88 var(--font-brand);
+  letter-spacing: -0.08em;
   color: var(--som-cream);
 }
 
 .intro {
+  grid-column: 1 / -1;
   max-width: 38ch;
-  margin-top: clamp(1.25rem, 2vw, 2rem);
-  font: 400 clamp(1.05rem, 1.35vw, 1.35rem)/1.5 var(--font-editorial);
+  margin: 0;
+  font: 400 clamp(1.15rem, 1.8vw, 1.75rem)/1.4 var(--font-editorial);
   color: var(--som-cream);
 }
 
@@ -63,46 +58,9 @@
   gap: clamp(1.75rem, 3vw, 2.5rem);
 }
 
-.statusNotice {
-  padding: 1.25rem 1.5rem;
-  background: color-mix(in srgb, var(--som-cream) 4%, transparent);
-  border: 1px solid var(--color-rule);
-  border-left: 3px solid var(--som-cyan);
-}
-
-.statusBadge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  font: 600 0.72rem/1.4 var(--font-caption);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--som-cyan);
-  margin-bottom: 0.5rem;
-}
-
-.statusDot {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: var(--som-pink);
-  display: inline-block;
-}
-
-.statusNotice p {
-  margin: 0;
-  font: 400 0.9rem/1.55 var(--font-body);
-  color: var(--som-cream);
-}
-
-.guidelinesBlock {
-  border-top: 1px solid var(--color-rule);
-  padding-top: 1.5rem;
-}
-
 .guidelinesBlock h2 {
-  font: 700 clamp(1.15rem, 1.6vw, 1.45rem)/1.25 var(--font-brand);
-  letter-spacing: -0.03em;
+  font: 700 clamp(1.8rem, 3.5vw, 3.5rem)/1.05 var(--font-brand);
+  letter-spacing: -0.055em;
   color: var(--som-cream);
   margin-bottom: 1rem;
 }
@@ -295,7 +253,16 @@
   color: var(--som-cream);
   background: color-mix(in srgb, var(--som-cream) 12%, transparent);
   border: 1px solid var(--color-rule);
-  cursor: not-allowed;
+  cursor: pointer;
+}
+
+.submitButton:is(:hover, :focus-visible) {
+  background: var(--som-cyan);
+  color: var(--som-navy);
+}
+
+.submitButton:disabled {
+  cursor: progress;
   opacity: 0.75;
 }
 

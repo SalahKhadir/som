@@ -1,89 +1,77 @@
 "use client";
 
-import { useId, useState, type ChangeEvent } from "react";
+import { useId, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import styles from "./submit.module.css";
 
-const MAX_MESSAGE_LENGTH = 500;
+import { sendDemo } from "./send-demo";
+import { MAX_MESSAGE_LENGTH, validateField, type DemoFields } from "./validation";
 
-interface FormData {
-  artistName: string;
-  email: string;
-  trackUrl: string;
-  message: string;
-}
+type FormErrors = Partial<Record<keyof DemoFields, string>>;
 
-interface FormErrors {
-  artistName?: string;
-  email?: string;
-  trackUrl?: string;
-  message?: string;
-}
-
-const INITIAL_FORM: FormData = {
+const INITIAL_FORM: DemoFields = {
   artistName: "",
   email: "",
   trackUrl: "",
   message: "",
 };
 
-function isValidEmail(email: string): boolean {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
-}
-
-function isValidUrl(url: string): boolean {
-  try {
-    const parsed = new URL(url.trim());
-    return parsed.protocol === "http:" || parsed.protocol === "https:";
-  } catch {
-    return false;
-  }
-}
-
 export function SubmitForm() {
   const formId = useId();
-  const [values, setValues] = useState<FormData>(INITIAL_FORM);
+  const [values, setValues] = useState<DemoFields>(INITIAL_FORM);
   const [errors, setErrors] = useState<FormErrors>({});
-  const [touched, setTouched] = useState<Record<keyof FormData, boolean>>({
+  const [touched, setTouched] = useState<Record<keyof DemoFields, boolean>>({
     artistName: false,
     email: false,
     trackUrl: false,
     message: false,
   });
 
-  const validateField = (
-    name: keyof FormData,
-    value: string,
-  ): string | undefined => {
-    switch (name) {
-      case "artistName":
-        if (!value.trim()) return "Artist or project name is required.";
-        if (value.trim().length < 2)
-          return "Please enter at least 2 characters.";
-        return undefined;
-      case "email":
-        if (!value.trim()) return "Contact email is required.";
-        if (!isValidEmail(value)) return "Please enter a valid email address.";
-        return undefined;
-      case "trackUrl":
-        if (!value.trim()) return "Track or demo link is required.";
-        if (!isValidUrl(value))
-          return "Please provide a valid web link (https://...).";
-        return undefined;
-      case "message":
-        if (value.length > MAX_MESSAGE_LENGTH) {
-          return `Message must be ${MAX_MESSAGE_LENGTH} characters or less.`;
-        }
-        return undefined;
-      default:
-        return undefined;
+  const requestId = useRef<string | null>(null);
+  const sending = useRef(false);
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (sending.current) return;
+    const issues: FormErrors = {};
+    for (const field of Object.keys(INITIAL_FORM) as (keyof DemoFields)[]) {
+      const error = validateField(field, values[field]);
+      if (error) issues[field] = error;
     }
-  };
+    setErrors(issues);
+    setTouched({ artistName: true, email: true, trackUrl: true, message: true });
+    const firstInvalid = Object.keys(issues)[0];
+    if (firstInvalid) {
+      event.currentTarget.querySelector<HTMLElement>(`[name="${firstInvalid}"]`)?.focus();
+      return;
+    }
+
+    sending.current = true;
+    setStatus("sending");
+    try {
+      requestId.current ??= crypto.randomUUID();
+      if (!await sendDemo(values, requestId.current)) {
+        setStatus("error");
+        return;
+      }
+      setValues(INITIAL_FORM);
+      setTouched({ artistName: false, email: false, trackUrl: false, message: false });
+      requestId.current = null;
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+    } finally {
+      sending.current = false;
+    }
+  }
 
   const handleChange = (
     e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
     const { name, value } = e.target;
-    const fieldName = name as keyof FormData;
+    const fieldName = name as keyof DemoFields;
+    setStatus("idle");
+    requestId.current = null;
     setValues((prev) => ({ ...prev, [fieldName]: value }));
 
     if (touched[fieldName]) {
@@ -96,7 +84,7 @@ export function SubmitForm() {
     e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>,
   ) => {
     const { name, value } = e.target;
-    const fieldName = name as keyof FormData;
+    const fieldName = name as keyof DemoFields;
     setTouched((prev) => ({ ...prev, [fieldName]: true }));
     const error = validateField(fieldName, value);
     setErrors((prev) => ({ ...prev, [fieldName]: error }));
@@ -112,13 +100,13 @@ export function SubmitForm() {
       <header className={styles.formHeader}>
         <h2 id={`${formId}-heading`}>Demo form</h2>
         <p id={`${formId}-status-note`}>
-          The form is offline. To send a demo,{" "}
+          Send a private track link here or{" "}
           <a href="#demo-contact">use the email address on this page</a>.
         </p>
       </header>
 
       <form
-        onSubmit={(event) => event.preventDefault()}
+        onSubmit={handleSubmit}
         noValidate
         aria-describedby={`${formId}-status-note`}
       >
@@ -137,6 +125,7 @@ export function SubmitForm() {
               required
               minLength={2}
               value={values.artistName}
+              readOnly={status === "sending"}
               onChange={handleChange}
               onBlur={handleBlur}
               aria-required="true"
@@ -171,6 +160,7 @@ export function SubmitForm() {
               autoComplete="email"
               placeholder="artist@example.com"
               value={values.email}
+              readOnly={status === "sending"}
               onChange={handleChange}
               onBlur={handleBlur}
               aria-required="true"
@@ -206,6 +196,7 @@ export function SubmitForm() {
               autoComplete="url"
               placeholder="https://soundcloud.com/you/track-private-link"
               value={values.trackUrl}
+              readOnly={status === "sending"}
               onChange={handleChange}
               onBlur={handleBlur}
               aria-required="true"
@@ -239,6 +230,7 @@ export function SubmitForm() {
               maxLength={MAX_MESSAGE_LENGTH}
               placeholder="Share context on your sound identity, production background, or track vision..."
               value={values.message}
+              readOnly={status === "sending"}
               onChange={handleChange}
               onBlur={handleBlur}
               aria-invalid={!!errors.message}
@@ -263,9 +255,15 @@ export function SubmitForm() {
         </div>
 
         <div className={styles.submitBlock}>
-          <button type="submit" disabled className={styles.submitButton}>
-            Online submission unavailable
+          <button type="submit" disabled={status === "sending"} className={styles.submitButton}>
+            {status === "sending" ? "Sending…" : "Send demo"}
           </button>
+          <div role="status" aria-live="polite">
+            {status === "sent" && "Your demo has been sent to Sounds of Morocco."}
+            {status === "error" && (
+              <>We couldn’t confirm your submission. Try again or <a className={styles.emailLink} href="#demo-contact">send your demo by email</a>.</>
+            )}
+          </div>
         </div>
       </form>
     </section>
