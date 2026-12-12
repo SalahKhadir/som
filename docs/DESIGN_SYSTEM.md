@@ -14,15 +14,15 @@ Initial design targets are energy 3, rhythm 3, and motion 2. Large headlines and
 
 ## Official artwork
 
-The homepage uses the supplied horizontal SOM logo for navigation and social cards. Browser tabs use the dedicated circular mark.
+The homepage uses the supplied horizontal SOM logo for navigation and the pink social media logo for link previews. Browser tabs use the dedicated circular mark.
 
 | Application | File | Placement |
 | --- | --- | --- |
 | Desktop and mobile navigation | `public/branding/logos/logo_BlackBG_web.png` (2000 × 695) | 114 CSS pixels wide on desktop, 84 on phones. The enclosing home link has an accessible name and a minimum 44-pixel target height. |
 | Browser tab | `src/app/icon.png` | Byte-for-byte copy of `public/branding/logos/icon.png`, a 2000 × 2000 RGBA PNG with a transparent background. Next.js emits the icon link from the App Router file. |
-| Social preview | `src/app/opengraph-image.jpg` and `src/app/opengraph-image.alt.txt` | Centred 1200 × 630 landscape card from the current horizontal SOM logo. Both Open Graph and Twitter/X use this card. |
+| Social preview | `src/app/opengraph-image.jpg` and `src/app/opengraph-image.alt.txt` | Centred 1200 × 630 landscape crop of `public/branding/logos/logo_social_media.png`. Both Open Graph and Twitter/X use this card. |
 
-Set `SOM_SITE_URL` to the verified public origin at build time to resolve the homepage canonical URL and social image URLs. An unset value leaves the homepage canonical tag absent.
+Canonical links, sitemap entries and social image URLs default to `https://www.soundsofmorocco.com`. Set `SOM_SITE_URL` at build time to override the origin.
 
 The web component uses Next.js Image. Treat these sizes as working placements pending SOM's formal minimum-size and clear-space guidance. Keep the mark static on its own ground, including on a coloured study sheet.
 

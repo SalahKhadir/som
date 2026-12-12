@@ -4,6 +4,7 @@ import editorial from "../../_analog-editorial/print.module.css";
 import styles from "./merch.module.css";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/merch" },
   title: "The Drop | Sounds of Morocco",
   description: "The Sounds of Morocco merchandise collection is coming soon.",
 };

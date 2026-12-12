@@ -19,7 +19,7 @@ const images = [{ url: lead.cover.src, alt: lead.alt }];
 export const metadata: Metadata = {
   title,
   description,
-  alternates: process.env.SOM_SITE_URL ? { canonical: "/blog" } : undefined,
+  alternates: { canonical: "/blog" },
   openGraph: {
     type: "website",
     siteName: "Sounds of Morocco",
