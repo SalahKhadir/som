@@ -3,6 +3,7 @@ import { ArrowDown, Plus } from "lucide-react";
 import { about } from "@/content/about";
 import { Exposure } from "../../_analog-editorial/exposure";
 import editorial from "../../_analog-editorial/print.module.css";
+import { SectionHeadingLine as Line } from "../../_scroll-story/section-heading-line";
 import { AboutShapeJourney } from "./about-shape-journey";
 import styles from "./about.module.css";
 
@@ -32,8 +33,8 @@ export default function AboutPage() {
               <div className={styles.coverForm} />
             </div>
             <h1 id="about-title">
-              <span>Sounds of</span>{" "}
-              <span>Morocco</span>
+              <span className="sound-in">Sounds of</span>{" "}
+              <span className={`sound-in ${styles.secondLine}`}>Morocco</span>
             </h1>
           </div>
           <div className={styles.coverFoot}>
@@ -46,7 +47,10 @@ export default function AboutPage() {
       <section id="organisation" className={styles.organisation} aria-labelledby="organisation-heading">
         <div className={styles.shell}>
           <h2 className={styles.chapterLabel} id="organisation-heading">Organisation</h2>
-          <p className={styles.statement}>Heritage meets <em>innovation.</em></p>
+          <p className={styles.statement}>
+            <Line>Heritage meets </Line>
+            <Line><em>innovation.</em></Line>
+          </p>
           <div className={styles.organisationLayout}>
             <div>
               <p className={styles.lead}>{organisation.opening} {organisation.roots}</p>
@@ -65,7 +69,7 @@ export default function AboutPage() {
         <div className={`${styles.shell} ${styles.programmeLayout}`}>
           <div className={styles.shapeStop} data-shape-stop aria-hidden="true" />
           <div>
-            <h2 id="programmes-heading">What we do</h2>
+            <h2 id="programmes-heading"><Line>What we do</Line></h2>
             <div className={styles.programmeIndex}>
               {organisation.programmes.map((programme, index) => (
                 <details key={programme} name="som-programmes" open={index === 0}>
@@ -85,7 +89,10 @@ export default function AboutPage() {
         <div className={styles.shell}>
           <header className={styles.labelPlate}>
             <div>
-              <h2 id="label-heading">Record label <span>&amp; events</span></h2>
+              <h2 id="label-heading">
+                <Line>Record label </Line>
+                <Line>&amp; events</Line>
+              </h2>
               <p>{label.deck}</p>
             </div>
             <div className={styles.shapeStop} data-shape-stop aria-hidden="true" />
@@ -105,7 +112,7 @@ export default function AboutPage() {
       <section className={styles.closing} aria-labelledby="manifesto-heading">
         <div className={styles.shell}>
           <h2 className={styles.chapterLabel} id="manifesto-heading">Manifesto</h2>
-          <p>{about.manifestoOpening} <em>{about.manifestoClosing}</em></p>
+          <p><Line>{about.manifestoOpening} <em>{about.manifestoClosing}</em></Line></p>
         </div>
       </section>
       <Exposure fromTop />

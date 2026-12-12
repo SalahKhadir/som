@@ -31,6 +31,15 @@
   color: var(--som-cream);
 }
 
+.title > span {
+  display: block;
+  color: inherit;
+}
+
+.title > span + span {
+  --at: 130ms;
+}
+
 .intro {
   grid-column: 1 / -1;
   max-width: 38ch;
@@ -264,6 +273,78 @@
 .submitButton:disabled {
   cursor: progress;
   opacity: 0.75;
+}
+
+.levels {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  block-size: 1rem;
+}
+
+.levels span {
+  inline-size: 3px;
+  block-size: 100%;
+  background: currentColor;
+  scale: 1 0.35;
+}
+
+.levels span:nth-child(2) { --at: -320ms; }
+.levels span:nth-child(3) { --at: -540ms; }
+.levels span:nth-child(4) { --at: -180ms; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .cover::after {
+    animation: strike 820ms ease-out 420ms backwards;
+  }
+
+  /* Runs only while a demo is on its way. */
+  .levels span {
+    animation: level 640ms ease-in-out var(--at, 0ms) infinite alternate;
+  }
+
+  .submitBlock[data-status="sent"] .submitButton {
+    animation: sent 900ms ease-out;
+  }
+}
+
+@keyframes strike {
+  0% {
+    rotate: -135deg;
+    scale: 0.3;
+    opacity: 0;
+  }
+  45% {
+    rotate: 8deg;
+    scale: 1.12;
+    opacity: 1;
+  }
+  72% {
+    rotate: -3deg;
+    scale: 0.97;
+  }
+  100% {
+    rotate: 0deg;
+    scale: 1;
+  }
+}
+
+@keyframes level {
+  from { scale: 1 0.25; }
+  to { scale: 1 1; }
+}
+
+@keyframes sent {
+  from {
+    box-shadow:
+      0 0 0 0 var(--som-cyan),
+      0 0 0 0 var(--som-cyan);
+  }
+  to {
+    box-shadow:
+      0 0 0 14px transparent,
+      0 0 0 30px transparent;
+  }
 }
 
 @media (min-width: 40rem) {

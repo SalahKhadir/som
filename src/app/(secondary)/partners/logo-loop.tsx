@@ -38,6 +38,8 @@ const SMOOTH_TAU = 0.25;
 const GLIDE_TAU = 0.8;
 const DRAG_THRESHOLD = 6;
 const MAX_FLING = 400;
+const MAX_PUSH = 260;
+const PUSH_TAU = 0.35;
 const clamp = (value: number, min: number, max: number) =>
   Math.min(max, Math.max(min, value));
 
@@ -84,6 +86,8 @@ export function LogoLoop({
     let period = 0;
     let offset = 0;
     let velocity = 0;
+    let push = 0;
+    let scrolled = { y: window.scrollY, at: 0 };
     let raf = 0;
     let last = 0;
     let glide = false;
@@ -114,7 +118,9 @@ export function LogoLoop({
       if (!canRun()) return stop();
       const dt = last ? clamp((now - last) / 1000, 0, 0.1) : 0;
       last = now;
-      const target = (hovered ? hoverSpeed : speed) * dirSign;
+      push *= Math.exp(-dt / PUSH_TAU);
+      if (push < 1) push = 0;
+      const target = (hovered ? hoverSpeed : speed + push) * dirSign;
       velocity +=
         (target - velocity) *
         (1 - Math.exp(-dt / (glide ? GLIDE_TAU : SMOOTH_TAU)));
@@ -256,6 +262,19 @@ export function LogoLoop({
       wake();
     }
 
+    // Scrolling drives the logos along faster, easing back to their own pace.
+    window.addEventListener(
+      "scroll",
+      () => {
+        const at = performance.now();
+        const y = window.scrollY;
+        const elapsed = at - scrolled.at;
+        if (elapsed < 120 && elapsed > 0)
+          push = clamp((Math.abs(y - scrolled.y) / elapsed) * 180, push, MAX_PUSH);
+        scrolled = { y, at };
+      },
+      { ...options, passive: true },
+    );
     root.addEventListener(
       "pointerenter",
       (event) => {

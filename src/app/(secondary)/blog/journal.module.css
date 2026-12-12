@@ -86,8 +86,11 @@
 }
 
 .leadPlate[data-portrait="true"] img {
+  /* The box hugs the cover, so it keeps its shape on the way to the article. */
+  width: auto;
+  max-width: 100%;
+  margin-inline: auto;
   object-fit: contain;
-  object-position: center;
 }
 
 .featureCopy {
@@ -348,16 +351,64 @@
   text-decoration-color: currentColor;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .nameplate img {
+    animation: strike 760ms ease-out 420ms backwards;
+  }
+
+  /* Artist photographs are uncovered by the reader's own scroll. */
+  @supports (animation-timeline: view()) {
+    .prose > img {
+      animation: uncover linear both;
+      animation-timeline: view();
+      animation-range: entry 15% cover 38%;
+    }
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
   .rowArrow,
-  .read svg {
-    transition: transform var(--motion-feedback) var(--ease-press);
+  .read svg,
+  .row img,
+  .row h3,
+  .leadPlate img {
+    transition: transform 320ms var(--ease-press);
   }
 
   .row:hover .rowArrow,
   .featureLink:hover .read svg {
-    transform: translateX(3px);
+    transform: translateX(6px);
   }
+
+  .row:hover img {
+    transform: rotate(-3deg) scale(1.1);
+  }
+
+  .row:hover h3 {
+    transform: translateX(6px);
+  }
+
+  .featureLink:hover .leadPlate img {
+    transform: scale(1.025);
+  }
+}
+
+@keyframes strike {
+  0% {
+    transform: rotate(-90deg) scale(0.4);
+    opacity: 0;
+  }
+  45% {
+    transform: rotate(6deg) scale(1.1);
+    opacity: 1;
+  }
+  72% { transform: rotate(-2deg) scale(0.98); }
+  100% { transform: none; }
+}
+
+@keyframes uncover {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0); }
 }
 
 @media (min-width: 47.5rem) {

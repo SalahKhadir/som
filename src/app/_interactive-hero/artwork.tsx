@@ -1,9 +1,20 @@
 "use client";
 
-import Image from "next/image";
+import { getImageProps } from "next/image";
 import { useEffect, useRef } from "react";
 import print from "./landing.webp";
+import portraitPrint from "./landing-portrait.webp";
 import styles from "./artwork.module.css";
+
+const shared = { alt: "", fill: true, unoptimized: true } as const;
+const { props: landscape } = getImageProps({
+  ...shared,
+  src: print,
+  loading: "eager",
+  fetchPriority: "high",
+  className: styles.lower,
+});
+const { props: portrait } = getImageProps({ ...shared, src: portraitPrint });
 
 export function Artwork() {
   const field = useRef<HTMLDivElement>(null);
@@ -65,7 +76,11 @@ export function Artwork() {
   return (
     <div className={`sands-field ${styles.field}`} ref={field} aria-hidden="true">
       <div className={styles.print}>
-        <Image src={print} alt="" fill unoptimized preload className={styles.lower} />
+        <picture>
+          {/* The centre of the same print, wide enough to cover any viewport up to 3:4. */}
+          <source media="(max-aspect-ratio: 3/4)" srcSet={portrait.src} />
+          <img {...landscape} alt="" />
+        </picture>
         <div className={styles.upper} />
       </div>
     </div>

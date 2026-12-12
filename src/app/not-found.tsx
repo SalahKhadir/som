@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { CurtainLink as Link } from "@/components/page-curtain";
 import { ArrowLeft } from "lucide-react";
 import styles from "./not-found.module.css";
 

@@ -10,8 +10,7 @@
   padding: 0;
   border: 0;
   overflow: clip;
-  background: var(--som-black);
-  color: var(--som-cream);
+  background: transparent;
 }
 
 .curtain[open] {
@@ -19,95 +18,120 @@
   place-items: center;
 }
 
-.wordmark {
-  position: relative;
-  width: min(75vw, 29rem, 120vh);
-  aspect-ratio: 2000 / 695;
-  overflow: clip;
+/* The intro's mark stands in for the hero logo until it lands on it. */
+.curtain[open] ~ main h1 img {
+  visibility: hidden;
 }
 
-.wordmark,
-.letter {
-  background: url("/branding/logos/logo_BlackBG_web.png") center / contain
-    no-repeat;
-}
-
-.assembly,
-.letter {
+.ground {
   position: absolute;
   inset: 0;
-}
-
-.assembly {
   background: var(--som-black);
-  /* Close the 724px S–M gap to the original 32px S–O spacing on the 2000px canvas. */
-  --compact-shift: calc(100% * (724 - 32) / 2 / 2000);
-  --separation: 500ms cubic-bezier(0.45, 0, 0.2, 1) 1200ms backwards;
 }
 
-/* Start the masked rise at first paint, even while React is hydrating. */
-.curtain[open] :is(.s, .m) {
-  animation:
-    rise 350ms cubic-bezier(0.16, 1, 0.3, 1) var(--entry) backwards,
-    separate var(--separation);
+/* Same width as the hero logo, so the landing needs no resize. */
+.mark {
+  position: relative;
+  width: min(78vw, 31.25rem);
+  aspect-ratio: 2000 / 695;
+  transform-origin: top left;
 }
 
-.curtain[open] .o {
-  animation:
-    enterO var(--separation),
-    spin 800ms ease-in-out 1700ms,
-    beat 900ms ease-in-out 2500ms;
-}
-
-@keyframes rise {
-  from {
-    translate: 0 100%;
-  }
-  to {
-    translate: 0 0;
-  }
-}
-
-@keyframes separate {
-  from { transform: translateX(var(--start-x)); }
-  to { transform: translateX(0); }
-}
-
-@keyframes enterO {
-  from { scale: 0; }
-  to { scale: 1; }
-}
-
-@keyframes spin {
-  from { rotate: 0deg; }
-  to { rotate: 360deg; }
-}
-
-@keyframes beat {
-  0%, 100% { scale: 1; }
-  19% { scale: 1.035; }
-  43% { scale: 0.997; }
-  58% { scale: 1.015; }
-}
-
-/* The cuts fall in transparent columns of the 2000 × 695 official PNG. */
-.s {
-  --entry: 30ms;
-  --start-x: var(--compact-shift);
-  clip-path: inset(0 70% 0 0);
-}
-.o {
-  clip-path: inset(0 35% 0 30%);
+.part {
+  position: absolute;
+  inset: 0;
+  background: url("./mark.webp") center / contain
+    no-repeat;
   transform-origin: 47.675% 50.43%;
 }
+
+/* The cuts fall in transparent columns of the 2000 × 695 official artwork. */
+.o {
+  clip-path: inset(0 39.35% 0 34.65%);
+}
+
+.innerWave {
+  --tucked: 0.75;
+  clip-path: polygon(
+    32.5% 0, 34.65% 0, 34.65% 100%, 32.5% 100%, 32.5% 0,
+    60.65% 0, 62.9% 0, 62.9% 100%, 60.65% 100%, 60.65% 0
+  );
+}
+
+.outerWave {
+  --tucked: 0.72;
+  clip-path: polygon(
+    30.35% 0, 32.5% 0, 32.5% 100%, 30.35% 100%, 30.35% 0,
+    62.9% 0, 65% 0, 65% 100%, 62.9% 100%, 62.9% 0
+  );
+}
+
+.s {
+  --hidden: inset(0 69.65% 0 30.35%);
+  --lean: 5%;
+  clip-path: inset(0 69.65% 0 0);
+}
+
 .m {
-  --entry: 600ms;
-  --start-x: calc(-1 * var(--compact-shift));
+  --hidden: inset(0 35% 0 65%);
+  --lean: -5%;
   clip-path: inset(0 0 0 65%);
+}
+
+/* CSS plays the strikes from first paint, even while React is hydrating. */
+.curtain[open] .o {
+  animation:
+    appear 90ms linear 120ms backwards,
+    strike 420ms ease-out 120ms,
+    strike 420ms ease-out 620ms,
+    strike 420ms ease-out 1480ms;
+}
+
+.curtain[open] .innerWave {
+  animation: ring 460ms cubic-bezier(0.16, 1, 0.3, 1) 660ms backwards;
+}
+
+.curtain[open] .outerWave {
+  animation: ring 460ms cubic-bezier(0.16, 1, 0.3, 1) 740ms backwards;
+}
+
+.curtain[open] :is(.s, .m) {
+  animation: sound 560ms cubic-bezier(0.2, 0.8, 0.2, 1) 840ms backwards;
+}
+
+@keyframes appear {
+  from { opacity: 0; }
+}
+
+@keyframes strike {
+  0% { scale: 0.93; }
+  28% { scale: 1.045; }
+  62% { scale: 0.992; }
+  100% { scale: 1; }
+}
+
+/* Tucked waves sit behind the O's own stroke, in the same cream. */
+@keyframes ring {
+  from {
+    scale: var(--tucked);
+    visibility: hidden;
+  }
+  1% { visibility: visible; }
+}
+
+@keyframes sound {
+  from {
+    clip-path: var(--hidden);
+    translate: var(--lean) 0;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .curtain[open] {
     display: none;
+  }
+
+  .curtain[open] ~ main h1 img {
+    visibility: visible;
   }
 }

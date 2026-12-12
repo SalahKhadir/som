@@ -20,6 +20,7 @@ function smoothstep(value: number) {
 export function AboutShapeJourney() {
   const contourId = useId();
   const element = useRef<HTMLDivElement>(null);
+  const echo = useRef<HTMLDivElement>(null);
   const update = useRef<((scroll: number) => void) | null>(null);
   const { scrollY } = useScroll();
   const transform = useMotionValue("none");
@@ -41,6 +42,19 @@ export function AboutShapeJourney() {
     let stops: Stop[] = [];
     let contourStrength = 1;
     let lift = 0;
+    let landed = true;
+
+    function ring() {
+      echo.current?.childNodes.forEach((node, index) => {
+        (node as HTMLElement).animate(
+          [
+            { opacity: 0.9, transform: "scale(0.62)" },
+            { opacity: 0, transform: "scale(1.5)" },
+          ],
+          { duration: 1100, delay: index * 150, easing: "cubic-bezier(0.2, 0.7, 0.2, 1)" },
+        );
+      });
+    }
 
     function render(scroll: number) {
       let index = 0;
@@ -64,6 +78,8 @@ export function AboutShapeJourney() {
       contourOpacity.set((1 - Math.max(heroFill, logoFill)) * contourStrength);
       logoTransform.set(`translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) scale(${scale})`);
       logoOpacity.set(logoFill);
+      if (logoFill > 0.96 && !landed) ring();
+      landed = logoFill > 0.96 || (landed && logoFill > 0.3);
     }
 
     function measure() {
@@ -145,6 +161,14 @@ export function AboutShapeJourney() {
         data-about-landing-logo
         style={{ transform: logoTransform, opacity: logoOpacity }}
       />
+      <motion.div
+        className={`${styles.travelingShape} ${styles.echo}`}
+        ref={echo}
+        style={{ transform: logoTransform }}
+      >
+        <span />
+        <span />
+      </motion.div>
     </div>
   );
 }

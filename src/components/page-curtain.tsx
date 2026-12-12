@@ -7,34 +7,38 @@ import {
   createContext, Suspense, useContext, useEffect, useRef, useTransition,
   type ComponentProps, type ReactNode,
 } from "react";
-import { selectCurtainPreset, type CurtainPhase, type CurtainOrigin } from "./curtain-presets";
+import { echoClip, type Point } from "./echo";
 import styles from "./page-curtain.module.css";
 
 type LinkProps = ComponentProps<typeof Link>;
 type NavigationOptions = Pick<LinkProps, "replace" | "scroll" | "transitionTypes">;
 type Navigation = {
   origin: string;
-  activation: CurtainOrigin;
-  preset: ReturnType<typeof selectCurtainPreset>;
+  activation: Point;
   phase: "cover" | "waiting" | "reveal";
   animation?: { stop: () => void };
   timeout?: number;
 };
 
 const navigateWithCurtain = createContext<
-  ((href: string, options: NavigationOptions, activation: CurtainOrigin | null) => boolean) | null
+  ((href: string, options: NavigationOptions, activation: Point | null) => boolean) | null
 >(null);
-const ease = [0.45, 0, 0.2, 1] as const;
+// One ring runs ahead of the curtain, and one trails behind as it opens.
+const phases = {
+  cover: { duration: 0.46, edges: [0, 0.09, 0.2] },
+  reveal: { duration: 0.64, edges: [0, 0.1, 0.16] },
+} as const;
 
-function play(panel: HTMLDivElement, navigation: Navigation, phase: CurtainPhase) {
-  const { activation, preset } = navigation;
-  const keyframes = preset.effect(phase, {
-    ...activation,
-    width: panel.clientWidth,
-    height: panel.clientHeight,
+function play(panel: HTMLDivElement, origin: Point, phase: keyof typeof phases) {
+  const { duration, edges } = phases[phase];
+  panel.style.clipPath = echoClip(phase, 0, origin, edges);
+  return animate(0, 1, {
+    duration,
+    ease: "linear",
+    onUpdate(progress) {
+      panel.style.clipPath = echoClip(phase, progress, origin, edges);
+    },
   });
-  panel.style.clipPath = keyframes[0];
-  return animate(panel, { clipPath: keyframes }, { duration: preset.duration, ease });
 }
 
 function RouteCommit({ onCommit, pending }: {
@@ -56,7 +60,6 @@ export function PageCurtain({ children, enabled = true }: {
   const [pending, startTransition] = useTransition();
   const curtain = useRef<HTMLDivElement>(null);
   const active = useRef<Navigation | null>(null);
-  const previous = useRef<string | null>(null);
 
   function reset() {
     const current = active.current;
@@ -68,7 +71,6 @@ export function PageCurtain({ children, enabled = true }: {
     if (curtain.current) {
       curtain.current.hidden = true;
       curtain.current.style.removeProperty("clip-path");
-      delete curtain.current.dataset.preset;
     }
   }
 
@@ -83,7 +85,7 @@ export function PageCurtain({ children, enabled = true }: {
   function begin(
     href: string,
     { scroll, replace, transitionTypes }: NavigationOptions,
-    activation: CurtainOrigin | null,
+    activation: Point | null,
   ) {
     const panel = curtain.current;
     const destination = new URL(href, location.href);
@@ -94,20 +96,16 @@ export function PageCurtain({ children, enabled = true }: {
     if (samePage || !enabled || !panel || matchMedia("(prefers-reduced-motion: reduce)").matches ||
         document.querySelector("#som-intro[open]")?.getClientRects().length) return false;
 
-    const preset = selectCurtainPreset(previous.current, Math.random());
-    previous.current = preset.id;
     const current: Navigation = {
       origin: location.pathname,
       activation: activation ?? { x: window.innerWidth / 2, y: window.innerHeight / 2 },
       phase: "cover",
-      preset,
     };
     active.current = current;
     panel.dataset.phase = "cover";
-    panel.dataset.preset = preset.id;
     panel.hidden = false;
 
-    const animation = play(panel, current, "cover");
+    const animation = play(panel, current.activation, "cover");
     current.animation = animation;
     void animation.then(() => {
       if (active.current !== current) return;
@@ -146,7 +144,7 @@ export function PageCurtain({ children, enabled = true }: {
         main.focus({ preventScroll: true });
       }
 
-      const animation = play(panel, current, "reveal");
+      const animation = play(panel, current.activation, "reveal");
       current.animation = animation;
       void animation.then(() => {
         if (active.current === current) reset();
@@ -167,7 +165,7 @@ export function PageCurtain({ children, enabled = true }: {
 
 export function CurtainLink({ href, onClick, onNavigate, ...props }: LinkProps) {
   const navigate = useContext(navigateWithCurtain);
-  const activation = useRef<CurtainOrigin | null>(null);
+  const activation = useRef<Point | null>(null);
   return (
     <Link
       {...props}

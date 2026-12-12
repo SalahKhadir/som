@@ -27,3 +27,22 @@ Give each element's animated properties a single owner. Retain simple CSS when i
 - Prefer `transform` and `opacity` for movement and fades. Reserve space for media, avoid per-frame layout work where possible, and stop timers or animation loops when the component leaves the page.
 - Test the production build on a representative phone and desktop. Use a browser performance trace with CPU throttling to look for dropped frames, long tasks, layout shifts, and slow input. Check the route's client bundle before and after adding an effect.
 - Test reduced motion before load and after changing the preference. Exercise keyboard focus, touch, rapid toggling, and leaving the route mid-animation. Record the device, browser, and measured result. Simplify effects that cause visible jank or interfere with the task.
+
+## Motion in use: struck, then ringing
+
+Site motion comes from the SOM mark, where the O reads as a drum with sound waves leaving it. Something is struck, then it rings out or uncovers type. Entrances play once. Each page has one lead idea, and every effect below is removed under `prefers-reduced-motion`.
+
+| Where | Motion | Source |
+| --- | --- | --- |
+| First visit | Strikes on the O open the homepage in echo rings. | `src/components/intro/` |
+| Page changes | Echo rings cover and reveal from the link that was used. Entrances on the next page wait for the reveal. | `src/components/page-curtain.tsx`, `src/components/echo.ts` |
+| Headings | Type is uncovered from the left: `.sound-in` on arrival, `SectionHeadingLine` on scroll. | `src/app/globals.css`, `src/app/_scroll-story/` |
+| Home | Team portraits fan out from one stack. The carousel controls ring outward. | `src/app/team-carousel.tsx` |
+| About | The mark sends out rings when it lands beside a chapter. | `about-shape-journey.tsx` |
+| Journal | A cover travels from the index to its article and back. Artist photographs are uncovered by scrolling. | `blog/sleeve.ts`, `journal.module.css` |
+| Partners | The drum shape sends out its two waves. Scrolling drives the logo strips faster. | `partners.module.css`, `logo-loop.tsx` |
+| Merch | “Drop” falls, lands and sends out rings. | `merch.module.css` |
+| Submit | Level bars run while a demo is sending. The button rings when it is sent. | `submit.module.css` |
+| 404 | The number slips in and out of tune, then holds. | `not-found.module.css` |
+
+Use `echoClip` or the two heading treatments for new work before adding another effect. Journal links use `transitionTypes={["journal"]}`, and other internal links use `CurtainLink`.

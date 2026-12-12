@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ViewTransition } from "react";
 import { ArrowLeft } from "lucide-react";
 import { archive } from "../articles";
 import { PublicationDate } from "../publication-date";
+import { portraitCoverSizes, sleeve } from "../sleeve";
 import styles from "../journal.module.css";
 
 type ArticleProps = { params: Promise<{ slug: string }> };
@@ -64,14 +66,14 @@ export default async function ArticlePage({ params }: ArticleProps) {
   return (
     <article className={styles.reader}>
       <nav className={styles.readerRail} aria-label="Journal">
-        <Link href="/blog" aria-current="location">
+        <Link href="/blog" transitionTypes={["journal"]} aria-current="location">
           <ArrowLeft aria-hidden="true" size={16} /> SOM Journal
         </Link>
         {story.publishedAt.startsWith("2025-06") && <span>June 2025 archive</span>}
       </nav>
       <header className={styles.readerHead}>
         <p className={styles.folioLabel}>{story.category}</p>
-        <h1>{story.title}</h1>
+        <h1 className="sound-in">{story.title}</h1>
         <div className={styles.byline}>
           <PublicationDate value={story.publishedAt} />
           {story.author && <span>By {story.author}</span>}
@@ -79,17 +81,24 @@ export default async function ArticlePage({ params }: ArticleProps) {
       </header>
       <div className={styles.readingSpread}>
         <div className={styles.originalPlate}>
-          <Image
-            src={story.cover}
-            alt={story.alt}
-            sizes="(min-width: 1600px) 430px, (min-width: 760px) 32vw, 85vw"
-            loading="eager"
-          />
+          <ViewTransition {...sleeve(story.slug)}>
+            <Image
+              src={story.cover}
+              alt={story.alt}
+              sizes={
+                story.cover.height > story.cover.width
+                  ? portraitCoverSizes
+                  : "(min-width: 1600px) 430px, (min-width: 760px) 32vw, 85vw"
+              }
+              loading="eager"
+              fetchPriority="high"
+            />
+          </ViewTransition>
         </div>
         <div className={styles.prose}>
           <p className={styles.deck}>{story.excerpt}</p>
           {story.body}
-          <Link href="/blog" className={styles.textLink}>
+          <Link href="/blog" transitionTypes={["journal"]} className={styles.textLink}>
             <ArrowLeft size={16} aria-hidden="true" /> Back to the Journal
           </Link>
         </div>

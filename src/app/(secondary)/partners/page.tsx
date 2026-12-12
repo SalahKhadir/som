@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ArrowUpRight } from "lucide-react";
 import { Exposure } from "../../_analog-editorial/exposure";
+import { SectionHeadingLine as Line } from "../../_scroll-story/section-heading-line";
 import editorial from "../../_analog-editorial/print.module.css";
 import { PartnerGallery } from "./partner-gallery";
 import styles from "./partners.module.css";
@@ -18,8 +19,14 @@ export default function PartnersPage() {
       <div className={styles.main}>
         <header className={styles.hero}>
           <h1 id="partners-title">
-            Partners <em>&amp; collaborations</em>
+            <span className="sound-in">Partners</span>{" "}
+            <em className="sound-in">&amp; collaborations</em>
           </h1>
+          <div className={styles.signal} aria-hidden="true">
+            <span />
+            <span />
+            <span />
+          </div>
           <p>
             We co-release music with independent labels, co-produce events with
             local music communities, and work with distributors to bring Moroccan
@@ -29,7 +36,7 @@ export default function PartnersPage() {
         <PartnerGallery category="label" title="Label Partners" />
         <PartnerGallery category="store" title="Label Store Partners" />
         <section className={styles.invitation} aria-labelledby="invite-title">
-          <h2 id="invite-title">Partner <em>with us</em></h2>
+          <h2 id="invite-title"><Line>Partner <em>with us</em></Line></h2>
           <div>
             <p>
               Have a release, showcase, or residency in mind? We welcome

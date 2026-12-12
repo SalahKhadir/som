@@ -20,6 +20,9 @@ export default function MerchPage() {
         <h1 id="drop-title" className={styles.title}>
           <span className={styles.line}><span>The</span></span>{" "}
           <span className={styles.line}><span>Drop</span></span>
+          <span className={styles.impact} aria-hidden="true">
+            <span /><span /><span />
+          </span>
         </h1>
 
         <div className={styles.release}>

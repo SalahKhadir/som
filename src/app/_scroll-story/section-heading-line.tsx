@@ -13,9 +13,13 @@ export function SectionHeadingLine({ children }: PropsWithChildren) {
     if (heading.getBoundingClientRect().top < window.innerHeight) return;
 
     line.dataset.waiting = "";
-    const stop = inView(heading, () => {
-      delete line.dataset.waiting;
-    });
+    const stop = inView(
+      heading,
+      () => {
+        delete line.dataset.waiting;
+      },
+      { margin: "0px 0px -12% 0px" },
+    );
     return () => {
       stop();
       delete line.dataset.waiting;

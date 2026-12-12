@@ -115,6 +115,21 @@
   pointer-events: none;
 }
 
+/* Browsers skip lazy images that are not displayed, so portraits nobody can see
+   yet cost nothing. Without JavaScript they all load as usual. */
+@media (scripting: enabled) {
+  .teamStage[data-loading="waiting"] .teamPortrait:not([data-current]) img {
+    display: none;
+  }
+
+  /* The outermost pair sits off screen on phones until the carousel moves. */
+  @media (max-width: 37.4375rem) {
+    .teamStage[data-loading="near"] .teamPortrait[data-outer] img {
+      display: none;
+    }
+  }
+}
+
 .teamPortraitShade {
   position: absolute;
   inset: 0;
@@ -213,7 +228,28 @@
 }
 
 .teamEarRight {
+  --outward: 1;
   mask-position: right center;
+}
+
+.teamMemberName > span {
+  display: inline-block;
+}
+
+/* The controls are the mark's sound waves, so they ring outward when used. */
+@media (prefers-reduced-motion: no-preference) {
+  .teamEar {
+    transition: translate 260ms var(--ease-press);
+  }
+
+  .teamControl:is(:hover, :focus-visible) .teamEar {
+    translate: calc(var(--outward, -1) * 4px) 0;
+  }
+
+  .teamControl:active .teamEar {
+    translate: calc(var(--outward, -1) * 9px) 0;
+    transition-duration: 60ms;
+  }
 }
 
 @media (min-width: 37.5rem) {

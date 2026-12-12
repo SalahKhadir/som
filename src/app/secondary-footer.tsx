@@ -1,5 +1,5 @@
-import Link from "next/link";
 import { cacheLife } from "next/cache";
+import { CurtainLink as Link } from "@/components/page-curtain";
 import { SomLogo } from "@/components/som-logo";
 import styles from "./secondary-footer.module.css";
 

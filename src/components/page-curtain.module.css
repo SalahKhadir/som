@@ -16,6 +16,13 @@
       color-mix(in srgb, var(--som-cyan) 8%, var(--som-navy)) 100%);
 }
 
+/* Hold the next page's entrances until the curtain starts to open. */
+.curtain:not([hidden], [data-phase="reveal"]) ~ * :global(*),
+.curtain:not([hidden], [data-phase="reveal"]) ~ * :global(*)::before,
+.curtain:not([hidden], [data-phase="reveal"]) ~ * :global(*)::after {
+  animation-play-state: paused !important;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .curtain {
     display: none;

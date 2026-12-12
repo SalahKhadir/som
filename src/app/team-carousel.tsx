@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { animate, motion, useMotionValue, useTransform, type MotionValue } from "motion/react";
+import { animate, inView, motion, useMotionValue, useTransform, type MotionValue } from "motion/react";
 import {
   useEffect,
   useRef,
@@ -15,7 +15,6 @@ import styles from "./home.module.css";
 
 const memberCount = teamMembers.length;
 const visibleNeighbors = 3;
-const portraitLoadRadius = visibleNeighbors + 1;
 const reducedMotionQuery = "(prefers-reduced-motion: reduce)";
 const spring = { type: "spring", stiffness: 420, damping: 42, restDelta: 0.001 } as const;
 
@@ -34,6 +33,9 @@ function subscribeToReducedMotion(onChange: () => void) {
   return () => query.removeEventListener("change", onChange);
 }
 
+// "waiting": far below the fold. "near": about to be seen. "used": being browsed.
+type Loading = "waiting" | "near" | "used";
+
 type Drag = {
   pointerId: number;
   originX: number;
@@ -51,6 +53,8 @@ function TeamPortrait({
   index,
   active,
   position,
+  fan,
+  loadRadius,
   reducedMotion,
   onSelect,
 }: {
@@ -58,6 +62,8 @@ function TeamPortrait({
   index: number;
   active: number;
   position: MotionValue<number>;
+  fan: MotionValue<number>;
+  loadRadius: number;
   reducedMotion: boolean;
   onSelect: (index: number, moveFocus: boolean) => void;
 }) {
@@ -66,14 +72,14 @@ function TeamPortrait({
   const isNearby = distanceFromActive <= visibleNeighbors;
   const [imageFailed, setImageFailed] = useState(false);
   const offset = useTransform(position, (center) => offsetFrom(index, center));
-  const transform = useTransform(offset, (relative) => {
+  const transform = useTransform([offset, fan], ([relative, open]: number[]) => {
     const distance = Math.abs(relative);
     const direction = Math.sign(relative);
     const near = Math.min(distance, 1);
     const farther = Math.max(distance - 1, 0);
-    const x = direction * (near * 70 + farther * 42);
+    const x = open * direction * (near * 70 + farther * 42);
     const depth = reducedMotion ? 0 : -96 * near - 72 * farther;
-    const angle = reducedMotion ? 0 : -direction * (42 * near + Math.min(farther, 2) * 3);
+    const angle = reducedMotion ? 0 : -open * direction * (42 * near + Math.min(farther, 2) * 3);
     const scale = 1 - Math.min(distance, 4) * 0.07;
 
     return `translate3d(${x}%, 0, ${depth}px) rotateY(${angle}deg) scale(${scale})`;
@@ -88,10 +94,11 @@ function TeamPortrait({
       className={styles.teamPortrait}
       data-member={member.id}
       data-current={isActive ? "true" : undefined}
+      data-outer={distanceFromActive === visibleNeighbors ? "true" : undefined}
       aria-hidden={!isNearby}
       style={{ transform, opacity, zIndex }}
     >
-      {distanceFromActive <= portraitLoadRadius && (
+      {distanceFromActive <= loadRadius && (
         member.portraitPath && !imageFailed ? (
           <Image
             src={member.portraitPath}
@@ -124,7 +131,10 @@ function TeamPortrait({
 export function TeamCarousel() {
   const [active, setActive] = useState(0);
   const [dragging, setDragging] = useState(false);
+  const [loading, setLoading] = useState<Loading>("waiting");
   const position = useMotionValue(0);
+  const fan = useMotionValue(1);
+  const stage = useRef<HTMLDivElement>(null);
   const target = useRef(0);
   const drag = useRef<Drag | null>(null);
   const suppressClick = useRef(false);
@@ -141,8 +151,38 @@ export function TeamCarousel() {
     return () => position.stop();
   }, [position, reducedMotion]);
 
+  useEffect(
+    () =>
+      inView(
+        stage.current!,
+        () => setLoading((current) => (current === "waiting" ? "near" : current)),
+        { margin: "100% 0px" },
+      ),
+    [],
+  );
+
+  // The portraits wait as one stack below the fold, then fan out once.
+  useEffect(() => {
+    const element = stage.current!;
+    if (reducedMotion || element.getBoundingClientRect().top < window.innerHeight) return;
+
+    fan.jump(0);
+    const stop = inView(
+      element,
+      () => {
+        animate(fan, 1, { type: "spring", stiffness: 90, damping: 15 });
+      },
+      { amount: 0.35 },
+    );
+    return () => {
+      stop();
+      fan.jump(1);
+    };
+  }, [fan, reducedMotion]);
+
   function select(next: number, velocity = 0) {
     target.current = next;
+    setLoading("used");
     setActive(wrap(next));
 
     if (reducedMotion) {
@@ -164,6 +204,7 @@ export function TeamCarousel() {
   function handlePointerDown(event: PointerEvent<HTMLDivElement>) {
     if (!event.isPrimary || event.button !== 0) return;
 
+    setLoading("used");
     suppressClick.current = false;
     drag.current = {
       pointerId: event.pointerId,
@@ -238,8 +279,10 @@ export function TeamCarousel() {
       onKeyDown={handleKeyDown}
     >
       <div
+        ref={stage}
         className={styles.teamStage}
         data-dragging={dragging ? "true" : undefined}
+        data-loading={loading}
         onPointerDown={handlePointerDown}
         onPointerMove={handlePointerMove}
         onPointerUp={finishGesture}
@@ -265,6 +308,8 @@ export function TeamCarousel() {
             index={index}
             active={active}
             position={position}
+            fan={fan}
+            loadRadius={loading === "used" ? visibleNeighbors + 1 : visibleNeighbors}
             reducedMotion={reducedMotion}
             onSelect={(selected, moveFocus) => {
               if (moveFocus) previousButton.current?.focus({ preventScroll: true });
@@ -286,7 +331,9 @@ export function TeamCarousel() {
         </button>
         <div className={styles.teamCaption} role="status" aria-atomic="true">
           <p className={styles.teamCategory}>{teamCategories[member.group]}</p>
-          <h3 className={styles.teamMemberName}>{member.displayName}</h3>
+          <h3 className={styles.teamMemberName}>
+            <span key={member.id} className="sound-in">{member.displayName}</span>
+          </h3>
           <p className={styles.teamMemberRole}>{member.role}</p>
           <span className="sr-only">{active + 1} of {memberCount}</span>
         </div>

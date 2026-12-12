@@ -15,8 +15,8 @@ export default function SubmitPage() {
     <article className={`${styles.submitPage} ${editorial.secondary}`} aria-labelledby="submit-title">
       <header className={styles.cover}>
         <h1 id="submit-title" className={styles.title}>
-          Send your <br />
-          sound.
+          <span className="sound-in">Send your </span>
+          <span className="sound-in">sound.</span>
         </h1>
         <p className={styles.intro}>Share your music with Sounds of Morocco.</p>
       </header>

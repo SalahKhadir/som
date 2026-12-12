@@ -259,6 +259,37 @@ footer {
   gap: 1rem;
 }
 
+/* Uncovers type from the left, the way the intro uncovers the S and M. */
+@media (prefers-reduced-motion: no-preference) {
+  .sound-in {
+    animation: sound-in 720ms cubic-bezier(0.2, 0.8, 0.2, 1) var(--at, 0ms)
+      backwards;
+  }
+}
+@keyframes sound-in {
+  from {
+    clip-path: inset(-0.3em 100% -0.3em -0.3em);
+    translate: -0.14em 0;
+  }
+  to {
+    clip-path: inset(-0.3em);
+    translate: 0 0;
+  }
+}
+
+/* A Journal cover travels between the index and its story. */
+::view-transition-group(.sleeve) {
+  animation-duration: 460ms;
+  animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
 @media (max-width: 49rem) {
   .hero {
     grid-template-columns: 1fr;

@@ -254,9 +254,14 @@ export function SubmitForm() {
           </div>
         </div>
 
-        <div className={styles.submitBlock}>
+        <div className={styles.submitBlock} data-status={status}>
           <button type="submit" disabled={status === "sending"} className={styles.submitButton}>
             {status === "sending" ? "Sending…" : "Send demo"}
+            {status === "sending" && (
+              <span className={styles.levels} aria-hidden="true">
+                <span /><span /><span /><span />
+              </span>
+            )}
           </button>
           <div role="status" aria-live="polite">
             {status === "sent" && "Your demo has been sent to Sounds of Morocco."}

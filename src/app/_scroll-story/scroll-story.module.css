@@ -4,23 +4,20 @@
 
 @media (prefers-reduced-motion: no-preference) {
   .headingLine {
+    clip-path: inset(-0.3em);
     transition:
-      transform 460ms var(--ease-press),
-      opacity 360ms ease-out;
+      clip-path 760ms cubic-bezier(0.2, 0.8, 0.2, 1),
+      translate 760ms cubic-bezier(0.2, 0.8, 0.2, 1);
   }
 
   .headingLine + .headingLine {
-    transition-delay: 90ms;
+    transition-delay: 130ms;
   }
 
   .headingLine[data-waiting] {
-    transform: translateY(0.25em);
-    opacity: 0.65;
+    clip-path: inset(-0.3em 100% -0.3em -0.3em);
+    translate: -0.14em 0;
     transition: none;
-  }
-
-  :global(#team-title) .headingLine[data-waiting] {
-    transform: translateX(-0.18em);
   }
 }
 

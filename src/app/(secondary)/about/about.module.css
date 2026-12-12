@@ -96,6 +96,18 @@
   background: var(--shape-ink);
 }
 
+.echo span {
+  position: absolute;
+  inset: 11% 13.5%;
+  border: 5px solid var(--som-cyan);
+  border-radius: 50%;
+  opacity: 0;
+}
+
+.secondLine {
+  --at: 130ms;
+}
+
 .shapeStop {
   inline-size: min(100%, 29rem);
   aspect-ratio: 1;
@@ -283,10 +295,6 @@
   letter-spacing: -0.07em;
 }
 
-.labelPlate h2 span {
-  display: block;
-}
-
 .labelPlate p {
   margin-block-start: 1.25rem;
   max-inline-size: 29ch;
@@ -388,8 +396,28 @@
     animation: tune-in 650ms var(--ease-press) both;
   }
 
+  .travelingShape .shapeFill {
+    animation: strike 620ms ease-out 260ms;
+  }
+
   .programmeIndex summary svg {
     transition: transform 170ms var(--ease-press);
+  }
+
+  .programmeIndex details {
+    interpolate-size: allow-keywords;
+  }
+
+  .programmeIndex details::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 320ms var(--ease-press),
+      content-visibility 320ms allow-discrete;
+  }
+
+  .programmeIndex details[open]::details-content {
+    block-size: auto;
   }
 
   .programmeIndex details[open] p {
@@ -400,6 +428,13 @@
 @keyframes tune-in {
   from { transform: rotate(-21deg) scale(0.98); opacity: 0.65; }
   to { transform: rotate(-13deg) scale(1.04); opacity: 1; }
+}
+
+@keyframes strike {
+  0% { scale: 0.94; }
+  28% { scale: 1.05; }
+  62% { scale: 0.99; }
+  100% { scale: 1; }
 }
 
 @keyframes programme-open {
