@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { siteUrl } from "@/content/site-url";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -40,7 +41,7 @@ export async function generateMetadata({
     title,
     description: story.excerpt,
     authors: story.author ? [{ name: story.author }] : undefined,
-    alternates: { canonical: `/blog/${slug}` },
+    alternates: { canonical: new URL(`/blog/${slug}`, siteUrl) },
     openGraph: {
       type: "article",
       siteName: "SOM Journal",

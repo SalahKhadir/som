@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import { siteUrl } from "@/content/site-url";
 import { Exposure } from "../../_analog-editorial/exposure";
 import editorial from "../../_analog-editorial/print.module.css";
 import { SubmitForm } from "./submit-form";
 import styles from "./submit.module.css";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/submit" },
+  alternates: { canonical: new URL("/submit", siteUrl) },
   title: "Submit a Demo | Sounds of Morocco",
   description: "Send Sounds of Morocco a private demo link and an introduction to your project.",
 };

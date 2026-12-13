@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { siteUrl } from "@/content/site-url";
 import { ArrowDown, Plus } from "lucide-react";
 import { about } from "@/content/about";
 import { Exposure } from "../../_analog-editorial/exposure";
@@ -8,7 +9,7 @@ import { AboutShapeJourney } from "./about-shape-journey";
 import styles from "./about.module.css";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/about" },
+  alternates: { canonical: new URL("/about", siteUrl) },
   title: "About | Sounds of Morocco",
   description: "Meet Sounds of Morocco and discover how its programmes support emerging artists and Moroccan musical traditions.",
 };

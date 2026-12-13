@@ -65,8 +65,8 @@ export async function SecondaryFooter() {
             <SomLogo width={160} alt="Sounds of Morocco" />
           </Link>
           <p>
-            A Moroccan music label bridging traditional sounds with the
-            contemporary global stage.
+            A Moroccan cultural organisation and music label connecting heritage,
+            contemporary creation and the global music scene.
           </p>
           <nav
             className={styles.socials}

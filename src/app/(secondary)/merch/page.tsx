@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { siteUrl } from "@/content/site-url";
 import { Exposure } from "../../_analog-editorial/exposure";
 import editorial from "../../_analog-editorial/print.module.css";
 import styles from "./merch.module.css";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/merch" },
+  alternates: { canonical: new URL("/merch", siteUrl) },
   title: "The Drop | Sounds of Morocco",
   description: "The Sounds of Morocco merchandise collection is coming soon.",
 };

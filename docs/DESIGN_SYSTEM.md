@@ -19,10 +19,10 @@ The homepage uses the supplied horizontal SOM logo for navigation and the pink s
 | Application | File | Placement |
 | --- | --- | --- |
 | Desktop and mobile navigation | `public/branding/logos/logo_BlackBG_web.png` (2000 × 695) | 114 CSS pixels wide on desktop, 84 on phones. The enclosing home link has an accessible name and a minimum 44-pixel target height. |
-| Browser tab | `src/app/icon.png` | Byte-for-byte copy of `public/branding/logos/icon.png`, a 2000 × 2000 RGBA PNG with a transparent background. Next.js emits the icon link from the App Router file. |
-| Social preview | `src/app/opengraph-image.jpg` and `src/app/opengraph-image.alt.txt` | Centred 1200 × 630 landscape crop of `public/branding/logos/logo_social_media.png`. Both Open Graph and Twitter/X use this card. |
+| Browser tab and search favicon | `src/app/icon.png` | SOM-supplied 2000 × 2000 RGBA PNG, moved from `public/branding/logos/icon.png`. Next.js serves it at `/icon.png` and emits the icon link from the App Router file. |
+| Social preview | `src/app/opengraph-image.jpg` and `src/app/opengraph-image.alt.txt` | 1200 × 630 card from `public/branding/logos/logo_social_media.png`, with its gradient extended sideways so messaging apps can crop it without cutting the logo. Both Open Graph and Twitter/X use this card. |
 
-Canonical links, sitemap entries and social image URLs default to `https://www.soundsofmorocco.com`. Set `SOM_SITE_URL` at build time to override the origin.
+Canonical links and sitemap entries default to `https://www.soundsofmorocco.com`. Set `SOM_SITE_URL` at build time to override the origin. Social images use the Vercel project's own production address, so link previews show this site's card before the domain moves.
 
 The web component uses Next.js Image. Treat these sizes as working placements pending SOM's formal minimum-size and clear-space guidance. Keep the mark static on its own ground, including on a coloured study sheet.
 

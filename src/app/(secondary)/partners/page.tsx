@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { siteUrl } from "@/content/site-url";
 import { ArrowUpRight } from "lucide-react";
 import { Exposure } from "../../_analog-editorial/exposure";
 import { SectionHeadingLine as Line } from "../../_scroll-story/section-heading-line";
@@ -7,7 +8,7 @@ import { PartnerGallery } from "./partner-gallery";
 import styles from "./partners.module.css";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/partners" },
+  alternates: { canonical: new URL("/partners", siteUrl) },
   title: "Partners & Collaborations | Sounds of Morocco",
   description:
     "Meet the label and store partners working with Sounds of Morocco and get in touch about a collaboration.",

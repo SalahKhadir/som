@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { siteUrl } from "@/content/site-url";
 import Image from "next/image";
 import Link from "next/link";
 import { ViewTransition } from "react";
@@ -24,7 +25,7 @@ const images = [{ url: lead.cover.src, alt: lead.alt }];
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: "/blog" },
+  alternates: { canonical: new URL("/blog", siteUrl) },
   openGraph: {
     type: "website",
     siteName: "Sounds of Morocco",
