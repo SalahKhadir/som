@@ -25,7 +25,7 @@ const images = [{ url: lead.cover.src, alt: lead.alt }];
 export const metadata: Metadata = {
   title,
   description,
-  alternates: { canonical: new URL("/blog", siteUrl) },
+  alternates: { canonical: new URL("/blog", siteUrl).href },
   openGraph: {
     type: "website",
     siteName: "Sounds of Morocco",

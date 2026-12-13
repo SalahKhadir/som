@@ -41,7 +41,7 @@ export async function generateMetadata({
     title,
     description: story.excerpt,
     authors: story.author ? [{ name: story.author }] : undefined,
-    alternates: { canonical: new URL(`/blog/${slug}`, siteUrl) },
+    alternates: { canonical: new URL(`/blog/${slug}`, siteUrl).href },
     openGraph: {
       type: "article",
       siteName: "SOM Journal",

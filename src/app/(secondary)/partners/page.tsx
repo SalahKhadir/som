@@ -8,7 +8,7 @@ import { PartnerGallery } from "./partner-gallery";
 import styles from "./partners.module.css";
 
 export const metadata: Metadata = {
-  alternates: { canonical: new URL("/partners", siteUrl) },
+  alternates: { canonical: new URL("/partners", siteUrl).href },
   title: "Partners & Collaborations | Sounds of Morocco",
   description:
     "Meet the label and store partners working with Sounds of Morocco and get in touch about a collaboration.",

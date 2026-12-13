@@ -9,7 +9,7 @@ import { AboutShapeJourney } from "./about-shape-journey";
 import styles from "./about.module.css";
 
 export const metadata: Metadata = {
-  alternates: { canonical: new URL("/about", siteUrl) },
+  alternates: { canonical: new URL("/about", siteUrl).href },
   title: "About | Sounds of Morocco",
   description: "Meet Sounds of Morocco and discover how its programmes support emerging artists and Moroccan musical traditions.",
 };

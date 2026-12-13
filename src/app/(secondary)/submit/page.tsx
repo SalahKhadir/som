@@ -6,7 +6,7 @@ import { SubmitForm } from "./submit-form";
 import styles from "./submit.module.css";
 
 export const metadata: Metadata = {
-  alternates: { canonical: new URL("/submit", siteUrl) },
+  alternates: { canonical: new URL("/submit", siteUrl).href },
   title: "Submit a Demo | Sounds of Morocco",
   description: "Send Sounds of Morocco a private demo link and an introduction to your project.",
 };
