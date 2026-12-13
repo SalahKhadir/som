@@ -67,8 +67,8 @@ export const residencyArticle: JournalArticle = {
       <hr />
       <h3>Cross-Disciplinary Synergy</h3>
       <p>
-        These spaces also encourage collaboration between disciplines — music,
-        film, photography, and visual arts — making the creative process more
+        These spaces also encourage collaboration between disciplines (music,
+        film, photography, and visual arts), making the creative process more
         complete and immersive.
       </p>
       <p>
@@ -86,7 +86,7 @@ export const residencyArticle: JournalArticle = {
 
 const kassettaArticle: JournalArticle = {
   slug: journalSlugs.kassetta,
-  title: "Welcome Kassetta — Label & Executive Producer",
+  title: "Welcome Kassetta: Label & Executive Producer",
   category: "Label News",
   publishedAt: "2025-06-07T10:00:00.000Z",
   excerpt:
@@ -116,7 +116,7 @@ const kassettaArticle: JournalArticle = {
 
 const blend37Article: JournalArticle = {
   slug: journalSlugs.blend37,
-  title: "Discover our partner in Tiznit, Souss Massa — L'Blend",
+  title: "Discover our partner in Tiznit, Souss Massa: L'Blend",
   category: "Partnership",
   publishedAt: "2025-06-06T10:00:00.000Z",
   excerpt:
@@ -205,7 +205,7 @@ const salahFafahArticle: JournalArticle = {
       <hr />
       <h2>A dialogue between past and future</h2>
       <p>
-        Salah Fafah’s contribution goes beyond performance — it is a meeting
+        Salah Fafah’s contribution goes beyond performance: it is a meeting
         point between generations, styles, and worlds. His work reflects a
         living tradition, continuously evolving while staying deeply connected
         to its roots.

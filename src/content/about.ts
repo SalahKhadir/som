@@ -16,7 +16,7 @@ export const about = {
   label: {
     deck: "An independent label and event series dedicated to forward-thinking Moroccan music.",
     mission: "Our label is dedicated to releasing forward-thinking music that blends traditional sounds with electronic production, supporting artists from creation to international distribution.",
-    events: "Alongside our releases, we produce a series of events and showcases designed to bring this vision to life on stage — connecting artists with audiences through immersive, culturally-driven experiences.",
+    events: "Alongside our releases, we produce a series of events and showcases designed to bring this vision to life on stage, connecting artists with audiences through immersive, culturally-driven experiences.",
     activities: [
       "Release and distribute music globally",
       "Develop artistic direction and sound identity",
@@ -24,6 +24,6 @@ export const about = {
       "Build bridges between local talent and international scenes",
     ],
   },
-  manifestoOpening: "SOUNDS OF MOROCCO IS BOTH A PLATFORM AND A MOVEMENT —",
+  manifestoOpening: "SOUNDS OF MOROCCO IS BOTH A PLATFORM AND A MOVEMENT,",
   manifestoClosing: "SHAPING THE FUTURE OF MOROCCAN SOUND.",
 } as const;

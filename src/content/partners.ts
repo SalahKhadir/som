@@ -2,7 +2,7 @@ export type Partner = {
   id: string;
   name: string;
   assetPath: string;
-  category: "label" | "store";
+  category: "organisation" | "store";
   displayOrder: number;
   width: number;
   height: number;
@@ -21,7 +21,7 @@ export const partners: readonly Partner[] = [
     name: "HIT RADIO",
     assetPath: "/branding/Label Partners/hitradio.png",
     artworkBounds: [26, 0, 386, 386],
-    category: "label",
+    category: "organisation",
     displayOrder: 1,
     width: 438,
     height: 386,
@@ -31,7 +31,7 @@ export const partners: readonly Partner[] = [
     name: "Kassetta",
     assetPath: "/branding/Label Partners/kassita_NOBG.png",
     artworkBounds: [70, 17, 1035, 722],
-    category: "label",
+    category: "organisation",
     displayOrder: 2,
     width: 1170,
     height: 763,
@@ -41,7 +41,7 @@ export const partners: readonly Partner[] = [
     name: "L’Uzine",
     assetPath: "/branding/Label Partners/luzine_NOBG.png",
     artworkBounds: [82, 84, 1009, 595],
-    category: "label",
+    category: "organisation",
     displayOrder: 3,
     width: 1170,
     height: 763,
@@ -50,7 +50,7 @@ export const partners: readonly Partner[] = [
     id: "l-blend",
     name: "L’Blend",
     assetPath: "/branding/Label Partners/lblend.png",
-    category: "label",
+    category: "organisation",
     displayOrder: 4,
     width: 932,
     height: 928,
@@ -60,7 +60,7 @@ export const partners: readonly Partner[] = [
     name: "OPE",
     assetPath: "/branding/Label Partners/ope.png",
     artworkBounds: [181, 594, 1598, 830],
-    category: "label",
+    category: "organisation",
     displayOrder: 5,
     width: 2000,
     height: 2000,
@@ -70,7 +70,7 @@ export const partners: readonly Partner[] = [
     name: "Glory RM",
     assetPath: "/branding/partner-logos-transparent/glory-rm.png",
     artworkBounds: [25, 6, 154, 160],
-    category: "label",
+    category: "organisation",
     displayOrder: 6,
     width: 204,
     height: 192,
@@ -80,10 +80,19 @@ export const partners: readonly Partner[] = [
     name: "Le360",
     assetPath: "/branding/partner-logos-transparent/le360.png",
     artworkBounds: [0, 137, 509, 236],
-    category: "label",
+    category: "organisation",
     displayOrder: 7,
     width: 509,
     height: 509,
+  },
+  {
+    id: "institut-francais-rabat",
+    name: "Institut français, Rabat",
+    assetPath: "/branding/Label Partners/logo_IFR_bleu.png",
+    category: "organisation",
+    displayOrder: 8,
+    width: 1969,
+    height: 1315,
   },
   {
     id: "spotify",

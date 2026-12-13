@@ -326,7 +326,6 @@
 
 .closing {
   padding-block: var(--chapter-space);
-  border-block-end: 1px solid var(--rule);
 }
 
 .closing p {

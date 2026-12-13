@@ -14,7 +14,7 @@ export const home = {
   coverDescription:
     "We’re a Moroccan non-profit dedicated to music, culture and artistic development.",
   organisation: [
-    "Sounds of Morocco is a non-profit electronic music development organisation and independent record label based in Morocco, North Africa.",
+    "SOM is a non-profit electronic music development organisation and independent record label based in Morocco, North Africa.",
     "Our mission is to support and develop a new generation of electronic and traditional artists by fostering an inclusive, diverse, and forward-thinking music ecosystem.",
     "We specialise in artist development, creative mentorship, and cultural exchange, helping artists grow their careers and artistic identity. Our work bridges traditional Moroccan and Amazigh sounds with contemporary electronic music, creating a unique space where heritage and innovation meet.",
     "Through artistic residencies, live events, workshops, and record releases, we provide opportunities for collaboration, experimentation, and professional development, connecting local talent to international platforms.",

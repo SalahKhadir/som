@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   alternates: { canonical: new URL("/partners", siteUrl).href },
   title: "Partners & Collaborations | Sounds of Morocco",
   description:
-    "Meet the label and store partners working with Sounds of Morocco and get in touch about a collaboration.",
+    "Meet the organisation and store partners working with Sounds of Morocco and get in touch about a collaboration.",
 };
 
 export default function PartnersPage() {
@@ -34,7 +34,7 @@ export default function PartnersPage() {
             artists to listeners worldwide.
           </p>
         </header>
-        <PartnerGallery category="label" title="Label Partners" />
+        <PartnerGallery category="organisation" title="Organisation Partners" />
         <PartnerGallery category="store" title="Label Store Partners" />
         <section className={styles.invitation} aria-labelledby="invite-title">
           <h2 id="invite-title"><Line>Partner <em>with us</em></Line></h2>

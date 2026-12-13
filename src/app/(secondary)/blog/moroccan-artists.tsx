@@ -27,7 +27,7 @@ export const moroccanArtistsArticle: JournalArticle = {
       <p>At SOM Music &amp; Culture, we look back at four artists and groups whose musical legacies deserve to be celebrated far beyond Morocco.</p>
 
       <h2>1. Jalil Bennis &amp; The Golden Hands</h2>
-      <p className={styles.artistDateline}>Casablanca, Morocco — 1967</p>
+      <p className={styles.artistDateline}>Casablanca, Morocco, 1967</p>
       <Image src={mirza} sizes={sizes} alt="The Mirza / Aziza record sleeve with an orange title panel above a portrait of The Golden Hands." />
       <p>In the vibrant musical scene of 1960s Casablanca, Jalil Bennis and The Golden Hands were part of a generation experimenting with rock, blues and international sounds.</p>
       <p>Their 1967 recording of <i>Mirza</i>, also known as <i>Aziza</i>, brought a Moroccan interpretation to a song originally popularised by Nino Ferrer.</p>
@@ -36,7 +36,7 @@ export const moroccanArtistsArticle: JournalArticle = {
       <p>Listen to: <a href="https://youtu.be/Z22UZn9TNWo?is=RNorTxQ1Z8jo4hfq">Mirza / Aziza (1967)</a></p>
 
       <h2>2. Fadoul</h2>
-      <p className={styles.artistDateline}>Casablanca, Morocco — 1971</p>
+      <p className={styles.artistDateline}>Casablanca, Morocco, 1971</p>
       <Image src={fadoul} sizes={sizes} alt="Al Zman Saib artwork with a black-and-white stage photograph and red Arabic lettering." />
       <p>Fadoul was one of the most distinctive voices of Morocco’s underground funk and rock scene.</p>
       <p>Combining raw Rhythm &amp; Blues energy with funk, soul and lyrics in Darija, he transformed international musical influences into something unmistakably Moroccan.</p>
@@ -46,7 +46,7 @@ export const moroccanArtistsArticle: JournalArticle = {
       <p>Listen to: <a href="https://youtu.be/7nOj97E0VCI?is=7AEqk0FmbWAkObag">Al Zman Saib (1971)</a></p>
 
       <h2>3. Nass El Ghiwane</h2>
-      <p className={styles.artistDateline}>Casablanca, Morocco — Early 1970s</p>
+      <p className={styles.artistDateline}>Casablanca, Morocco, Early 1970s</p>
       <Image src={ghiwane} sizes={sizes} alt="Four seated musicians with percussion and string instruments in front of stacked amplifiers." />
       <p>Few groups have had an impact on Moroccan musical culture comparable to Nass El Ghiwane.</p>
       <p>Emerging from the artistic and theatrical environment of Casablanca’s Hay Mohammadi district, the group developed a distinctive sound rooted in Moroccan musical traditions.</p>

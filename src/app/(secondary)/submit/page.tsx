@@ -19,7 +19,7 @@ export default function SubmitPage() {
           <span className="sound-in">Send your </span>
           <span className="sound-in">sound.</span>
         </h1>
-        <p className={styles.intro}>Share your music with Sounds of Morocco.</p>
+        <p className={styles.intro}>Share your music with SOM.</p>
       </header>
 
       <div className={styles.grid}>
@@ -34,7 +34,7 @@ export default function SubmitPage() {
                 <span className={styles.guidelineNum}>01</span>
                 <span>
                   <strong>A finished track.</strong> Send a demo that’s already
-                  mixed and mastered.
+                  mixed.
                 </span>
               </li>
               <li>

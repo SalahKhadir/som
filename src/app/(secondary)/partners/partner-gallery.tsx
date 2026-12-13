@@ -5,7 +5,7 @@ import { LogoLoop } from "./logo-loop";
 import styles from "./partners.module.css";
 
 const loopSettings = {
-  label: { direction: "left", speed: 35, logoHeight: 64, gap: 72 },
+  organisation: { direction: "left", speed: 35, logoHeight: 64, gap: 72 },
   store: { direction: "right", speed: 28, logoHeight: 52, gap: 64 },
 } as const;
 
