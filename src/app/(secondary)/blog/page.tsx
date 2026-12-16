@@ -97,7 +97,7 @@ export default function JournalPage() {
       >
         <div className={styles.contentsHead}>
           <h2 id="dispatches-title">
-            <Line>June 2025 <i>archive</i></Line>
+            <Line>Journal <i>archive</i></Line>
           </h2>
         </div>
         <ul className={styles.list}>

@@ -1,5 +1,6 @@
 import type { StaticImageData } from "next/image";
 import type { ReactNode } from "react";
+import { somRadarArticle } from "./som-radar";
 import { moroccanArtistsArticle } from "./moroccan-artists";
 import { journalSlugs } from "@/content/journal-slugs";
 import residency from "./plates/residency.webp";
@@ -269,4 +270,9 @@ export const dispatches = [
   salahFafahArticle,
   simaneArticle,
 ];
-export const archive = [moroccanArtistsArticle, residencyArticle, ...dispatches];
+export const archive = [
+  somRadarArticle,
+  moroccanArtistsArticle,
+  residencyArticle,
+  ...dispatches,
+];
