@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
-import { socialImageBase } from "@/content/site-url";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
+import { siteUrl } from "@/content/site-url";
 import { PageCurtain } from "@/components/page-curtain";
 import { ScrollProgress } from "./scroll-progress";
 import "./globals.css";
@@ -10,11 +12,11 @@ const description =
   "A Moroccan non-profit dedicated to music, culture and artistic development.";
 
 export const metadata: Metadata = {
-  metadataBase: socialImageBase,
+  metadataBase: siteUrl,
   title,
   description,
-  openGraph: { type: "website", siteName: title, title, description },
-  twitter: { card: "summary_large_image", title, description },
+  openGraph: { type: "website", siteName: title },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
@@ -23,6 +25,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body>
         <ScrollProgress />
         <PageCurtain>{children}</PageCurtain>
+        <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );

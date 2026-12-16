@@ -44,6 +44,7 @@ export async function generateMetadata({
     alternates: { canonical: new URL(`/blog/${slug}`, siteUrl).href },
     openGraph: {
       type: "article",
+      url: new URL(`/blog/${slug}`, siteUrl),
       siteName: "SOM Journal",
       title: story.title,
       description: story.excerpt,
@@ -64,8 +65,25 @@ export async function generateMetadata({
 export default async function ArticlePage({ params }: ArticleProps) {
   const { slug } = await params;
   const story = articleBySlug(slug);
+  const article = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: story.title,
+    description: story.excerpt,
+    datePublished: story.publishedAt,
+    image: new URL(story.cover.src, siteUrl).href,
+    mainEntityOfPage: new URL(`/blog/${slug}`, siteUrl).href,
+    publisher: { "@type": "Organization", name: "Sounds of Morocco", url: siteUrl.href },
+    author: story.author ? { "@type": "Organization", name: story.author, url: siteUrl.href } : undefined,
+  };
   return (
     <article className={styles.reader}>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(article).replace(/</g, "\\u003c"),
+        }}
+      />
       <nav className={styles.readerRail} aria-label="Journal">
         <Link href="/blog" transitionTypes={["journal"]} aria-current="location">
           <ArrowLeft aria-hidden="true" size={16} /> SOM Journal
