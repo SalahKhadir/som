@@ -1,4 +1,5 @@
 export const journalSlugs = {
+  azizKonkrite: "som-radar-aziz-konkrite",
   somRadar: "som-radar-4-moroccan-djs-to-keep-on-your-radar",
   moroccanArtists: "4-moroccan-artists-who-deserved-a-grammy",
   residency: "artistic-residencies-experimentation-cultural-exchange",
