@@ -41,8 +41,8 @@ export default function SubmitPage() {
                 <span className={styles.guidelineNum}>02</span>
                 <span>
                   <strong>A private link.</strong> Share a link the team can
-                  open, such as SoundCloud with downloads enabled, Dropbox or
-                  Google Drive.
+                  open. We accept SoundCloud with downloads enabled, Dropbox
+                  and Google Drive only.
                 </span>
               </li>
               <li>

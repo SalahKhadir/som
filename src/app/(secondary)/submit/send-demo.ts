@@ -6,7 +6,7 @@ export async function sendDemo(fields: DemoFields, requestId: string) {
   if (!fields || typeof requestId !== "string" || !/^[a-f\d-]{36}$/i.test(requestId))
     return false;
 
-  for (const field of ["artistName", "email", "trackUrl", "message"] as const) {
+  for (const field of ["artistName", "email", "trackUrl", "style", "message"] as const) {
     if (typeof fields[field] !== "string" || validateField(field, fields[field]))
       return false;
   }
@@ -33,6 +33,7 @@ export async function sendDemo(fields: DemoFields, requestId: string) {
           `Artist or project: ${artist}`,
           `Contact: ${email}`,
           `Track: ${fields.trackUrl.trim()}`,
+          `Style: ${fields.style}`,
           fields.message.trim(),
         ].filter(Boolean).join("\n\n"),
       }),

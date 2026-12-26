@@ -4,7 +4,7 @@ import { useId, useRef, useState, type ChangeEvent, type FormEvent } from "react
 import styles from "./submit.module.css";
 
 import { sendDemo } from "./send-demo";
-import { MAX_MESSAGE_LENGTH, validateField, type DemoFields } from "./validation";
+import { MAX_MESSAGE_LENGTH, STYLES, validateField, type DemoFields } from "./validation";
 
 type FormErrors = Partial<Record<keyof DemoFields, string>>;
 
@@ -12,6 +12,7 @@ const INITIAL_FORM: DemoFields = {
   artistName: "",
   email: "",
   trackUrl: "",
+  style: "",
   message: "",
 };
 
@@ -23,6 +24,7 @@ export function SubmitForm() {
     artistName: false,
     email: false,
     trackUrl: false,
+    style: false,
     message: false,
   });
 
@@ -39,7 +41,7 @@ export function SubmitForm() {
       if (error) issues[field] = error;
     }
     setErrors(issues);
-    setTouched({ artistName: true, email: true, trackUrl: true, message: true });
+    setTouched({ artistName: true, email: true, trackUrl: true, style: true, message: true });
     const firstInvalid = Object.keys(issues)[0];
     if (firstInvalid) {
       event.currentTarget.querySelector<HTMLElement>(`[name="${firstInvalid}"]`)?.focus();
@@ -55,7 +57,7 @@ export function SubmitForm() {
         return;
       }
       setValues(INITIAL_FORM);
-      setTouched({ artistName: false, email: false, trackUrl: false, message: false });
+      setTouched({ artistName: false, email: false, trackUrl: false, style: false, message: false });
       requestId.current = null;
       setStatus("sent");
     } catch {
@@ -66,7 +68,7 @@ export function SubmitForm() {
   }
 
   const handleChange = (
-    e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
+    e: ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>,
   ) => {
     const { name, value } = e.target;
     const fieldName = name as keyof DemoFields;
@@ -81,7 +83,7 @@ export function SubmitForm() {
   };
 
   const handleBlur = (
-    e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>,
+    e: React.FocusEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>,
   ) => {
     const { name, value } = e.target;
     const fieldName = name as keyof DemoFields;
@@ -93,6 +95,7 @@ export function SubmitForm() {
   const artistNameId = `${formId}-artistName`;
   const emailId = `${formId}-email`;
   const trackUrlId = `${formId}-trackUrl`;
+  const styleId = `${formId}-style`;
   const messageId = `${formId}-message`;
 
   return (
@@ -204,8 +207,7 @@ export function SubmitForm() {
               aria-describedby={`${trackUrlId}-helper ${errors.trackUrl ? `${trackUrlId}-error` : ""}`.trim()}
             />
             <span id={`${trackUrlId}-helper`} className={styles.fieldHelper}>
-              Enter a private streaming or download link beginning with http://
-              or https://.
+              SoundCloud, Dropbox or Google Drive links only.
             </span>
             {errors.trackUrl && (
               <span
@@ -214,6 +216,42 @@ export function SubmitForm() {
                 role="alert"
               >
                 {errors.trackUrl}
+              </span>
+            )}
+          </div>
+
+          <div className={styles.field}>
+            <label htmlFor={styleId} className={styles.fieldLabel}>
+              <span>
+                Style <span className={styles.requiredMark}>*</span>
+              </span>
+            </label>
+            <select
+              id={styleId}
+              name="style"
+              required
+              value={values.style}
+              disabled={status === "sending"}
+              onChange={handleChange}
+              onBlur={handleBlur}
+              aria-required="true"
+              aria-invalid={!!errors.style}
+              aria-describedby={errors.style ? `${styleId}-error` : undefined}
+            >
+              <option value="" disabled>
+                Choose a style
+              </option>
+              {STYLES.map((style) => (
+                <option key={style}>{style}</option>
+              ))}
+            </select>
+            {errors.style && (
+              <span
+                id={`${styleId}-error`}
+                className={styles.fieldError}
+                role="alert"
+              >
+                {errors.style}
               </span>
             )}
           </div>
@@ -240,7 +278,7 @@ export function SubmitForm() {
               {values.message.length} / {MAX_MESSAGE_LENGTH} characters
             </div>
             <span id={`${messageId}-helper`} className={styles.fieldHelper}>
-              Brief notes about the track, collaborators, or genre direction.
+              Brief notes about the track or collaborators.
             </span>
             {errors.message && (
               <span
