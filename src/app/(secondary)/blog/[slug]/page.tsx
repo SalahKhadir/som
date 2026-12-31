@@ -28,7 +28,8 @@ export async function generateMetadata({
 }: ArticleProps): Promise<Metadata> {
   const { slug } = await params;
   const story = articleBySlug(slug);
-  const title = `${story.title} | SOM Journal`;
+  const title = story.seo?.title ?? `${story.title} | SOM Journal`;
+  const description = story.seo?.description ?? story.excerpt;
   const images = [
     {
       url: story.cover.src,
@@ -39,7 +40,8 @@ export async function generateMetadata({
   ];
   return {
     title,
-    description: story.excerpt,
+    description,
+    keywords: story.seo?.tags,
     authors: story.author ? [{ name: story.author }] : undefined,
     alternates: { canonical: new URL(`/blog/${slug}`, siteUrl).href },
     openGraph: {
@@ -47,7 +49,8 @@ export async function generateMetadata({
       url: new URL(`/blog/${slug}`, siteUrl),
       siteName: "SOM Journal",
       title: story.title,
-      description: story.excerpt,
+      description,
+      tags: story.seo?.tags,
       publishedTime: story.publishedAt,
       section: story.category,
       authors: story.author,
@@ -56,7 +59,7 @@ export async function generateMetadata({
     twitter: {
       card: "summary_large_image",
       title: story.title,
-      description: story.excerpt,
+      description,
       images,
     },
   };
@@ -69,7 +72,8 @@ export default async function ArticlePage({ params }: ArticleProps) {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
     headline: story.title,
-    description: story.excerpt,
+    description: story.seo?.description ?? story.excerpt,
+    keywords: story.seo?.tags,
     datePublished: story.publishedAt,
     image: new URL(story.cover.src, siteUrl).href,
     mainEntityOfPage: new URL(`/blog/${slug}`, siteUrl).href,

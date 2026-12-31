@@ -1,4 +1,5 @@
 export const journalSlugs = {
+  aliFaiq: "som-archive-ali-faiq-sounds-of-the-souss",
   azizKonkrite: "som-radar-aziz-konkrite",
   somRadar: "som-radar-4-moroccan-djs-to-keep-on-your-radar",
   moroccanArtists: "4-moroccan-artists-who-deserved-a-grammy",
