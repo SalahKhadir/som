@@ -1,4 +1,5 @@
 export const journalSlugs = {
+  freeEntry: "free-entry-for-women-nightlife-pricing",
   aliFaiq: "som-archive-ali-faiq-sounds-of-the-souss",
   azizKonkrite: "som-radar-aziz-konkrite",
   somRadar: "som-radar-4-moroccan-djs-to-keep-on-your-radar",

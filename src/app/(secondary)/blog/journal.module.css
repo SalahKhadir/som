@@ -297,6 +297,23 @@
   text-wrap: pretty;
 }
 
+.prose :is(ul, ol) {
+  padding-inline-start: 1.4em;
+  list-style: disc;
+}
+
+.prose ol {
+  list-style: decimal;
+}
+
+.prose li + li {
+  margin-top: 0.5em;
+}
+
+.prose li::marker {
+  color: var(--som-pink);
+}
+
 .prose h2,
 .prose h3 {
   margin-block: 1.55em 0.5em;
